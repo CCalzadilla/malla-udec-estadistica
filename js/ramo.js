@@ -472,7 +472,7 @@ class Ramo {
         this.ramo.select(".non-approved").transition().delay(20).attr("opacity", "0.0");
     }
 
-    // Reajusta la etiqueta cuando cambia la tipografía (por ejemplo, OpenDyslexic)
+    // Reajusta la etiqueta cuando termina de cargar la tipografía
     refitLabel() {
         if (!this.ramo || !this.labelSize) return;
         const text = this.ramo.select(".ramo-label");
@@ -597,10 +597,6 @@ class Ramo {
     // función para encuadrar texto
     wrap(sizeX, sizeY) {
         let text = this.ramo.select(".ramo-label");
-        if (document.documentElement.getAttribute("data-font") === "dyslexic") {
-            this.fitWrappedLabel(text, sizeX + 4, sizeY, 1.2, 6);
-            return;
-        }
         this.fitWrappedLabel(text, sizeX + 2, sizeY, 1.15, 8);
     }
 

@@ -1,4 +1,4 @@
-const ASSET_VERSION = '20261221-3';
+const ASSET_VERSION = '20261221-4';
 window.ASSET_VERSION = ASSET_VERSION;
 
 function getEffectiveTheme() {
@@ -19,25 +19,15 @@ function getContrastPreference() {
     return 'normal';
 }
 
-function getFontPreference() {
-    return localStorage.getItem('font') === 'dyslexic' ? 'dyslexic' : 'default';
-}
-
 let activeMalla = null;
 let fontLayoutRequest = 0;
 
 function waitForCurrentFont() {
     if (!document.fonts || typeof document.fonts.load !== 'function') return Promise.resolve();
-    const family = getFontPreference() === 'dyslexic' ? 'OpenDyslexic' : 'Plus Jakarta Sans';
-    const weights = family === 'OpenDyslexic' ? ['400', '700'] : ['400', '500', '600', '700'];
+    const weights = ['400', '500', '600', '700'];
     return Promise.all(
-        weights.map(weight => document.fonts.load(`${weight} 16px "${family}"`))
+        weights.map(weight => document.fonts.load(`${weight} 16px "Plus Jakarta Sans"`))
     ).then(() => document.fonts.ready).catch(() => {});
-}
-
-function waitForInitialFont() {
-    if (getFontPreference() !== 'dyslexic') return Promise.resolve();
-    return waitForCurrentFont();
 }
 
 function refreshMallaFontLayout() {
@@ -98,27 +88,8 @@ function applyTheme(theme) {
     }
 }
 
-function applyFont(font) {
-    const root = document.documentElement;
-    const isDyslexic = font === 'dyslexic';
-    if (isDyslexic) {
-        root.setAttribute('data-font', 'dyslexic');
-    } else {
-        root.removeAttribute('data-font');
-    }
-    const btn = document.getElementById('fontToggle');
-    if (btn) {
-        const fontIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19L7 5l4.5 14"/><path d="M4.1 14.5h5.8"/><path d="M14 19v-8.5a2.5 2.5 0 0 1 5 0V19"/><path d="M14 14a2.5 2.5 0 0 1 5 0"/></svg>';
-        btn.innerHTML = fontIcon + '<span>Dislexia</span>';
-        btn.setAttribute('aria-pressed', isDyslexic ? 'true' : 'false');
-        btn.setAttribute('aria-label', isDyslexic ? 'Desactivar fuente OpenDyslexic para dislexia' : 'Activar fuente OpenDyslexic para dislexia');
-        btn.title = isDyslexic ? 'Desactivar fuente OpenDyslexic para dislexia' : 'Activar fuente OpenDyslexic para dislexia';
-    }
-}
-
 applyContrast(getContrastPreference());
 applyTheme(getEffectiveTheme());
-applyFont(getFontPreference());
 
 // La aplicación ya no usa Service Worker. Limpiamos registros/cachés antiguos
 // que puedan estar sirviendo versiones viejas de los scripts o datos.
@@ -261,16 +232,6 @@ if (params.get('SCT') === "false")
                 const next = getContrastPreference() === 'high' ? 'normal' : 'high';
                 localStorage.setItem('contrast', next);
                 applyContrast(next);
-            })
-        }
-        const fontBtn = document.getElementById("fontToggle")
-        if (fontBtn) {
-            applyFont(getFontPreference())
-            fontBtn.addEventListener("click", () => {
-                const next = getFontPreference() === 'dyslexic' ? 'default' : 'dyslexic';
-                localStorage.setItem('font', next);
-                applyFont(next);
-                refreshMallaFontLayout();
             })
         }
         if (mallaLink) {
@@ -538,8 +499,7 @@ function doRendering () {
                       approvedRamos: localStorage.getItem(approvedKey),
                       priorixUserData: localStorage.getItem(gradesKey),
                       theme: localStorage.getItem("theme"),
-                      contrast: localStorage.getItem("contrast"),
-                      font: localStorage.getItem("font")
+                      contrast: localStorage.getItem("contrast")
                   }
                   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" })
                   const url = URL.createObjectURL(blob)
@@ -575,9 +535,6 @@ function doRendering () {
                           }
                           if (data.contrast === "high" || data.contrast === "normal") {
                               localStorage.setItem("contrast", data.contrast)
-                          }
-                          if (data.font === "dyslexic" || data.font === "default") {
-                              localStorage.setItem("font", data.font)
                           }
                           location.reload()
                       } catch (err) {
@@ -620,7 +577,7 @@ function changeCreditsSystem() {
     document.location.search = kvp.join('&');
 }
 
-bigPromise.then(() => waitForInitialFont()).then(() => {
+bigPromise.then(() => {
     try {
         doRendering()
     } catch (err) {

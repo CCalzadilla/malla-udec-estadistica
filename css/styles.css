@@ -1,26 +1,6 @@
-/* OpenDyslexic (SIL OFL 1.1): fuente local opcional para lectura con dislexia */
-@font-face {
-  font-family: "OpenDyslexic";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../fonts/opendyslexic/opendyslexic-latin-400-normal.woff2") format("woff2"),
-       url("../fonts/opendyslexic/opendyslexic-latin-400-normal.woff") format("woff");
-}
-
-@font-face {
-  font-family: "OpenDyslexic";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/opendyslexic/opendyslexic-latin-700-normal.woff2") format("woff2"),
-       url("../fonts/opendyslexic/opendyslexic-latin-700-normal.woff") format("woff");
-}
-
 /* Design tokens: Ingeniería Estadística UdeC */
 :root {
   --font-default: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-dyslexic: "OpenDyslexic", "Comic Sans MS", "Trebuchet MS", sans-serif;
   --font-sans: var(--font-default);
   --font-family-sans-serif: var(--font-sans);
 
@@ -228,32 +208,6 @@ html[data-theme="dark"] .app-navbar .navbar-toggler-icon {
 
 .theme-toggle.contrast-toggle {
   min-width: 138px;
-}
-
-.theme-toggle.font-toggle {
-  min-width: 98px;
-}
-
-.theme-toggle.font-toggle[aria-pressed="true"] {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #FFFFFF;
-}
-
-.theme-toggle.font-toggle[aria-pressed="true"]:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: #FFFFFF;
-}
-
-html[data-theme="dark"] .theme-toggle.font-toggle[aria-pressed="true"] {
-  color: #071426;
-}
-
-html[data-theme="dark"] .theme-toggle.font-toggle[aria-pressed="true"]:hover {
-  background-color: #60A5FA;
-  border-color: #60A5FA;
-  color: #071426;
 }
 
 .theme-toggle:hover {
@@ -996,12 +950,8 @@ html[data-theme="dark"] .overlay {
     min-width: 0;
   }
 
-  .theme-toggle.font-toggle {
-    order: 2;
-  }
-
   .theme-toggle.contrast-toggle {
-    order: 3;
+    order: 2;
     grid-column: 1 / -1;
   }
 
@@ -1045,46 +995,6 @@ html[data-theme="dark"] .overlay {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* =========================================================
-   Tipografía para dislexia (OpenDyslexic)
-   ========================================================= */
-html[data-font="dyslexic"] {
-  --font-sans: var(--font-dyslexic);
-  --font-family-sans-serif: var(--font-dyslexic);
-}
-
-html[data-font="dyslexic"] main,
-html[data-font="dyslexic"] .modal,
-html[data-font="dyslexic"] .toast,
-html[data-font="dyslexic"] .overlay,
-html[data-font="dyslexic"] .site-footer {
-  letter-spacing: 0.015em;
-  word-spacing: 0.04em;
-}
-
-html[data-font="dyslexic"] p,
-html[data-font="dyslexic"] li,
-html[data-font="dyslexic"] .modal-body,
-html[data-font="dyslexic"] .card-body {
-  line-height: 1.65;
-}
-
-/* Las etiquetas SVG se miden y ajustan sin espaciado adicional */
-html[data-font="dyslexic"] .canvas svg text,
-html[data-font="dyslexic"] .guide-svg {
-  letter-spacing: normal;
-  word-spacing: normal;
-}
-
-/* La barra superior mantiene la tipografía base para conservar el ancho de los controles */
-html[data-font="dyslexic"] .app-navbar {
-  --font-sans: var(--font-default);
-  --font-family-sans-serif: var(--font-default);
-  font-family: var(--font-default) !important;
-  letter-spacing: normal;
-  word-spacing: normal;
 }
 
 /* =========================================================
@@ -1243,16 +1153,14 @@ html[data-contrast="high"] .btn-ghost-danger:hover {
   color: var(--danger) !important;
 }
 
-html[data-contrast="high"] .contrast-toggle[aria-pressed="true"],
-html[data-contrast="high"] .theme-toggle.font-toggle[aria-pressed="true"] {
+html[data-contrast="high"] .contrast-toggle[aria-pressed="true"] {
   background-color: var(--text-primary);
   color: var(--bg-surface);
   border-color: var(--text-primary) !important;
   font-weight: 700;
 }
 
-html[data-contrast="high"] .contrast-toggle[aria-pressed="true"]:hover,
-html[data-contrast="high"] .theme-toggle.font-toggle[aria-pressed="true"]:hover {
+html[data-contrast="high"] .contrast-toggle[aria-pressed="true"]:hover {
   background-color: var(--text-primary);
   color: var(--bg-surface);
 }
@@ -1527,8 +1435,7 @@ html[data-contrast="high"] .subject.filter-dimmed .card-border {
   }
 
   .seg-btn.active,
-  .contrast-toggle[aria-pressed="true"],
-  .font-toggle[aria-pressed="true"] {
+  .contrast-toggle[aria-pressed="true"] {
     background-color: Highlight !important;
     color: HighlightText !important;
     forced-color-adjust: none;

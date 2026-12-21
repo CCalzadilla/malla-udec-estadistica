@@ -17,7 +17,7 @@ Plataforma web interactiva para visualizar y planificar la malla curricular de *
 - Indicador de semestre de dictación (**`I`** impar, **`P`** par, **`A`** ambos, **`PLEV`**) según horarios del Departamento de Estadística UdeC.
 - Calculadora de promedio ponderado semestral y acumulado (escala 1.0 a 7.0).
 - Filtro por paridad/PLEV, búsqueda de ramos y exportación/importación del avance.
-- Modo claro, modo oscuro automático según el sistema, modo de alto contraste y tipografía para dislexia (OpenDyslexic), activables desde la barra superior.
+- Modo claro, modo oscuro automático según el sistema y modo de alto contraste, activables desde la barra superior.
 
 ## Datos de la carrera
 - [`data/data_EST.json`](data/data_EST.json): asignaturas, créditos UdeC, prerrequisitos, paridad de dictación y PLEV.
@@ -39,8 +39,7 @@ y abre `http://localhost:8000/`. También puedes usar `npm start`.
 - `prioridad/`: calculadora de promedio ponderado.
 - `contact/`: créditos y contacto.
 - `js/`: lógica de la aplicación (se carga directamente, sin bundle).
-- `css/`: estilos, modo oscuro y tipografía para dislexia.
-- `fonts/opendyslexic/`: fuente OpenDyslexic autoalojada (WOFF2/WOFF) y su licencia OFL.
+- `css/`: estilos y modo oscuro.
 - `views/`: header y footer compartidos.
 
 ## Créditos y licencia
@@ -50,6 +49,5 @@ Este proyecto es una adaptación independiente para la carrera de Ingeniería Es
 - **Proyecto predecesor:** [Sebastián Aedo](https://github.com/etra0) — [`etra0/ramos`](https://github.com/etra0/ramos)
 - **Adaptación y desarrollo UdeC:** [Catalina Calzadilla](https://github.com/CCalzadilla) — [`CCalzadilla/malla-udec-estadistica`](https://github.com/CCalzadilla/malla-udec-estadistica)
 - **Datos curriculares:** información pública de la carrera de Ingeniería Estadística, Universidad de Concepción.
-- **Tipografía OpenDyslexic:** [Abbie Gonzalez](https://abbiecod.es/) — distribuida bajo [SIL Open Font License 1.1](fonts/opendyslexic/OFL.txt).
 
 El proyecto original y su predecesor están bajo licencia **MIT**. Se conserva el aviso de copyright y permisos originales en [`LICENSE`](LICENSE).
