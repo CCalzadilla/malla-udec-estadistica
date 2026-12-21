@@ -1,0 +1,10 @@
+{
+  "name": "malla-interactiva-udec",
+  "version": "1.5.3",
+  "private": true,
+  "description": "Malla interactiva de Ingeniería Estadística — Universidad de Concepción (UdeC)",
+  "scripts": {
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

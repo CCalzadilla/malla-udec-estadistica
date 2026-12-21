@@ -1,0 +1,7 @@
+# MacOS and IDE related files
+*/*.DS_Store
+.idea/
+.agents/
+
+# npm modules
+**/node_modules/

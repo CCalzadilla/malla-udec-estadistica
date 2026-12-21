@@ -1,0 +1,314 @@
+<!DOCTYPE HTML>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <title>Malla interactiva | Calculadora de promedio UdeC</title>
+  <meta name="title" content="Malla interactiva | Calculadora de promedio UdeC">
+  <meta name="description" content="Calcula tu promedio ponderado semestral y acumulado con créditos UdeC">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Malla interactiva | Calculadora de promedio UdeC">
+  <meta property="og:description" content="Calcula tu promedio ponderado semestral y acumulado con créditos UdeC">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+
+  <!-- CSS, Fonts and some scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link id="dark-mode-css" rel="stylesheet" href="../css/darkMode.css" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+
+  <!-- Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="mask-icon" href="../safari-pinned-tab.svg" color="#2f58a7">
+  <meta name="apple-mobile-web-app-title" content="Malla Interactiva">
+  <meta name="application-name" content="Malla Interactiva">
+  <meta name="msapplication-TileColor" content="#2f58a7">
+  <meta name="theme-color" content="#f8f9fa">
+
+<!--  Preload-->
+  <link rel="preload" href="../js/malla.js?v=20261221" as="script">
+  <link rel="preload" href="../views/header.html" as="document">
+  <link rel="preload" href="../views/footer.html" as="document">
+<!--  <link rel="preload" href="../data/carreras.json" as="fetch">-->
+</head>
+<body class="d-flex flex-column">
+
+<div role="alert" style="position: fixed; top: 20px; right: 20px;" aria-live="assertive" aria-atomic="true" class="toast" data-autohide="false">
+  <div class="toast-header">
+    <strong class="mr-auto">Algunos ramos ya no existen en la malla</strong>
+    <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="toast-body">
+    Debido a un cambio reciente en la malla, algunos ramos no se pudieron encontrar... Se ha creado una lista con los ramos sin encontrar y sus notas al final de la página
+  </div>
+</div>
+
+
+<!-- Agregar ramo personalizado -->
+<div class="modal fade"
+     id="modalCreateSubject"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="CreateSubject"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="">Añadir asignatura fuera de la malla</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="custom-name">Nombre asignatura</label>
+          <input type="text"
+                 class="form-control"
+                 id="custom-name"
+                 autocomplete="off"
+                 placeholder="Introducción a la malla interactiva"
+                 required>
+        </div>
+        <div class="form-group">
+          <label for="custom-sigla">Código asignatura</label>
+          <input type="text" class="form-control" autocomplete="off" id="custom-sigla" placeholder="523999" required>
+          <small id="custom-sigla-Help" class="form-text text-muted">
+            Asegúrate de que el código no contenga espacios.
+          </small>
+        </div>
+        <div class="form-group">
+          <label for="custom-credits-USM">Créditos</label>
+          <input type="number" inputmode="numerical" autocomplete="off" class="form-control" id="custom-credits-USM" required pattern="[1-9]+" placeholder="Ingrese un valor">
+          <small id="custom-credits-USM-help" class="form-text text-muted">
+            Obligatorio
+          </small>
+        </div>
+        <div class="form-group">
+          <label for="custom-credits-SCT">Créditos SCT</label>
+          <input type="number" inputmode="numerical" autocomplete="off" class="form-control" id="custom-credits-SCT" pattern="[1-9]+" placeholder="Ingrese un valor">
+          <small id="custom-credits-SCT-help" class="form-text text-muted">
+            Si esta entrada no se llena, se usarán los créditos indicados arriba
+          </small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        <button type="button" id="createSubject" class="btn btn-primary button-create-subject" data-dismiss="modal">Agregar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- fin ramo -->
+
+<!-- Instructions modal -->
+<div class="modal fade" id="instructions" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cómo usar la calculadora</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="text-center mb-3">
+          <svg class="guide-svg"><use href="#subjectExample" style="cursor: default"></use></svg>
+        </div>
+        <p>Selecciona asignaturas de la malla e ingresa tus notas en escala <strong>1.0 a 7.0</strong> (aprobatorio <strong>≥ 4.0</strong>) para calcular tu promedio ponderado por créditos UdeC. Puedes pulsar el semestre en la malla para agregar todos los ramos de ese periodo.</p>
+        <p>Usa los botones <strong>Anterior</strong> y <strong>Siguiente</strong> para cambiar de semestre. Tus notas quedan guardadas automáticamente en el navegador.</p>
+        <p class="mb-0"><strong>Fórmula:</strong> Promedio ponderado = Σ (Nota × Créditos UdeC) / Σ Créditos UdeC. Al avanzar al siguiente semestre, los ramos con nota ≥ 4.0 se marcan como aprobados.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" data-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header data-include="header"></header>
+<!-- Header END -->
+
+<!-- Main -->
+<main class="container-fluid px-2 px-md-3 py-3 flex-grow-1">
+  <div class="row justify-content-center align-items-start">
+    <div class="col-xl-7 order-1">
+      <div class="canvas"></div>
+    </div>
+    <!-- Calculadora -->
+    <div class="col-12 col-xl-5 order-xl-2 order-3 mt-3 mt-xl-0">
+      <form id="priorix" class="d-flex flex-column mx-auto">
+        <div class="card calc-card flex-fill">
+          <div class="card-header calc-header">
+            <h2 class="calc-title mb-0">Calculadora de promedio UdeC</h2>
+            <button class="btn-ghost" data-toggle="modal" data-target="#instructions" type="button">Ayuda</button>
+          </div>
+          <div class="card-body p-0 d-flex flex-column">
+            <div class="calc-subheader">
+              <span class="calc-sem-label">Semestre <span id="semester">1</span></span>
+              <span class="calc-scale-label">Escala 1.0 a 7.0</span>
+            </div>
+            <!-- Aqui van los ramos seleccionados -->
+            <div class="subjectContainer d-flex flex-column">
+              <span class="subjects p-3"></span>
+              <div class="card-text flex-fill d-flex flex-column text-center text-muted px-3">
+                <p class="no-subjects my-auto">
+                  No hay ninguna asignatura seleccionada
+                </p>
+              </div>
+            </div>
+
+            <div class="priorix-result tabular-nums">
+              <div class="result-row">
+                <span>Promedio semestral</span>
+                <strong class="res-primary"><span class="resSCT">0.00</span></strong>
+              </div>
+              <div class="result-row result-row-sub">
+                <span>Promedio acumulado</span>
+                <strong><span class="resAcum">0.00</span></strong>
+              </div>
+            </div>
+
+            <div class="calc-hint">
+              ¿No ves un ramo en la malla? Agrégalo en la <a data-scroll href="#unoficialSubjects">tabla de abajo</a>.
+            </div>
+          </div>
+          <div class="card-footer calc-footer">
+            <button id="back" type="button" class="btn-ghost disabled" disabled="disabled">Anterior</button>
+            <div class="calc-footer-center">
+              <button type="reset" id="reset" class="btn-ghost btn-ghost-danger">Limpiar semestre</button>
+              <button id="resetc" type="button" class="btn-ghost btn-ghost-danger">Reiniciar todo</button>
+            </div>
+            <button id="forward" type="button" class="btn-primary-udec">Siguiente</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <!-- Calculadora END -->
+    <div class="col-12 order-2 order-xl-3 mt-3">
+      <div class="color-description"></div>
+    </div>
+  </div>
+  <!-- Ramos Fuera de malla -->
+  <div id="unoficialSubjects" class="row justify-content-center mt-4 mb-2">
+    <div class="col-12 col-xl-10">
+      <div id="custramo" class="card">
+        <div class="card-header calc-header">
+          <h3 class="calc-title mb-0">Asignaturas fuera de la malla oficial</h3>
+        </div>
+        <div class="table-responsive">
+          <table id="customTable" class="table table-hover mb-0">
+            <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Créditos</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="customTableContent">
+            <!-- Aqui van los ramos fuera de malla -->
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer d-flex flex-wrap justify-content-between align-items-center" style="gap: 0.5rem;">
+          <button
+                  type="button"
+                  data-toggle="modal"
+                  data-target="#modalCreateSubject"
+                  class="btn-primary-udec button-create-subject">
+            Agregar asignatura
+          </button>
+          <button
+                  id="deleteSubjects"
+                  type="button"
+                  class="btn-ghost btn-ghost-danger">
+            Limpiar tabla
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="deletedCard" class="row justify-content-center mt-4 d-none">
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="calc-title mb-0">Asignaturas eliminadas</h3>
+        </div>
+        <div id="deletedSubjects" class="card-body">
+          <p class="text-muted mb-0">
+            Guarda esta lista si quieres conservar un respaldo antes de hacer cambios en la calculadora.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<!-- Main END -->
+<!-- Footer -->
+<footer data-include="footer" class="site-footer mt-auto"></footer>
+<!-- Footer END -->
+
+<!-- svg ramo -->
+<div class="d-none">
+  <svg id="subjectExample" xmlns="http://www.w3.org/2000/svg" width="300" height="100"   font-family="  -apple-system,   BlinkMacSystemFont,   &quot;Segoe UI&quot;,   &quot;Roboto&quot;,   &quot;Helvetica Neue&quot;, Arial, sans-serif,   &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;">
+    <style type="text/css">
+      .bars {
+        fill: grey;
+      }
+      .text {
+        fill: black;
+      }
+      .line {
+        stroke: black;
+      }
+      @media(prefers-color-scheme: dark) {
+        .bars {
+          fill: #404040;
+        }
+        .text {
+          fill: white;
+        }
+        .line {
+          stroke: white;
+        }
+      }
+    </style><style><![CDATA[.D{dominant-baseline:middle}.E{font-size:12px}.F{text-anchor:middle}]]></style><path fill="#2e58a7" d="M100 0h100v100H100z"/><path d="M100 0h100v20H100zm0 80h100v20H100z" class="bars" fill="gray"/><circle cx="190" cy="10" r="8" fill="#fff" fill-rule="evenodd"/><circle cy="90" cx="115" r="9" fill="#2e58a7" stroke="#fff"/><path d="M178 80h20v20h-20z" fill="#fff"/><text xml:space="preserve" x="190" y="10" writing-mode="lr-tb" direction="ltr" class="D E F"><tspan x="190" y="10" class="D">2</tspan></text><text xml:space="preserve" x="188" y="90" class="D E F"><tspan id="creditsNumberExample" x="187.639" y="90" class="D">1</tspan></text><text xml:space="preserve" x="115" y="90" fill="#fff" class="D E F"><tspan x="114.979" y="90.391" class="D">1</tspan></text><text xml:space="preserve" x="105" y="10" font-weight="bold" letter-spacing="0" fill="#fff" class="D E"><tspan x="105" y="10" class="D">INF-102</tspan></text><text xml:space="preserve" x="150" y="40" fill="#fff" class="E F"><tspan x="150" y="40" class="D">Mallas</tspan><tspan x="150" y="53.2" class="D">y</tspan><tspan x="150" y="66.4" class="D">Complejidad</tspan></text><text xml:space="preserve" x="92.465" y="11.742" text-anchor="end" class="E text"><tspan x="92.465" y="11.742">Código</tspan><tspan x="92.465" y="26.742">Asignatura</tspan></text><text xml:space="preserve" x="209.197" y="16.86" class="E text"><tspan x="209.197" y="16.86">Número</tspan><tspan x="209.197" y="31.86">asignatura</tspan></text><text xml:space="preserve" x="209.326" y="89.117" class="E text"><tspan id="creditsExample" x="209.326" y="89.117">Créditos UdeC</tspan></text><text xml:space="preserve" x="47.622" y="93.323" class="E F text"><tspan x="47.622" y="93.323">Prerrequisitos</tspan></text><path d="M94 9.4h9m91 2.6h14m-17 75h17m-100 3H92" class="line" stroke="#000"/></svg>
+</div>
+<!-- fin svg ramo -->
+
+<script src='https://d3js.org/d3.v5.min.js'></script>
+<script defer src="../js/malla.js?v=20261221"></script>
+<script defer src="../js/ramo.js?v=20261221"></script>
+<script defer src="../js/selectableRamo.js?v=20261221"></script>
+<script defer src="../js/semesterManager.js?v=20261221"></script>
+<script defer src="../js/mallaEditor.js?v=20261221"></script>
+<script defer src="../js/priorix.js?v=20261221"></script>
+<script defer src="../js/init.js?v=20261221"></script>
+
+<script type="text/template" data-template="tab-template1">
+  <li><a class="nav-item nav-link" href="?m=${Link}"><span class="d-md-none">Malla </span>${Nombre}</a></li>
+</script>
+<script type="text/template" data-template="tab-template2">
+  <a class="dropdown-item" href="?m=${Link}">Malla ${Nombre}</a>
+</script>
+</body>
+</html>

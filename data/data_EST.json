@@ -1,0 +1,69 @@
+{
+  "s1": [
+    ["Cálculo", "527002", 5, 5, "MAT", [], "A", true],
+    ["Álgebra", "527001", 5, 5, "MAT", [], "A", true],
+    ["Análisis Exploratorio de Datos I", "523103", 4, 4, "EST", [], "I"],
+    ["Introducción a la Ingeniería Estadística", "523104", 3, 3, "OTR", [], "I"]
+  ],
+  "s2": [
+    ["Habilidades Comunicativas en Ciencia de Datos", "920220", 2, 2, "OTR", [], ""],
+    ["Complementaria 1", "201", 2, 2, "ELE", [], ""],
+    ["Cálculo Diferencial e Integral", "527052", 8, 8, "MAT", ["527002"], "A"],
+    ["Álgebra Lineal", "527051", 5, 5, "MAT", ["527001"], "A", true],
+    ["Análisis Exploratorio de Datos II", "523152", 5, 5, "EST", ["523103", "523104"], "P"]
+  ],
+  "s3": [
+    ["Probabilidades I", "523223", 4, 4, "EST", ["527052"], "I"],
+    ["Cálculo III", "527110", 5, 5, "MAT", ["527052", "527051"], "A", true],
+    ["Lenguaje de Programación para Estadísticos", "523224", 5, 5, "PRG", ["523152"], "I"],
+    ["Inglés Comunicativo 1 Nivel Principiante", "734047", 2, 2, "IDI", ["920220"], "I"],
+    ["Escritura Académica y Profesional en Ciencia de Datos", "731653", 2, 2, "OTR", [], "I"]
+  ],
+  "s4": [
+    ["Inferencia Estadística I", "523253", 4, 4, "EST", ["523223"], "P"],
+    ["Probabilidades II", "523254", 4, 4, "EST", ["523223"], "P"],
+    ["Gestión y Arquitectura de Bases de Datos", "523255", 4, 4, "PRG", ["523224"], "P"],
+    ["Inglés Comunicativo 2 Nivel Elemental", "734048", 2, 2, "IDI", ["734047"], "P"],
+    ["Investigación de Operaciones", "523256", 4, 4, "OTR", ["527051"], "P"]
+  ],
+  "s5": [
+    ["Inferencia Estadística II", "523304", 4, 4, "EST", ["523253", "523254"], "I"],
+    ["Muestreo y Encuestas", "523306", 5, 5, "EST", ["523253"], "I"],
+    ["Gestión y Control Estadístico de la Calidad", "523322", 4, 4, "EST", ["523253"], "A"],
+    ["Inglés Comunicativo 3 Nivel Básico", "734049", 2, 2, "IDI", ["734048"], "I"],
+    ["Storytelling con Datos", "523324", 4, 4, "OTR", ["920220", "731653", "523255"], "I"]
+  ],
+  "s6": [
+    ["Modelos Lineales", "523354", 4, 4, "EST", ["523304"], "P"],
+    ["Métodos de Simulación y Optimización en Estadística", "523355", 4, 4, "EST", ["523255", "523304"], ""],
+    ["Métodos No-Paramétricos", "523356", 4, 4, "EST", ["523304", "527110"], "P"],
+    ["Ciencia de Datos I", "523357", 4, 4, "PRG", ["523255"], "P"],
+    ["Electiva 1", "101", 4, 4, "ELE", [], ""]
+  ],
+  "s7": [
+    ["Modelos Lineales Generalizados", "523408", 5, 5, "EST", ["523354"], "I"],
+    ["Series de Tiempo", "523410", 4, 4, "EST", ["523354"], "I"],
+    ["Diseño de Experimentos", "523420", 4, 4, "EST", ["523354", "523306"], "I"],
+    ["Ciencia de Datos II", "523422", 4, 4, "PRG", ["523357", "523356"], "I"],
+    ["Electiva 2", "102", 4, 4, "ELE", [], ""]
+  ],
+  "s8": [
+    ["Proyecto Integrador en Ciencia de Datos Aplicada", "523450", 4, 4, "PRO", ["523422", "523420", "523408"], ""],
+    ["Estadística Espacial", "523451", 4, 4, "EST", ["523410"], "P"],
+    ["Econometría", "523458", 5, 5, "EST", ["523408"], "P"],
+    ["Análisis Bayesiano", "523459", 4, 4, "EST", ["523408", "523355"], "P"],
+    ["Análisis de Datos Multivariados", "523469", 5, 5, "EST", ["523420"], "P"]
+  ],
+  "s9": [
+    ["Electiva 5", "105", 4, 4, "ELE", [], ""],
+    ["Taller de Consultoría Estadística", "523508", 4, 4, "OTR", ["523450", "523469"], ""],
+    ["Seminario de Proyecto de Título", "523518", 4, 4, "PRO", [], "I"],
+    ["Electiva 4", "104", 4, 4, "ELE", [], ""],
+    ["Comunicación Profesional", "920510", 2, 2, "OTR", [], ""],
+    ["Práctica Profesional", "523520", 4, 4, "PRO", [], ""],
+    ["Electiva 3", "103", 4, 4, "ELE", [], ""]
+  ],
+  "s10": [
+    ["Proyecto de Título", "523522", 25, 25, "PRO", ["523518"], "A"]
+  ]
+}

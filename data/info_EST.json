@@ -1,0 +1,225 @@
+{
+  "527002": {
+    "equiv": "PLEV: 2221 - Cálculo I",
+    "nota": "Se dicta en ambos semestres y también en PLEV."
+  },
+  "527001": {
+    "equiv": "PLEV: 2211 - Álgebra I (carrera matemat)",
+    "nota": "Se dicta en ambos semestres y también en PLEV."
+  },
+  "523103": {
+    "horario": "2027-1 (Impar): Teoría MA/MI 3-4 | Lab MI 8-9 (LC-EST)"
+  },
+  "523104": {
+    "horario": "2027-1 (Impar): Teoría LU | Lab MA (LC-EST)"
+  },
+  "920220": {
+    "descripcion": "Asignatura teórico-práctica que introduce técnicas de comunicación oral para desarrollar habilidades lingüísticas, socioemocionales y corporales en el ámbito académico y social, incluyendo divulgación científica, storytelling y visualización de datos.",
+    "contenidos": [
+      "Introducción al proceso de comunicación humana y contextos de interacción",
+      "Lenguaje, emoción y corporalidad; comunicación verbal, no verbal y paraverbal",
+      "Estrategias de expresión oral y técnicas para hablar en público",
+      "Divulgación científica, storytelling y narrativa de la evidencia",
+      "Comunicación de datos, visualización y errores frecuentes en gráficos",
+      "Formatos de presentación oral académica y profesional"
+    ],
+    "evaluacion": "Análisis de casos (20%) + Talleres prácticos (40%) + Presentaciones orales (40%) — ref. syllabus 920220",
+    "nota": "Bibliografía ref.: Ballenato Prieto (2023); Van-der Hofstadt (2022); Pease & Pease (2023)."
+  },
+  "527052": {
+    "nota": "Caso excepcional en PLEV (no marcado como PLEV regular). Se dicta en ambos semestres."
+  },
+  "527051": {
+    "descripcion": "Asignatura teórico-práctica que introduce los conceptos básicos del álgebra lineal y sus aplicaciones, desarrollando pensamiento lógico, formal, geométrico y algorítmico.",
+    "contenidos": [
+      "Vectores, rectas y planos en R3 (norma, producto escalar y vectorial)",
+      "Matrices y determinantes",
+      "Espacios vectoriales, independencia lineal, bases, dimensión y suma directa",
+      "Espacios con producto interior, Cauchy-Schwarz y Gram-Schmidt",
+      "Aplicaciones lineales: núcleo, imagen, matriz asociada y cambio de base",
+      "Diagonalización: valores y vectores propios, polinomio característico"
+    ],
+    "evaluacion": "Certámenes (según Reglamento FCFM) — ref. programa 527108",
+    "equiv": "PLEV: 2212 - Álgebra II (carrera matemat) | Cód. equiv.: 527108",
+    "nota": "Se dicta en ambos semestres y también en PLEV."
+  },
+  "523152": {
+    "horario": "2026-2 (Par): Teoría MA 3-4 | Lab JU 1-2, MI 8-9 (LC-EST)"
+  },
+  "523223": {
+    "descripcion": "Primer curso de teoría básica de probabilidades, cimiento de la estadística matemática. Cubre axiomas, combinatoria, variables aleatorias, distribuciones comunes, esperanza, variables múltiples y teorema del límite central.",
+    "contenidos": [
+      "Teoría de probabilidad: conjuntos, axiomas, combinatoria, condicional e independencia",
+      "Transformaciones y esperanzas: valores esperados y función generadora de momentos",
+      "Familias de distribuciones comunes discretas y continuas",
+      "Variables aleatorias múltiples: conjuntas, marginales, condicionales e independencia",
+      "Teorema del límite central y transformaciones bivariantes"
+    ],
+    "evaluacion": "2 certámenes de igual ponderación (50% c/u) — ref. syllabus 523265/523277",
+    "equiv": "523265 / 523277 - Probabilidades I",
+    "horario": "2027-1 (Impar): Teoría LU 5 / MI 8-9 | Práct. MA 10-11",
+    "nota": "Bibliografía ref.: Casella & Berger (Statistical Inference); Bartoszynski & Niewiadomska-Bugaj."
+  },
+  "527110": {
+    "descripcion": "Desarrolla los conceptos, propiedades, métodos y aplicaciones del cálculo diferencial e integral de funciones vectoriales de varias variables reales.",
+    "contenidos": [
+      "Límite y continuidad de funciones de varias variables",
+      "Cálculo diferencial de funciones de varias variables",
+      "Extremos libres y condicionados (Hessiana, multiplicadores de Lagrange)",
+      "Integración múltiple (Riemann, Fubini, polares/cilíndricas/esféricas, impropias)",
+      "Cálculo vectorial: integrales de línea y superficie, teoremas de Green, Gauss y Stokes"
+    ],
+    "evaluacion": "E1 (35%) + E2 (55%) + Tests (10%, 5 mejores de 7) — ref. syllabus 521227",
+    "equiv": "Equiv. programa: 521227 - Cálculo III",
+    "horario": "Ref. 521227 (secc. 5): Teoría LU/MI 10:15 (A-511) | Práct. VI 15:15 (A-214) | Test JU 12:00",
+    "nota": "Se dicta en ambos semestres y también en PLEV. Bibliografía ref.: Marsden & Tromba; Thomas & Finney; Larson."
+  },
+  "523224": {
+    "descripcion": "Introduce los fundamentos de programación aplicada a la estadística y ciencia de datos usando Python: algoritmos, estructuras de datos, OOP, NumPy, Pandas, limpieza de datos, simulación básica y visualización.",
+    "contenidos": [
+      "Fundamentos de programación y Python en ciencia de datos",
+      "Estructuras de datos, control de flujo, funciones, clases y objetos",
+      "Arrays y vectorización con NumPy; generación pseudoaleatoria e I/O",
+      "Análisis de datos con Pandas (DataFrame, groupby, indexación y filtrado)",
+      "Preparación, limpieza de datos y variables categóricas",
+      "Visualización con Matplotlib, Pandas y Seaborn"
+    ],
+    "evaluacion": "Tareas (10%) + Controles teórico-aplicados (30% + 30%) + Proyecto final (30%) — ref. syllabus 523224",
+    "horario": "2027-1 (Impar): Teoría LU 7-8-9 | Lab MI 1-2 / JU 10-11 (LC-EST)",
+    "nota": "Bibliografía ref.: McKinney (2025, Python for Data Analysis); Matthes (2023, Python Crash Course)."
+  },
+  "523253": {
+    "descripcion": "Estudia los modelos estadísticos paramétricos y los mecanismos para especificar valores o rangos de valores posibles para sus parámetros (estimación puntual y por intervalos). Incluye uso de R y Python.",
+    "contenidos": [
+      "Modelos estadísticos paramétricos y semiparamétricos",
+      "Propiedades de la muestra aleatoria y criterios de convergencia",
+      "Principios de reducción de datos (suficiencia, verosimilitud, equivariancia)",
+      "Estimación puntual (momentos, máxima verosimilitud, propiedades asintóticas)",
+      "Estimación por intervalos (método del pivote, intervalos de confianza)"
+    ],
+    "evaluacion": "E1 (35%) + E2 (45%) + Tareas (20%) — ref. syllabus 523296",
+    "equiv": "2026-2: 523296 - Inferencia Estadística I",
+    "horario": "2026-2 (Par, cód. 523296): Teoría LU 8:30–10:00 / 11:00–12:00 (FM 203) | Práct. MA 15:00–17:00",
+    "nota": "Bibliografía ref.: Casella (Statistical Inference), Mendenhall et al., Bartoszinski."
+  },
+  "523254": {
+    "descripcion": "Curso de nivel intermedio de probabilidades que introduce conceptos de teoría de la medida y desarrolla resultados esenciales para la inferencia estadística, con énfasis en variables y vectores aleatorios, esperanza matemática, leyes de convergencia, funciones características y teoremas límite.",
+    "contenidos": [
+      "Introducción: conjuntos, álgebras, sigma-álgebras, Borel y espacio de probabilidad",
+      "Variables aleatorias, función de distribución, vectores aleatorios e independencia",
+      "Esperanza matemática, integral de Stieltjes y teoremas de convergencia (monótona y dominada)",
+      "Ley débil y ley fuerte de los grandes números; lema de Borel-Cantelli",
+      "Función característica y convergencia en distribución",
+      "Teorema central del límite univariado y multivariado; normal multivariada"
+    ],
+    "evaluacion": "P1 (25%) + P2 (25%) + P3 (30%) + Listas de ejercicios (20%) — ref. syllabus 523278",
+    "equiv": "2026-2: 523278 - Probabilidades II",
+    "horario": "2026-2 (Par, cód. 523278): Teoría MA 12:15–13:00 / VI 08:15–09:45 | Ayud./Taller MI 15:15–16:45",
+    "nota": "Bibliografía ref.: James (2002), Rincón (2007), Ross."
+  },
+  "523255": {
+    "descripcion": "Introduce los fundamentos de la gestión y arquitectura de bases de datos relacionales: modelado conceptual y lógico, normalización, consultas en SQL, administración básica, seguridad y respaldo orientados a ciencia de datos.",
+    "contenidos": [
+      "Introducción a la gestión y arquitectura de bases de datos relacionales",
+      "Modelado entidad-relación, modelo relacional y normalización (1FN, 2FN, 3FN, BCNF)",
+      "Lenguaje SQL: DDL, DML, JOINs, subconsultas, CTE, vistas e índices",
+      "Administración y seguridad básica: usuarios, permisos, integridad referencial y respaldo",
+      "Optimización de consultas, planes de ejecución (EXPLAIN) y casos de estudio (data warehouse)"
+    ],
+    "evaluacion": "Talleres (20%) + Ev. 1 (25%) + Ev. 2 SQL (25%) + Proyecto aplicado (30%) — ref. syllabus 2026-2",
+    "horario": "2026-2 (Par): Teoría LU 17:00–19:00 | Lab MI 08:00–10:00 / JU 17:00–19:00",
+    "nota": "Bibliografía ref.: Vyas (2023); Oppel (2020); Strengholt (2022)."
+  },
+  "523256": {
+    "descripcion": "Asignatura teórico-práctica que estudia problemas de optimización en varias variables sujetos a restricciones, resueltos mediante programación lineal, entera, por metas y modelos de transporte.",
+    "contenidos": [
+      "Programación lineal, solución gráfica y análisis de sensibilidad",
+      "Método simplex, método M y método de dos fases",
+      "Análisis de dualidad y sensibilidad (relaciones primal-dual)",
+      "Programación por metas",
+      "Programación lineal entera y algoritmo de ramificación y acotamiento",
+      "Modelo de transporte, asignación (método húngaro) y transbordo"
+    ],
+    "evaluacion": "E1 (45%) + E2 (55%) — ref. syllabus 523270",
+    "equiv": "2026-2: 523270 - Investigación de Operaciones",
+    "horario": "2026-2 (Par, cód. 523270): Teoría JU 10:15–12:45 (FM-206) | Práct. LU 15:15–16:45 (FM-206)",
+    "nota": "Bibliografía ref.: Taha (Investigación de operaciones); Bazaraa (Linear programming and network flows)."
+  },
+  "523304": {
+    "equiv": "Reemplaza 523396",
+    "horario": "2027-1 (Impar): Teoría MA 10-11 / VI 10 | Práct. JU 1-2"
+  },
+  "523306": {
+    "equiv": "Reemplaza 523268",
+    "horario": "2027-1 (Impar): Teoría LU 8-9 / JU 3-4 | Práct. VI 1-2"
+  },
+  "523322": {
+    "equiv": "523427 Control de Calidad (2027-1) / 523454 Gestión de la Calidad (2026-2)",
+    "horario": "2027-1: MI 1-2-3 / LU 3-4 | 2026-2: MI 3-4, VI 5 / MA 10-11"
+  },
+  "523324": {
+    "horario": "2027-1 (Impar): Teoría LU 3-4 | Lab JU 6-7, VI 5-6 (LC-EST)"
+  },
+  "523354": {
+    "equiv": "2026-2: 523401 - Modelos Lineales",
+    "horario": "2026-2 (Par, cód. 523401): Teoría JU 5 / VI 3-4 | Práct. JU 1-2"
+  },
+  "523356": {
+    "equiv": "2026-2: 523397 - Métodos No Paramétricos",
+    "horario": "2026-2 (Par, cód. 523397): Teoría MI 10-11 / VI 5 | Práct. JU 8-9"
+  },
+  "523357": {
+    "descripcion": "Introduce los fundamentos del aprendizaje automático con énfasis en la resolución de problemas reales mediante análisis de datos. Combina teoría y práctica enfocándose en clasificación, regresión, preprocesamiento de datos, evaluación de modelos, interpretabilidad y comunicación de resultados (Python / Scikit-learn).",
+    "contenidos": [
+      "Introducción al aprendizaje automático y aplicaciones interdisciplinarias",
+      "Preparación y transformación de datos (limpieza, imputación, escalamiento, codificación)",
+      "Modelos supervisados: regresión lineal/logística, árboles de decisión, Random Forest y Boosting",
+      "Evaluación de modelos: accuracy, precision, recall, F1, AUC, curvas ROC y validación cruzada",
+      "Automatización de flujos con pipelines en Scikit-learn y búsqueda de hiperparámetros",
+      "Interpretabilidad: importancia de variables, dependencia parcial y SHAP",
+      "Proyecto aplicado interdisciplinario"
+    ],
+    "evaluacion": "Tareas (20%) + Controles prácticos (40%) + Proyecto aplicado interdisciplinario (40%) — ref. syllabus 523357",
+    "horario": "2026-2 (Par): LU 3-4 / MA 2 / VI 7-8 (LC-EST)",
+    "nota": "Bibliografía ref.: Hastie, Tibshirani & Friedman (2017); Géron (2022); Shalev-Shwartz & Ben-David (2014)."
+  },
+  "523408": {
+    "equiv": "2027-1: 523403 - Modelos Lineales Generalizados",
+    "horario": "2027-1 (Impar, cód. 523403): Teoría LU 1-2 / VI 4-5 | Lab MI 10-11"
+  },
+  "523410": {
+    "equiv": "2027-1: 523435 - Series de Tiempo I",
+    "horario": "2027-1 (Impar, cód. 523435): Teoría MA 5 / JU 3-4 | Lab LU 8-9"
+  },
+  "523420": {
+    "equiv": "2027-1: 523488 - Diseño de Experimentos",
+    "horario": "2027-1 (Impar, cód. 523488): Teoría MI 4 / JU 8-9 | Lab MA 3-4, MI 8-9"
+  },
+  "523422": {
+    "horario": "2027-1 (Impar): horario por asignar"
+  },
+  "523451": {
+    "equiv": "2026-2: 523585 - Geoestadística",
+    "horario": "2026-2 (Par, cód. 523585): Teoría JU 3-4-5 | Lab VI 1-2"
+  },
+  "523458": {
+    "equiv": "2026-2: 523491 - Econometría",
+    "horario": "2026-2 (Par, cód. 523491): Teoría LU 4-5 / MA 3-4 | Lab JU 1-2"
+  },
+  "523459": {
+    "equiv": "2026-2: 523453 - Análisis Bayesiano",
+    "horario": "2026-2 (Par, cód. 523453): Teoría MA 8-9 / VI 3 | Lab LU 8-9"
+  },
+  "523469": {
+    "equiv": "2026-2: 523428 - Análisis de Datos Multivariados",
+    "horario": "2026-2 (Par, cód. 523428): Teoría LU 2-3 / MA 5 | Lab VI 3-4"
+  },
+  "523518": {
+    "equiv": "2027-1: 523567 - Seminario de Proyecto de Título",
+    "horario": "2027-1 (Impar, cód. 523567): MA 2-3 / 4-5 (of. 611)"
+  },
+  "523522": {
+    "equiv": "2026-2 / 2027-1: 523593 - Proyecto de Título",
+    "horario": "A convenir (ambos semestres)"
+  }
+}

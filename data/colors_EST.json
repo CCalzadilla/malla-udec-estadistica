@@ -1,0 +1,9 @@
+{
+  "MAT": ["#11296b", "Matemáticas"],
+  "EST": ["#00509d", "Estadística"],
+  "PRG": ["#ffcb05", "Programación/Datos"],
+  "IDI": ["#ffdb57", "Idiomas"],
+  "ELE": ["#00509d", "Electivo"],
+  "PRO": ["#11296b", "Proyecto"],
+  "OTR": ["#ffcb05", "Otros"]
+}
