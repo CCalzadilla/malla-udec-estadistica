@@ -1,5 +1,6 @@
 # Malla Interactiva — Ingeniería Estadística (UdeC)
 
+[![Ver Malla Interactiva](https://img.shields.io/badge/Malla%20Interactiva-GitHub%20Pages-005696?style=flat&logo=github)](https://ccalzadilla.github.io/malla-udec-estadistica/)
 ![D3.js](https://img.shields.io/badge/D3.js-v5%20SVG-F9A03C?style=flat&logo=d3dotjs&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-4.4.1-7952B3?style=flat&logo=bootstrap&logoColor=white)
 ![jQuery](https://img.shields.io/badge/jQuery-3.4.1-0769AD?style=flat&logo=jquery&logoColor=white)
@@ -7,6 +8,8 @@
 ![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-brightgreen?style=flat)
 
 Plataforma web interactiva para visualizar y planificar la malla curricular de **Ingeniería Estadística** de la **Universidad de Concepción (UdeC)**. Es una adaptación independiente desarrollada por [Catalina Calzadilla](https://github.com/CCalzadilla) y basada en el proyecto open-source [booterman98/malla-interactiva](https://github.com/booterman98/malla-interactiva).
+
+**Acceder a la malla interactiva:** https://ccalzadilla.github.io/malla-udec-estadistica/
 
 ## Características
 - Visualización de los **10 semestres**, **47 asignaturas** y **208 créditos UdeC**.
