@@ -1,4 +1,4 @@
-const ASSET_VERSION = '20261221-2';
+const ASSET_VERSION = '20261221-3';
 window.ASSET_VERSION = ASSET_VERSION;
 
 function getEffectiveTheme() {
@@ -382,6 +382,7 @@ function doRendering () {
           malla.updateStats()
           malla.displayCreditSystem()
           malla.showColorDescriptions(".color-description")
+          refreshMallaFontLayout()
       }).catch(onDrawError)
       drawnMalla.then(() => {
           if (prioridad){

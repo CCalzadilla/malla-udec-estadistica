@@ -483,14 +483,27 @@ class Ramo {
         this.wrap(this.labelSize.width, this.labelSize.height);
     }
 
-    // Ajusta la etiqueta a OpenDyslexic: prueba tamaños y recompone las líneas
-    // para aprovechar el ancho disponible antes de reducir la letra.
-    fitWrappedLabel(text, sizeX, sizeY, lineHeight) {
+    // Recompone y ajusta la etiqueta: prueba tamaños de mayor a menor y
+    // redistribuye las líneas en cada paso para aprovechar el ancho y alto.
+    fitWrappedLabel(text, sizeX, sizeY, lineHeight, minFontSize = 8) {
         const words = text.text().split(/\s+/).filter(Boolean);
+        const startSize = 12;
+        const step = 0.5;
         let chosenLines = null;
+        let chosenSize = minFontSize;
 
-        for (let fontSize = 12; fontSize >= 4; fontSize--) {
+        const measureHeight = () => {
+            try {
+                const bbox = text.node().getBBox();
+                if (bbox && bbox.height > 0) return bbox.height;
+            } catch (e) {}
+            return text.node().getBoundingClientRect().height;
+        };
+
+        for (let fontSize = startSize; fontSize >= minFontSize; fontSize -= step) {
+            const sizeStr = String(fontSize) + "px";
             text.attr("font-size", String(fontSize));
+            text.style("font-size", sizeStr);
             text.text(null);
             const probe = text.append("tspan")
                 .attr("x", text.attr("x"))
@@ -531,25 +544,49 @@ class Ramo {
             });
             text.attr("dy", 0);
 
-            if (text.node().getBoundingClientRect().height <= sizeY - 5 || fontSize === 4) {
+            if (measureHeight() <= sizeY - 4 || fontSize <= minFontSize) {
                 chosenLines = lines;
+                chosenSize = fontSize;
                 break;
             }
         }
 
         if (!chosenLines) {
-            // Respaldo: mantiene el nombre visible aunque no quepa en el ancho
-            text.attr("font-size", "4");
+            // Respaldo: envuelve las palabras al tamaño mínimo legible sin colapsar el texto
+            const fallbackSize = Math.max(7, minFontSize - 1);
+            text.attr("font-size", String(fallbackSize));
+            text.style("font-size", String(fallbackSize) + "px");
             text.text(null);
-            text.append("tspan")
+            const probe = text.append("tspan")
                 .attr("x", text.attr("x"))
                 .attr("dominant-baseline", "central")
-                .attr("dy", "0em")
-                .text(words.join(" "));
-            text.attr("dy", 0);
-            return;
+                .attr("dy", "0em");
+            const lines = [];
+            let currentLine = [];
+            for (const word of words) {
+                currentLine.push(word);
+                probe.text(currentLine.join(" "));
+                if (probe.node().getComputedTextLength() > sizeX && currentLine.length > 1) {
+                    currentLine.pop();
+                    lines.push(currentLine.join(" "));
+                    currentLine = [word];
+                }
+            }
+            if (currentLine.length) lines.push(currentLine.join(" "));
+            text.text(null);
+            lines.forEach((line, index) => {
+                text.append("tspan")
+                    .attr("x", text.attr("x"))
+                    .attr("dominant-baseline", "central")
+                    .attr("dy", (index === 0 ? 0 : lineHeight) + "em")
+                    .text(line);
+            });
+            chosenLines = lines;
+            chosenSize = fallbackSize;
         }
 
+        text.attr("font-size", String(chosenSize));
+        text.style("font-size", String(chosenSize) + "px");
         if (chosenLines.length !== 1) {
             const firstTspan = text.selectAll("tspan").filter((d, i) => i === 0);
             firstTspan.attr("dy", -(lineHeight * chosenLines.length / 2 - lineHeight / 2) + "em");
@@ -558,83 +595,13 @@ class Ramo {
     }
 
     // función para encuadrar texto
-    wrap(sizeX,sizeY) {
+    wrap(sizeX, sizeY) {
         let text = this.ramo.select(".ramo-label");
         if (document.documentElement.getAttribute("data-font") === "dyslexic") {
-            this.fitWrappedLabel(text, sizeX + 4, sizeY, 1.2);
+            this.fitWrappedLabel(text, sizeX + 4, sizeY, 1.2, 6);
             return;
         }
-        // let emEquivalent = convertEm(1, text.node());
-        let words = text.text().split(/\s+/).reverse(),
-            word,
-            line = [],
-            lineNumber = 0,
-            lineHeight = 1.1, // ems
-/*            y = text.attr("y"),
-            dy = 0,*/
-            fontsize = parseInt(text.attr("font-size"),10),
-            tspan = text.text(null).append("tspan").attr("x", text.attr("x")).attr("dominant-baseline", "central").attr("dy", 0 + "em"),
-            textLines,
-            textHeight;
-            word = words.pop();
-        const MIN_FONT_SIZE = 4;
-        while (word) {
-            line.push(word);
-            tspan.text(line.join(" "));
-            while (tspan.node().getComputedTextLength() > sizeX) {
-                if (line.length === 1) {
-                    if (fontsize <= MIN_FONT_SIZE) break;
-                    text.attr("font-size", String(--fontsize));
-                }
-                else {
-                    line.pop();
-                    tspan.text(line.join(" "));
-                    line = [word];
-                    // console.log(lineNumber + 1, lineHeight, dy, (lineNumber + 1) * lineHeight + dy,((lineNumber + 1) * lineHeight + dy) + "em");
-                    tspan = text.append("tspan").attr("x", text.attr("x")).attr("dominant-baseline", "central").attr("dy",  lineHeight + "em").text(word);
-                }
-            }
-            word = words.pop();
-        }
-        let texts = text.selectAll('tspan');
-        text.attr("dy", 0); // forzar actualización de ems
-
-        textLines = texts._groups[0].length;
-        textHeight = text.node().getBoundingClientRect().height;
-
-
-        while (textHeight > sizeY - 5 && fontsize > MIN_FONT_SIZE) {
-            text.attr("font-size", String(--fontsize));
-            text.attr("dy", 0); // forzar actualización de ems
-            textHeight = text.node().getBoundingClientRect().height;
-            lineNumber = 0;
-        }
-
-        if (textLines !== 1) {
-            let firstTspan = texts.filter(function (d, i) { return i === 0 });
-            firstTspan.attr("dy", - (lineHeight * textLines / 2 - lineHeight / 2) + "em");
-        }
-
-        text.attr("dy", 0); // forzar actualización de ems
-
-
-        // Funciones
-        // function getElementFontSize(context) {
-        //     // Returns a number
-        //     return parseFloat(
-        //         // of the computed font-size, so in px
-        //         getComputedStyle(
-        //             // for the given context
-        //             context ||
-        //             // or the root <html> element
-        //             document.documentElement
-        //         ).fontSize
-        //     );
-        // }
-
-        // function convertEm(value, context) {
-        //     return value * getElementFontSize(context);
-        // }
+        this.fitWrappedLabel(text, sizeX + 2, sizeY, 1.15, 8);
     }
 
     // retorna true si el color contrasta mejor con texto blanco
