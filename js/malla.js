@@ -71,8 +71,9 @@ class Malla {
             this.fullCareerName = fullCareerName
             let promises = [];
     
-            promises.push(d3.json( relaPath + "data/data_" + this.currentMalla + ".json"));
-            promises.push(d3.json( relaPath + "data/colors_" + this.currentMalla + ".json"));
+            const version = window.ASSET_VERSION || '20261221-2';
+            promises.push(d3.json(relaPath + "data/data_" + this.currentMalla + ".json?v=" + version, { cache: 'no-cache' }));
+            promises.push(d3.json(relaPath + "data/colors_" + this.currentMalla + ".json?v=" + version, { cache: 'no-cache' }));
             return Promise.all(promises).then(values => {this.setMallaAndCategories(values[0], values[1])})
 
         }

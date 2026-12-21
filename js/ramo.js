@@ -577,11 +577,13 @@ class Ramo {
             textLines,
             textHeight;
             word = words.pop();
+        const MIN_FONT_SIZE = 4;
         while (word) {
             line.push(word);
             tspan.text(line.join(" "));
             while (tspan.node().getComputedTextLength() > sizeX) {
                 if (line.length === 1) {
+                    if (fontsize <= MIN_FONT_SIZE) break;
                     text.attr("font-size", String(--fontsize));
                 }
                 else {
@@ -601,7 +603,7 @@ class Ramo {
         textHeight = text.node().getBoundingClientRect().height;
 
 
-        while (textHeight > sizeY - 5) {
+        while (textHeight > sizeY - 5 && fontsize > MIN_FONT_SIZE) {
             text.attr("font-size", String(--fontsize));
             text.attr("dy", 0); // forzar actualización de ems
             textHeight = text.node().getBoundingClientRect().height;

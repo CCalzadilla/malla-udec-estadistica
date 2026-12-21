@@ -1,3 +1,6 @@
+const ASSET_VERSION = '20261221-2';
+window.ASSET_VERSION = ASSET_VERSION;
+
 function getEffectiveTheme() {
     const saved = localStorage.getItem('theme');
     if (saved === 'dark' || saved === 'light') return saved;
@@ -119,16 +122,28 @@ applyFont(getFontPreference());
 
 // La aplicación ya no usa Service Worker. Limpiamos registros/cachés antiguos
 // que puedan estar sirviendo versiones viejas de los scripts o datos.
+const clearOldCaches = typeof caches !== 'undefined'
+    ? caches.keys()
+        .then(keys => Promise.all(keys.map(key => caches.delete(key))))
+        .catch(() => {})
+    : Promise.resolve();
+
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations()
-        .then(registrations => registrations.forEach(registration => registration.unregister()))
-        .catch(() => {});
-}
-if (typeof caches !== 'undefined') {
-    caches.keys()
-        .then(keys => Promise.all(keys
-            .filter(key => key === 'precache-v3' || key === 'runtime')
-            .map(key => caches.delete(key))))
+        .then(registrations => Promise.all(registrations.map(registration => registration.unregister())))
+        .then(results => {
+            const unregisteredAny = results.some(Boolean);
+            return clearOldCaches.then(() => {
+                if (unregisteredAny) {
+                    try {
+                        if (!sessionStorage.getItem('sw_cleaned_v2')) {
+                            sessionStorage.setItem('sw_cleaned_v2', '1');
+                            window.location.reload();
+                        }
+                    } catch (err) {}
+                }
+            });
+        })
         .catch(() => {});
 }
 
@@ -209,14 +224,19 @@ if (params.get('SCT') === "false")
     let promises = []
     let welcomeTexts = {}
     includes.forEach(include => {
-        let fileURL = relaPath + 'views/' + include.attributes['data-include'].nodeValue + '.html';
-        promises.push(fetch(fileURL).then(response => response.text())
-            .then(data => {
-                include.insertAdjacentHTML("afterbegin", data)
-            }))
+        let fileURL = relaPath + 'views/' + include.attributes['data-include'].nodeValue + '.html?v=' + ASSET_VERSION;
+        promises.push(fetch(fileURL, { cache: 'no-cache' }).then(response => {
+            if (!response.ok) throw new Error('HTTP ' + response.status + ' al cargar ' + fileURL);
+            return response.text();
+        }).then(data => {
+            include.insertAdjacentHTML("afterbegin", data)
+        }))
     })
-    let fileURL = relaPath + "data/welcomeTexts.json"
-    promises.push(fetch(fileURL).then(response => response.json()))
+    let fileURL = relaPath + "data/welcomeTexts.json?v=" + ASSET_VERSION
+    promises.push(fetch(fileURL, { cache: 'no-cache' }).then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status + ' al cargar ' + fileURL);
+        return response.json();
+    }))
     let bigPromise = Promise.all(promises).then((datas) => {
         welcomeTexts = datas.pop()[texts]
 
@@ -270,7 +290,11 @@ if (params.get('SCT') === "false")
             goToContact.classList.add("active")
         goToContact.setAttribute("href", relaPath + "contact/")
         home.setAttribute("href", relaPath + '?m=' + carr)
-        return fetch(relaPath + 'data/carreras.json')
+        const carrerasURL = relaPath + 'data/carreras.json?v=' + ASSET_VERSION;
+        return fetch(carrerasURL, { cache: 'no-cache' }).then(response => {
+            if (!response.ok) throw new Error('HTTP ' + response.status + ' al cargar ' + carrerasURL);
+            return response;
+        })
     }).then(response => response.json()).then((careers,) => {
         //if (!mallaPersonal) {
             let tabTpl1 = document.querySelector('script[data-template="tab-template1"]').text.split(/\${(.+?)}/g);
@@ -385,7 +409,7 @@ function doRendering () {
 
           // Cargar metadatos adicionales (equivalencias y horarios referenciales)
           window.subjectInfoData = {}
-          fetch(relaPath + "data/info_" + carr + ".json")
+          fetch(relaPath + "data/info_" + carr + ".json?v=" + ASSET_VERSION, { cache: 'no-cache' })
               .then(r => r.ok ? r.json() : {})
               .then(info => { window.subjectInfoData = info || {} })
               .catch(() => {})
