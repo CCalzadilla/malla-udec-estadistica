@@ -4,16 +4,88 @@ function getEffectiveTheme() {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+function getContrastPreference() {
+    const saved = localStorage.getItem('contrast');
+    if (saved === 'high' || saved === 'normal') return saved;
+    if (window.matchMedia && (
+        window.matchMedia('(prefers-contrast: more)').matches ||
+        window.matchMedia('(forced-colors: active)').matches
+    )) {
+        return 'high';
+    }
+    return 'normal';
+}
+
+function getFontPreference() {
+    return localStorage.getItem('font') === 'dyslexic' ? 'dyslexic' : 'default';
+}
+
+let activeMalla = null;
+let fontLayoutRequest = 0;
+
+function waitForCurrentFont() {
+    if (!document.fonts || typeof document.fonts.load !== 'function') return Promise.resolve();
+    const family = getFontPreference() === 'dyslexic' ? 'OpenDyslexic' : 'Plus Jakarta Sans';
+    const weights = family === 'OpenDyslexic' ? ['400', '700'] : ['400', '500', '600', '700'];
+    return Promise.all(
+        weights.map(weight => document.fonts.load(`${weight} 16px "${family}"`))
+    ).then(() => document.fonts.ready).catch(() => {});
+}
+
+function waitForInitialFont() {
+    if (getFontPreference() !== 'dyslexic') return Promise.resolve();
+    return waitForCurrentFont();
+}
+
+function refreshMallaFontLayout() {
+    const requestId = ++fontLayoutRequest;
+    return waitForCurrentFont().then(() => {
+        if (requestId !== fontLayoutRequest) return;
+        if (activeMalla && typeof activeMalla.refitLabels === 'function') {
+            activeMalla.refitLabels();
+        }
+    }).catch(() => {});
+}
+
+function updateThemeMetaColor(theme) {
+    const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
+    if (!themeMetas.length) return;
+    const highContrast = getContrastPreference() === 'high';
+    let color;
+    if (highContrast) {
+        color = theme === 'dark' ? '#000000' : '#FFFFFF';
+    } else {
+        color = theme === 'dark' ? '#0B1220' : '#F4F6FA';
+    }
+    themeMetas.forEach(meta => meta.setAttribute('content', color));
+}
+
+function applyContrast(contrast) {
+    const root = document.documentElement;
+    const isHigh = contrast === 'high';
+    if (isHigh) {
+        root.setAttribute('data-contrast', 'high');
+    } else {
+        root.removeAttribute('data-contrast');
+    }
+    const btn = document.getElementById('contrastToggle');
+    if (btn) {
+        const contrastIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>';
+        btn.innerHTML = contrastIcon + '<span>Alto contraste</span>';
+        btn.setAttribute('aria-pressed', isHigh ? 'true' : 'false');
+        btn.removeAttribute('aria-label');
+        btn.title = isHigh ? 'Desactivar alto contraste' : 'Activar alto contraste';
+    }
+    updateThemeMetaColor(getEffectiveTheme());
+}
+
 function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     const darkLink = document.getElementById('dark-mode-css');
     if (darkLink) {
         darkLink.media = theme === 'dark' ? 'all' : 'not all';
     }
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) {
-        themeMeta.setAttribute('content', theme === 'dark' ? '#0B1220' : '#F4F6FA');
-    }
+    updateThemeMetaColor(theme);
     const btn = document.getElementById('themeToggle');
     if (btn) {
         const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
@@ -23,7 +95,27 @@ function applyTheme(theme) {
     }
 }
 
+function applyFont(font) {
+    const root = document.documentElement;
+    const isDyslexic = font === 'dyslexic';
+    if (isDyslexic) {
+        root.setAttribute('data-font', 'dyslexic');
+    } else {
+        root.removeAttribute('data-font');
+    }
+    const btn = document.getElementById('fontToggle');
+    if (btn) {
+        const fontIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19L7 5l4.5 14"/><path d="M4.1 14.5h5.8"/><path d="M14 19v-8.5a2.5 2.5 0 0 1 5 0V19"/><path d="M14 14a2.5 2.5 0 0 1 5 0"/></svg>';
+        btn.innerHTML = fontIcon + '<span>Dislexia</span>';
+        btn.setAttribute('aria-pressed', isDyslexic ? 'true' : 'false');
+        btn.setAttribute('aria-label', isDyslexic ? 'Desactivar fuente OpenDyslexic para dislexia' : 'Activar fuente OpenDyslexic para dislexia');
+        btn.title = isDyslexic ? 'Desactivar fuente OpenDyslexic para dislexia' : 'Activar fuente OpenDyslexic para dislexia';
+    }
+}
+
+applyContrast(getContrastPreference());
 applyTheme(getEffectiveTheme());
+applyFont(getFontPreference());
 
 // La aplicación ya no usa Service Worker. Limpiamos registros/cachés antiguos
 // que puedan estar sirviendo versiones viejas de los scripts o datos.
@@ -46,7 +138,8 @@ function showFatalError(message) {
     if (canvas) {
         canvas.innerHTML = '';
         const box = document.createElement('p');
-        box.style.cssText = 'margin:2rem auto;max-width:640px;padding:1rem 1.25rem;border-radius:10px;border:1px solid #fca5a5;background:rgba(239,68,68,.12);color:#b91c1c;font-weight:500;';
+        box.className = 'fatal-error-box';
+        box.setAttribute('role', 'alert');
         box.textContent = text;
         canvas.appendChild(box);
     }
@@ -68,19 +161,11 @@ function render(props) {
 }
 let relaPath = './'
 let prioridad = document.URL.includes('prioridad')
-let personalizar = document.URL.includes('personalizar')
-let mallaPersonal = document.URL.includes("malla.")
 let contact = document.URL.includes("contact")
 let fullCareerName = ""
-let homologatedTo = null
-let homologatedName = ""
 let texts = "Malla"
-if (mallaPersonal)
-    texts = "Personal"
-else if (prioridad)
+if (prioridad)
     texts = "Prioridad"
-else if (personalizar)
-    texts = "Generadora"
 
 if (texts !== "Malla" || contact) {
     relaPath = '../'
@@ -138,7 +223,6 @@ if (params.get('SCT') === "false")
         let home = document.getElementById("goToHome")
         let mallaLink = document.getElementById("goToMalla")
         let calculator = document.getElementById("goToCalculator")
-        let generator = document.getElementById("goToGenerator")
         let goToContact = document.getElementById("contact")
         let footerContact = document.getElementById("footerContact")
         const themeBtn = document.getElementById("themeToggle")
@@ -150,35 +234,43 @@ if (params.get('SCT') === "false")
                 applyTheme(next);
             })
         }
+        const contrastBtn = document.getElementById("contrastToggle")
+        if (contrastBtn) {
+            applyContrast(getContrastPreference())
+            contrastBtn.addEventListener("click", () => {
+                const next = getContrastPreference() === 'high' ? 'normal' : 'high';
+                localStorage.setItem('contrast', next);
+                applyContrast(next);
+            })
+        }
+        const fontBtn = document.getElementById("fontToggle")
+        if (fontBtn) {
+            applyFont(getFontPreference())
+            fontBtn.addEventListener("click", () => {
+                const next = getFontPreference() === 'dyslexic' ? 'default' : 'dyslexic';
+                localStorage.setItem('font', next);
+                applyFont(next);
+                refreshMallaFontLayout();
+            })
+        }
         if (mallaLink) {
             mallaLink.setAttribute("href", relaPath + '?m=' + carr)
-            if (!prioridad && !personalizar && !contact) {
+            if (!prioridad && !contact) {
                 mallaLink.classList.add("active")
             }
         }
         if (footerContact) {
             footerContact.setAttribute("href", relaPath + "contact/")
         }
-        if (!mallaPersonal) {
-            if (!prioridad)
-                calculator.setAttribute("href", relaPath + 'prioridad/?m=' + carr)
-            else
-                calculator.classList.add("active")
-            if (generator) {
-                if (!personalizar)
-                    generator.setAttribute("href", relaPath + 'personalizar/?m=' + carr)
-                else {
-                    generator.classList.add("active")
-                    document.getElementById("generate").setAttribute("href", "./malla.html?m=" + carr)
-                }
-            }
-        } else if (generator)
-            generator.setAttribute("href", relaPath + 'personalizar/?m=' + carr)
+        if (!prioridad)
+            calculator.setAttribute("href", relaPath + 'prioridad/?m=' + carr)
+        else
+            calculator.classList.add("active")
         if (contact)
             goToContact.classList.add("active")
         goToContact.setAttribute("href", relaPath + "contact/")
         home.setAttribute("href", relaPath + '?m=' + carr)
-        return fetch(relaPath + '/data/carreras.json')
+        return fetch(relaPath + 'data/carreras.json')
     }).then(response => response.json()).then((careers,) => {
         //if (!mallaPersonal) {
             let tabTpl1 = document.querySelector('script[data-template="tab-template1"]').text.split(/\${(.+?)}/g);
@@ -190,25 +282,15 @@ if (params.get('SCT') === "false")
             careers.forEach(career => {
                 if (career['Link'] === carr) {
                     fullCareerName = career["Nombre"]
-                    homologatedTo = career["homologatedTo"]
                     welcomeTexts["welcomeTitle"] = welcomeTexts["welcomeTitle"].replace("CARRERA", career['Nombre'])
                     $('.carrera').text(career['Nombre'])
-                    if (mallaPersonal) {
-                     let title = document.title
-                     document.title = title + " basada en " + career['Nombre']
-                    } else {
-                        let title = document.title.slice(0, 17)
-                        title += " " + career['Nombre']
-                        title += document.title.slice(17)
-                        document.title = title
-                    }
+                    let title = document.title.slice(0, 17)
+                    title += " " + career['Nombre']
+                    title += document.title.slice(17)
+                    document.title = title
                 }
             });
 
-            homo = careers.find((career) => career['Link'] == homologatedTo)
-            if (homo != null) {
-                homologatedName = homo["Nombre"]
-            }
             $('#carreras1-nav').append(careers.map(function (values) {
                 return tabTpl1.map(render(values)).join('');
             }));
@@ -222,14 +304,6 @@ if (params.get('SCT') === "false")
     })
 // }
 
-function removeHomologatedPopUp() {
-    d3.selectAll(".inset-overlay").style("-webkit-backdrop-filter", "blur(0px) contrast(100%)");
-    d3.selectAll(".inset-overlay").style("backdrop-filter", "blur(0px) contrast(100%)");
-    d3.select(".overlay-content").transition().style("filter", "opacity(0)")
-    d3.select(".inset-overlay").transition().style("filter", "opacity(0)").on('end', function() {
-        d3.select(this).remove();
-    })
-}
 function removePopUp() {
     d3.select("body").style("overflow", "initial")
     d3.selectAll(".overlay").style("-webkit-backdrop-filter", "blur(0px) contrast(100%)");
@@ -255,11 +329,6 @@ function doRendering () {
           if (creditsExampleEl) {
               creditsExampleEl.textContent = "Créditos UdeC";
           }
-          const creditsNumEl = document.getElementById("creditsNumberExample");
-          if (creditsNumEl) {
-              let credit = parseInt(creditsNumEl.textContent);
-              creditsNumEl.textContent = (Math.round(credit * 5 / 3)).toString()
-          }
       }
 
 
@@ -268,52 +337,15 @@ function doRendering () {
       if (prioridad) {
           malla = new Malla(sct, SelectableRamo, 0.804, 1)
           malla.enableCreditsSystem()
-          document.getElementById("custom-credits-USM").addEventListener("input", function updateSCTPlaceholder() {
-              if (this.value == "")
-                  document.getElementById("custom-credits-SCT").setAttribute("placeholder", "Ingrese un valor")
-              else
-                  document.getElementById("custom-credits-SCT").setAttribute("placeholder", Math.round(this.value * 5/3).toString())
-          })
-
-      } else if (personalizar && !mallaPersonal) {
-          malla = new Malla(sct, SelectableRamo, 0.804, 1)
-          malla.enableCreditsSystem()
-          document.getElementById("custom-credits-USM").addEventListener("input", function updateSCTPlaceholder() {
-              if (this.value == "")
-                  document.getElementById("custom-credits-SCT").setAttribute("placeholder", "Ingrese un valor")
-              else
-                document.getElementById("custom-credits-SCT").setAttribute("placeholder", Math.round(this.value * 5/3).toString())
-          })
-          document.getElementById("custom-creditsa-USM").addEventListener("input", function updateSCTPlaceholder() {
-              if (this.value == "")
-                  document.getElementById("custom-creditsa-SCT").setAttribute("placeholder", "Ingrese un valor")
-              else
-                  document.getElementById("custom-creditsa-SCT").setAttribute("placeholder", Math.round(this.value * 5/3).toString())
-          })
-
-
-          //document.getElementById("#reset").addEventListener("click", () => malla.semesterManager.cleanSemester())
-          //document.getElementById("#resetc").addEventListener("click", () => malla.semesterManager.cleanAll())
-      } else  if (mallaPersonal) {
-          malla = new CustomMalla(sct)
-          document.getElementById("cleanApprovedButton").addEventListener("click",() => malla.cleanSubjects())
-          malla.enableCreditsStats()
-          malla.enableCreditsSystem()
       } else {
           malla = new Malla(sct);
           malla.enableCreditsStats()
           malla.enableCreditsSystem()
           malla.enableSave()
-           if (homologatedTo != null) {
-                let homologatedMalla = new MallaHomologated(sct)
-                let manager = new MallaManager(malla, homologatedMalla)
-                fulfillBeforeFirstRender.push(homologatedMalla.setCareer(homologatedTo, homologatedName, relaPath))
-               document.getElementById("homologate").addEventListener("click", () => manager.renderHomologateMalla())
-               document.getElementById("homologate").classList.remove("d-none")
-           }
           document.getElementById("cleanApprovedButton").addEventListener("click", () => malla.cleanSubjects())
 
       }
+      activeMalla = malla
       fulfillBeforeFirstRender.push(malla.setCareer(carr, fullCareerName, relaPath))
       let drawnMalla = Promise.all(fulfillBeforeFirstRender) .then((val) => {
           return malla.drawMalla(".canvas")
@@ -333,16 +365,10 @@ function doRendering () {
               semesterManager.subjectsInManySemesters = true
               semesterManager.mallaEditor.loadSubjects()
           }
-          else if (personalizar && !mallaPersonal) {
-              semesterManager = new Generator(malla, "#priorix")
-              semesterManager.mallaEditor.loadSubjects()
-              semesterManager.mallaEditor.loadCategories()
-          }
           malla.setSemesterManager(semesterManager)
-          malla.generateCode()
 
           const initMallaState = () => {
-              if (prioridad || (personalizar && !mallaPersonal)) {
+              if (prioridad) {
                   if (malla.semesterManager) malla.semesterManager.loadSemesters()
               } else {
                   malla.loadApproved()
@@ -486,7 +512,9 @@ function doRendering () {
                       exportedAt: new Date().toISOString(),
                       approvedRamos: localStorage.getItem(approvedKey),
                       priorixUserData: localStorage.getItem(gradesKey),
-                      theme: localStorage.getItem("theme")
+                      theme: localStorage.getItem("theme"),
+                      contrast: localStorage.getItem("contrast"),
+                      font: localStorage.getItem("font")
                   }
                   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" })
                   const url = URL.createObjectURL(blob)
@@ -519,6 +547,12 @@ function doRendering () {
                           }
                           if (data.theme === "dark" || data.theme === "light") {
                               localStorage.setItem("theme", data.theme)
+                          }
+                          if (data.contrast === "high" || data.contrast === "normal") {
+                              localStorage.setItem("contrast", data.contrast)
+                          }
+                          if (data.font === "dyslexic" || data.font === "default") {
+                              localStorage.setItem("font", data.font)
                           }
                           location.reload()
                       } catch (err) {
@@ -561,7 +595,7 @@ function changeCreditsSystem() {
     document.location.search = kvp.join('&');
 }
 
-bigPromise.then(() => {
+bigPromise.then(() => waitForInitialFont()).then(() => {
     try {
         doRendering()
     } catch (err) {

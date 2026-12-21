@@ -35,7 +35,6 @@ class SemesterManager {
 
     // agrega la asignatura al semestre
     addSubject(subject) {
-        console.log(this.selectedPerSemester[this.semester])
         let undefinedSemester = this.selectedPerSemester[this.semester] === undefined
         if (!undefinedSemester) {
             let semesterEmpty = this.selectedPerSemester[this.semester].length === 0
@@ -182,14 +181,12 @@ class SemesterManager {
 
 
     loadSemesters() {
-        console.log("Fake Loading...")
         // load all semesters from cache
     }
 
     saveSemesters() {
         if (this.saveEnabled) {
             // Save all semesters
-            console.log("Fake Saving...")
         }
     }
 }

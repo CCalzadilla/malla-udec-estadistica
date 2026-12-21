@@ -28,11 +28,10 @@ class Ramo {
         this.prer = new Set(prer);
         if (creditsSCT){
             this.creditsSCT = creditsSCT
-            this.USMtoSCT = false
         } else {
-            this.creditsSCT = Math.round(credits * 5 / 3)
-            this.USMtoSCT = true
+            this.creditsSCT = credits
         }
+        this.USMtoSCT = false
         this.dictatesIn = dictatesIn
         this.plev = Boolean(plev)
 
@@ -56,13 +55,13 @@ class Ramo {
         return this.credits;
     }
 
-    // Actualiza uno o ambos créditos dependiendo de los valores de entrada
+    // Actualiza los créditos de la asignatura (sistema único UdeC)
     updateCredits(creditsUSM, creditsSCT = 0) {
         this.credits = creditsUSM
         if (creditsSCT)
             this.creditsSCT = creditsSCT
         else
-            this.creditsSCT = Math.round(creditsUSM * 5 / 3)
+            this.creditsSCT = creditsUSM
     }
 
     // Retorna los creditos del tipo correcto según como el usuario lo pida
@@ -249,7 +248,11 @@ class Ramo {
         // prerr circles!
         this.drawPrers(posX, posY, sizeX, sizeY, scaleX);
         this.createActionListeners();
-        this.wrap(sizeX - 8, sizeY / 5 * 3);
+        this.labelSize = {
+            width: sizeX - 8,
+            height: sizeY / 5 * 3
+        };
+        this.wrap(this.labelSize.width, this.labelSize.height);
     }
 
     drawPrers(posX, posY, sizeX, sizeY, scaleX, graybar = sizeY / 5) {
@@ -454,21 +457,113 @@ class Ramo {
             if (r.constructor === Array) {
                 for (let subR of r) {
                     if (!_a.has(subR)) {
+                        this.ramo.classed("prer-locked", true);
                         this.ramo.select(".non-approved").transition().delay(20).attr("opacity", "0.71");
                         return;
                     }
                 }
             } else if (!_a.has(r)) {
+                this.ramo.classed("prer-locked", true);
                 this.ramo.select(".non-approved").transition().delay(20).attr("opacity", "0.71");
                 return;
             }
         }
+        this.ramo.classed("prer-locked", false);
         this.ramo.select(".non-approved").transition().delay(20).attr("opacity", "0.0");
+    }
+
+    // Reajusta la etiqueta cuando cambia la tipografía (por ejemplo, OpenDyslexic)
+    refitLabel() {
+        if (!this.ramo || !this.labelSize) return;
+        const text = this.ramo.select(".ramo-label");
+        if (text.empty()) return;
+        text.text(this.name);
+        text.attr("font-size", 12);
+        text.attr("dy", 0);
+        this.wrap(this.labelSize.width, this.labelSize.height);
+    }
+
+    // Ajusta la etiqueta a OpenDyslexic: prueba tamaños y recompone las líneas
+    // para aprovechar el ancho disponible antes de reducir la letra.
+    fitWrappedLabel(text, sizeX, sizeY, lineHeight) {
+        const words = text.text().split(/\s+/).filter(Boolean);
+        let chosenLines = null;
+
+        for (let fontSize = 12; fontSize >= 4; fontSize--) {
+            text.attr("font-size", String(fontSize));
+            text.text(null);
+            const probe = text.append("tspan")
+                .attr("x", text.attr("x"))
+                .attr("dominant-baseline", "central")
+                .attr("dy", "0em");
+            const lines = [];
+            let currentLine = [];
+            let fits = true;
+
+            for (const word of words) {
+                currentLine.push(word);
+                probe.text(currentLine.join(" "));
+                if (probe.node().getComputedTextLength() > sizeX) {
+                    if (currentLine.length === 1) {
+                        fits = false;
+                        break;
+                    }
+                    currentLine.pop();
+                    lines.push(currentLine.join(" "));
+                    currentLine = [word];
+                    probe.text(word);
+                    if (probe.node().getComputedTextLength() > sizeX) {
+                        fits = false;
+                        break;
+                    }
+                }
+            }
+            if (!fits) continue;
+            if (currentLine.length) lines.push(currentLine.join(" "));
+
+            text.text(null);
+            lines.forEach((line, index) => {
+                text.append("tspan")
+                    .attr("x", text.attr("x"))
+                    .attr("dominant-baseline", "central")
+                    .attr("dy", (index === 0 ? 0 : lineHeight) + "em")
+                    .text(line);
+            });
+            text.attr("dy", 0);
+
+            if (text.node().getBoundingClientRect().height <= sizeY - 5 || fontSize === 4) {
+                chosenLines = lines;
+                break;
+            }
+        }
+
+        if (!chosenLines) {
+            // Respaldo: mantiene el nombre visible aunque no quepa en el ancho
+            text.attr("font-size", "4");
+            text.text(null);
+            text.append("tspan")
+                .attr("x", text.attr("x"))
+                .attr("dominant-baseline", "central")
+                .attr("dy", "0em")
+                .text(words.join(" "));
+            text.attr("dy", 0);
+            return;
+        }
+
+        if (chosenLines.length !== 1) {
+            const firstTspan = text.selectAll("tspan").filter((d, i) => i === 0);
+            firstTspan.attr("dy", -(lineHeight * chosenLines.length / 2 - lineHeight / 2) + "em");
+        }
+        text.attr("dy", 0);
     }
 
     // función para encuadrar texto
     wrap(sizeX,sizeY) {
         let text = this.ramo.select(".ramo-label");
+        if (document.documentElement.getAttribute("data-font") === "dyslexic") {
+            this.fitWrappedLabel(text, sizeX + 4, sizeY, 1.2);
+            return;
+        }
         // let emEquivalent = convertEm(1, text.node());
         let words = text.text().split(/\s+/).reverse(),
             word,
@@ -571,8 +666,8 @@ class Ramo {
 
         // c <= 0.03928 then c = c/12.92 else c = ((c+0.055)/1.055) ^ 2.4
         let l = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-        // console.log(l)
-        return l <= 0.6; // este valor deberia ser mas bajo según estandares...
+        // Elige blanco (#FFFFFF, L=1) si logra mayor contraste WCAG que texto oscuro (#0F172A, L=0.0085)
+        return (1.05 / (l + 0.05)) >= ((l + 0.05) / 0.0585);
     }
 
 }

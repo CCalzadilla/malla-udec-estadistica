@@ -340,6 +340,15 @@ class Malla {
         d3.select("#credits-system").text('UdeC')
     }
 
+    // Reajusta las etiquetas de todos los ramos tras cambiar la tipografía
+    refitLabels() {
+        Object.values(this.ALLSUBJECTS).forEach(subject => {
+            if (subject && typeof subject.refitLabel === 'function') {
+                subject.refitLabel()
+            }
+        })
+    }
+
     // Actualiza los datos como porcentaje de ramos aprobados etc
     updateStats() {
         if (!this.showCreditStats)
@@ -614,11 +623,6 @@ class Malla {
             downloadLink2.setAttribute("download", "colors_" + this.currentMalla + '.json')
             downloadLink3.setAttribute('href', URL.createObjectURL(file3))
             downloadLink3.setAttribute('download', this.currentMalla + '.json')
-
-        } else {
-            // Si no, se imprime en la consola
-            console.log(s)
-            console.log(c)
 
         }
         if (document.getElementById("abrev")) {

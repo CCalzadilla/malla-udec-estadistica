@@ -47,9 +47,8 @@ class MallaEditor {
         this.createSubjectModal.on("hidden.bs.modal", e => {
             e.target.querySelector("#custom-name").value = ""
             e.target.querySelector("#custom-sigla").value = ""
-            e.target.querySelector("#custom-credits-USM").value = ""
-            e.target.querySelector("#custom-credits-SCT").value = ""
-            e.target.querySelector("#custom-credits-SCT").placeholder = "Ingrese un valor"
+            const creditsInput = e.target.querySelector("#custom-credits")
+            if (creditsInput) creditsInput.value = ""
         })
 
         this.createAdvancedSubjectModal = null
@@ -138,7 +137,7 @@ class MallaEditor {
             sigla.value = subject.sigla
             sigla.setAttribute("disabled", "disabled")
             modal.querySelector("#custom-creditsa-USM").value = subject.getUSMCredits()
-            if (Math.round(subject.getUSMCredits() * 5 / 3) !== subject.getSCTCredits())
+            if (subject.getUSMCredits() !== subject.getSCTCredits())
                 modal.querySelector("#custom-creditsa-SCT").value = subject.getSCTCredits()
             sectorChooser.value = subject.category
             subject.prer.forEach(sigla => {
@@ -348,18 +347,16 @@ class MallaEditor {
 
     // Crea la asignatura a partir del modal
     createSubject(modal) {
-        let name = modal.querySelector("#custom-name").value
-        let sigla = modal.querySelector("#custom-sigla").value
-        let creditsUSM = parseInt(modal.querySelector("#custom-credits-USM").value)
-        let creditsSCT = parseInt(modal.querySelector("#custom-credits-SCT").value)
-        if (isNaN(creditsSCT))
-            creditsSCT = 0
+        let name = modal.querySelector("#custom-name").value.trim()
+        let sigla = modal.querySelector("#custom-sigla").value.trim().replace(/\s+/g, "")
+        let credits = parseInt(modal.querySelector("#custom-credits").value, 10)
+        if (!name || !sigla || isNaN(credits) || credits <= 0) {
+            return
+        }
         let prer = []
-
-
         let sectorName = "Custom"
 
-        let subject = new SelectableRamo(name, sigla, creditsUSM, sectorName, prer, this.semesterManager.malla.SUBJECTID++, this.semesterManager.malla, creditsSCT ,true)
+        let subject = new SelectableRamo(name, sigla, credits, sectorName, prer, this.semesterManager.malla.SUBJECTID++, this.semesterManager.malla, credits, true)
         this.subjectList.push(subject)
         this.semesterManager.malla.addSubject(subject)
         this.displaySubject(subject)
@@ -890,8 +887,7 @@ class MallaEditor {
 
         // c <= 0.03928 then c = c/12.92 else c = ((c+0.055)/1.055) ^ 2.4
         let l = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-        // console.log(l)
-        return l <= 0.6; // este valor deberia ser mas bajo según estandares...
+        return (1.05 / (l + 0.05)) >= ((l + 0.05) / 0.0585);
     }
 
 }

@@ -1,6 +1,27 @@
+/* OpenDyslexic (SIL OFL 1.1): fuente local opcional para lectura con dislexia */
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/opendyslexic/opendyslexic-latin-400-normal.woff2") format("woff2"),
+       url("../fonts/opendyslexic/opendyslexic-latin-400-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/opendyslexic/opendyslexic-latin-700-normal.woff2") format("woff2"),
+       url("../fonts/opendyslexic/opendyslexic-latin-700-normal.woff") format("woff");
+}
+
 /* Design tokens: Ingeniería Estadística UdeC */
 :root {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-default: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-dyslexic: "OpenDyslexic", "Comic Sans MS", "Trebuchet MS", sans-serif;
+  --font-sans: var(--font-default);
   --font-family-sans-serif: var(--font-sans);
 
   /* Strict 3-size body scale */
@@ -131,7 +152,7 @@ header {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  margin-right: 1.75rem;
+  margin-right: 1.25rem;
   padding: 0.2rem 0;
   white-space: nowrap;
 }
@@ -144,7 +165,7 @@ header {
   color: var(--text-muted);
   font-size: var(--text-body);
   font-weight: 500;
-  padding: 0.4rem 0.75rem !important;
+  padding: 0.4rem 0.65rem !important;
   border-radius: 6px;
   transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -177,14 +198,22 @@ html[data-theme="dark"] .app-navbar .navbar-toggler-icon {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23F1F5F9' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  width: 112px;
+  gap: 0.4rem;
+  width: auto;
+  min-width: 96px;
   height: 36px;
-  padding: 0 0.75rem;
+  padding: 0 0.65rem;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
@@ -195,6 +224,36 @@ html[data-theme="dark"] .app-navbar .navbar-toggler-icon {
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle.contrast-toggle {
+  min-width: 138px;
+}
+
+.theme-toggle.font-toggle {
+  min-width: 98px;
+}
+
+.theme-toggle.font-toggle[aria-pressed="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.theme-toggle.font-toggle[aria-pressed="true"]:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .theme-toggle.font-toggle[aria-pressed="true"] {
+  color: #071426;
+}
+
+html[data-theme="dark"] .theme-toggle.font-toggle[aria-pressed="true"]:hover {
+  background-color: #60A5FA;
+  border-color: #60A5FA;
+  color: #071426;
 }
 
 .theme-toggle:hover {
@@ -801,6 +860,9 @@ html[data-theme="dark"] .legend-dot {
   max-width: 100%;
   height: auto;
   min-height: 100px;
+  /* El diagrama de ejemplo conserva la tipografía base para no alterar sus medidas */
+  --font-sans: var(--font-default);
+  --font-family-sans-serif: var(--font-default);
 }
 
 .guide-list {
@@ -903,6 +965,17 @@ html[data-theme="dark"] .overlay {
 }
 
 /* Mobile refinements */
+@media (max-width: 1199.98px) {
+  .app-navbar .navbar-collapse {
+    padding-top: 0.75rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .navbar-actions {
+    margin-top: 0.5rem;
+  }
+}
+
 @media (max-width: 767.98px) {
   .app-navbar .navbar-brand {
     font-size: 0.98rem;
@@ -910,13 +983,26 @@ html[data-theme="dark"] .overlay {
     margin-right: 0.5rem;
   }
 
-  .app-navbar .navbar-collapse {
-    padding-top: 0.75rem;
-    padding-bottom: 0.25rem;
+  .navbar-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.5rem;
   }
 
-  .theme-toggle {
-    margin-top: 0.5rem;
+  .navbar-actions .theme-toggle {
+    margin-top: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .theme-toggle.font-toggle {
+    order: 2;
+  }
+
+  .theme-toggle.contrast-toggle {
+    order: 3;
+    grid-column: 1 / -1;
   }
 
   .toolbar-right {
@@ -941,11 +1027,538 @@ html[data-theme="dark"] .overlay {
   }
 }
 
+.fatal-error-box {
+  margin: 2rem auto;
+  max-width: 640px;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--danger);
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 600;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   Tipografía para dislexia (OpenDyslexic)
+   ========================================================= */
+html[data-font="dyslexic"] {
+  --font-sans: var(--font-dyslexic);
+  --font-family-sans-serif: var(--font-dyslexic);
+}
+
+html[data-font="dyslexic"] main,
+html[data-font="dyslexic"] .modal,
+html[data-font="dyslexic"] .toast,
+html[data-font="dyslexic"] .overlay,
+html[data-font="dyslexic"] .site-footer {
+  letter-spacing: 0.015em;
+  word-spacing: 0.04em;
+}
+
+html[data-font="dyslexic"] p,
+html[data-font="dyslexic"] li,
+html[data-font="dyslexic"] .modal-body,
+html[data-font="dyslexic"] .card-body {
+  line-height: 1.65;
+}
+
+/* Las etiquetas SVG se miden y ajustan sin espaciado adicional */
+html[data-font="dyslexic"] .canvas svg text,
+html[data-font="dyslexic"] .guide-svg {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+/* La barra superior mantiene la tipografía base para conservar el ancho de los controles */
+html[data-font="dyslexic"] .app-navbar {
+  --font-sans: var(--font-default);
+  --font-family-sans-serif: var(--font-default);
+  font-family: var(--font-default) !important;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+/* =========================================================
+   Alto contraste
+   ========================================================= */
+html[data-contrast="high"] {
+  --bg-page: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0F0F0;
+  --bg-header: #FFFFFF;
+  --border-hairline: #000000;
+  --border-subtle: #000000;
+  --text-primary: #000000;
+  --text-muted: #000000;
+  --accent: #0033CC;
+  --accent-hover: #001A66;
+  --accent-soft: #E6ECFF;
+  --accent-gold: #0033CC;
+  --danger: #A00000;
+  --danger-soft: #FFE5E5;
+  --emerald: #006400;
+  --shadow-sm: none;
+  --shadow-md: none;
+
+  --svg-year-bar: #000000;
+  --svg-year-bar-hover: #262626;
+  --svg-sem-bar: #FFFFFF;
+  --svg-sem-bar-hover: #E0E0E0;
+  --svg-sem-text: #000000;
+  --svg-card-bar: #000000;
+  --svg-card-border: #000000;
+}
+
+html[data-contrast="high"][data-theme="dark"] {
+  --bg-page: #000000;
+  --bg-surface: #000000;
+  --bg-subtle: #1C1C1C;
+  --bg-header: #000000;
+  --border-hairline: #FFFFFF;
+  --border-subtle: #FFFFFF;
+  --text-primary: #FFFFFF;
+  --text-muted: #F5F5F5;
+  --accent: #FFFF00;
+  --accent-hover: #FFEA00;
+  --accent-soft: #333300;
+  --accent-gold: #FFFF00;
+  --danger: #FF8080;
+  --danger-soft: #330000;
+  --emerald: #00FF88;
+  --shadow-sm: none;
+  --shadow-md: none;
+
+  --svg-year-bar: #FFFF00;
+  --svg-year-bar-hover: #FFEA00;
+  --svg-sem-bar: #FFFFFF;
+  --svg-sem-bar-hover: #E6E6E6;
+  --svg-sem-text: #000000;
+  --svg-card-bar: #000000;
+  --svg-card-border: #FFFFFF;
+}
+
+html[data-contrast="high"] *,
+html[data-contrast="high"] *::before,
+html[data-contrast="high"] *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html[data-contrast="high"] body,
+html[data-contrast="high"] .app-navbar,
+html[data-contrast="high"] .card,
+html[data-contrast="high"] .card-header,
+html[data-contrast="high"] .card-footer,
+html[data-contrast="high"] .progress-strip,
+html[data-contrast="high"] .modal-content,
+html[data-contrast="high"] .site-footer {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+html[data-contrast="high"] .app-navbar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 3px solid var(--border-hairline);
+}
+
+html[data-contrast="high"] .site-footer {
+  border-top: 3px solid var(--border-hairline);
+}
+
+html[data-contrast="high"] .app-navbar .navbar-brand,
+html[data-contrast="high"] .app-navbar .nav-link,
+html[data-contrast="high"] .app-navbar .nav-link:hover {
+  color: var(--text-primary);
+}
+
+html[data-contrast="high"] .app-navbar .navbar-brand:hover,
+html[data-contrast="high"] .app-navbar .nav-link.active {
+  color: var(--accent);
+}
+
+html[data-contrast="high"] .app-navbar .nav-link.active {
+  background-color: var(--accent-soft);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+html[data-contrast="high"] .segmented-control,
+html[data-contrast="high"] .workspace-search,
+html[data-contrast="high"] .form-control,
+html[data-contrast="high"] .input-group-text,
+html[data-contrast="high"] .card,
+html[data-contrast="high"] .modal-content,
+html[data-contrast="high"] .progress-strip,
+html[data-contrast="high"] .btn-ghost,
+html[data-contrast="high"] .theme-toggle,
+html[data-contrast="high"] .app-navbar .navbar-toggler {
+  border: 2px solid var(--border-subtle) !important;
+}
+
+html[data-contrast="high"] .btn-primary-udec {
+  border: 2px solid var(--accent) !important;
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+html[data-contrast="high"] .btn-primary-udec:hover {
+  border-color: var(--accent-hover) !important;
+  background-color: var(--accent-hover);
+  color: #FFFFFF;
+}
+
+html[data-contrast="high"][data-theme="dark"] .btn-primary-udec,
+html[data-contrast="high"][data-theme="dark"] .btn-primary-udec:hover {
+  border-color: var(--accent) !important;
+  background-color: var(--accent);
+  color: #000000;
+}
+
+html[data-contrast="high"] .btn-ghost:hover,
+html[data-contrast="high"] .theme-toggle:hover,
+html[data-contrast="high"] .seg-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+html[data-contrast="high"] .btn-ghost-danger {
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+  background-color: transparent;
+}
+
+html[data-contrast="high"] .btn-ghost-danger:hover {
+  background-color: var(--danger-soft);
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}
+
+html[data-contrast="high"] .contrast-toggle[aria-pressed="true"],
+html[data-contrast="high"] .theme-toggle.font-toggle[aria-pressed="true"] {
+  background-color: var(--text-primary);
+  color: var(--bg-surface);
+  border-color: var(--text-primary) !important;
+  font-weight: 700;
+}
+
+html[data-contrast="high"] .contrast-toggle[aria-pressed="true"]:hover,
+html[data-contrast="high"] .theme-toggle.font-toggle[aria-pressed="true"]:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-surface);
+}
+
+html[data-contrast="high"] .seg-btn {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+html[data-contrast="high"] .seg-btn.active {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+html[data-contrast="high"] .seg-btn[data-filter="PLEV"].active {
+  color: #FFFFFF;
+}
+
+html[data-contrast="high"][data-theme="dark"] .seg-btn.active,
+html[data-contrast="high"][data-theme="dark"] .seg-btn[data-filter="PLEV"].active {
+  background-color: var(--accent);
+  color: #000000;
+}
+
+html[data-contrast="high"] .workspace-search::placeholder,
+html[data-contrast="high"] .form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+html[data-contrast="high"] main a,
+html[data-contrast="high"] .modal a,
+html[data-contrast="high"] .app-footer a {
+  text-decoration: underline;
+}
+
+html[data-contrast="high"] .app-footer a {
+  color: var(--text-primary);
+}
+
+html[data-contrast="high"] .app-footer a:hover {
+  color: var(--accent);
+}
+
+html[data-contrast="high"] :focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 2px !important;
+}
+
+html[data-contrast="high"] .workspace-search:focus,
+html[data-contrast="high"] .form-control:focus {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 1px;
+  border-color: var(--border-subtle) !important;
+}
+
+html[data-contrast="high"] .progress-track {
+  border: 2px solid var(--border-subtle);
+  height: 12px;
+}
+
+html[data-contrast="high"] .progress-fill {
+  background: var(--accent);
+}
+
+html[data-contrast="high"] .card-header,
+html[data-contrast="high"] .card-footer,
+html[data-contrast="high"] .modal-header,
+html[data-contrast="high"] .modal-footer,
+html[data-contrast="high"] .calc-subheader,
+html[data-contrast="high"] .calc-hint,
+html[data-contrast="high"] .priorix-result,
+html[data-contrast="high"] .modal-meta {
+  border-color: var(--border-hairline) !important;
+  border-width: 2px !important;
+}
+
+html[data-contrast="high"] .modal-header .close {
+  color: var(--text-primary);
+  opacity: 1;
+  text-shadow: none;
+}
+
+html[data-contrast="high"] .modal-backdrop {
+  opacity: 0.85;
+}
+
+html[data-contrast="high"] .table thead th {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-hairline);
+}
+
+html[data-contrast="high"] .table td,
+html[data-contrast="high"] .table th {
+  border-color: var(--border-hairline);
+}
+
+html[data-contrast="high"] .table-hover tbody tr:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+html[data-contrast="high"] .bg-light {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 2px solid var(--border-subtle);
+}
+
+html[data-contrast="high"] .text-danger {
+  color: var(--danger) !important;
+}
+
+html[data-contrast="high"] .btn-primary {
+  background-color: #0033CC !important;
+  border: 2px solid #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-contrast="high"] .btn-secondary {
+  background-color: var(--bg-surface) !important;
+  border: 2px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-contrast="high"] .btn-danger {
+  background-color: #A00000 !important;
+  border: 2px solid #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-contrast="high"] .btn-danger:hover {
+  background-color: #7A0000 !important;
+  border-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-contrast="high"][data-theme="dark"] .btn-primary {
+  background-color: #FFFF00 !important;
+  border-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html[data-contrast="high"][data-theme="dark"] .btn-danger {
+  background-color: #FF8080 !important;
+  border-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html[data-contrast="high"][data-theme="dark"] .btn-danger:hover {
+  background-color: #FFA6A6 !important;
+  border-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html[data-contrast="high"] .btn-ghost.disabled,
+html[data-contrast="high"] .btn-ghost:disabled {
+  opacity: 0.75;
+  border-style: dashed !important;
+}
+
+html[data-contrast="high"] .fatal-error-box {
+  border: 2px solid var(--danger);
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+html[data-contrast="high"] .legend-dot {
+  border: 2px solid var(--border-subtle);
+}
+
+/* SVG de la malla */
+html[data-contrast="high"] g.year text {
+  fill: #FFFFFF;
+  font-weight: 700;
+}
+
+html[data-contrast="high"][data-theme="dark"] g.year text {
+  fill: #000000;
+}
+
+html[data-contrast="high"] g.sem rect,
+html[data-contrast="high"] rect.sem {
+  stroke: var(--border-subtle);
+  stroke-width: 2px;
+}
+
+html[data-contrast="high"] g.subject .card-border {
+  stroke-width: 3px;
+}
+
+html[data-contrast="high"] .subject:hover .card-border {
+  stroke: var(--accent);
+  stroke-width: 4px;
+}
+
+html[data-contrast="high"] .subject:hover .non-approved {
+  opacity: 0 !important;
+}
+
+html[data-contrast="high"] .subject.search-highlight .card-border {
+  stroke: var(--accent);
+  stroke-width: 4px;
+}
+
+html[data-contrast="high"] .subject.prer-locked .non-approved {
+  opacity: 0 !important;
+}
+
+html[data-contrast="high"] .subject.prer-locked .card-border {
+  stroke-dasharray: 6 4;
+  stroke-width: 4px;
+}
+
+/* Ramos aprobados: sin velo semitransparente ni tachado de bajo contraste; insignia AAA nítida */
+html[data-contrast="high"] g.subject .cross rect,
+html[data-contrast="high"] g.subject .cross line {
+  opacity: 0 !important;
+}
+
+html[data-contrast="high"] g.subject .cross circle {
+  fill: #006400;
+  stroke: #FFFFFF;
+  stroke-width: 2.5px;
+}
+
+html[data-contrast="high"] g.subject .cross path {
+  stroke: #FFFFFF;
+  stroke-width: 2.5px;
+}
+
+html[data-contrast="high"][data-theme="dark"] g.subject .cross circle {
+  fill: #000000;
+  stroke: #00FF88;
+}
+
+html[data-contrast="high"][data-theme="dark"] g.subject .cross path {
+  stroke: #00FF88;
+}
+
+/* Tarjetas fuera de filtro: escala de grises conserva contraste AAA sin reducir opacidad */
+html[data-contrast="high"] .subject.filter-dimmed {
+  opacity: 1 !important;
+  filter: grayscale(100%);
+}
+
+html[data-contrast="high"] .subject.filter-dimmed .card-border {
+  stroke-dasharray: 2 4;
+  stroke-width: 1.5px;
+}
+
+/* Soporte para Windows High Contrast Mode (forced-colors) */
+@media (forced-colors: active) {
+  .app-navbar,
+  .site-footer,
+  .card,
+  .modal-content,
+  .progress-strip,
+  .segmented-control,
+  .workspace-search,
+  .form-control,
+  .btn-ghost,
+  .btn-primary-udec,
+  .theme-toggle {
+    border: 2px solid ButtonBorder !important;
+  }
+
+  .progress-fill {
+    background: Highlight !important;
+    forced-color-adjust: none;
+  }
+
+  .seg-btn.active,
+  .contrast-toggle[aria-pressed="true"],
+  .font-toggle[aria-pressed="true"] {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+    forced-color-adjust: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+
+  g.year rect.bars,
+  g.sem rect,
+  rect.sem {
+    stroke: CanvasText;
+    stroke-width: 2px;
+  }
+
+  g.subject .card-border {
+    stroke: CanvasText;
+    stroke-width: 3px;
+  }
+
+  .subject.prer-locked .card-border {
+    stroke-dasharray: 6 4;
+    stroke-width: 4px;
+  }
+
+  .subject:hover .card-border,
+  .subject.search-highlight .card-border {
+    stroke: Highlight;
+    stroke-width: 4px;
   }
 }

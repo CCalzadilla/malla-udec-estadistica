@@ -72,7 +72,7 @@ class Priorix extends SemesterManager {
                         let scoreToDeleteSCT = grade * subject.getSCTCredits()
                         delete this.subjectGrades[semester][subject.sigla]
                         for (semester; semester < this.semester; semester++) {
-                            if (grade > 54) {
+                            if (grade >= 4.0) {
                                 this.totalApprovedCredits["USM"][semester] -= subject.getUSMCredits()
                                 this.totalApprovedCredits["SCT"][semester] -= subject.getSCTCredits()
                             }
