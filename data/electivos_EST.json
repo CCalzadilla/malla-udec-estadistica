@@ -1,0 +1,233 @@
+{
+  "actualizado": "2026-12-22",
+  "carrera": "Ingeniería Estadística (UdeC)",
+  "disclaimer": {
+    "titulo": "Información referencial — sin garantía de dictación",
+    "texto": "Los electivos listados a continuación son únicamente de referencia (propuestas de programa o asignaturas que podrían haber existido o eventualmente dictarse). Que aparezcan aquí no asegura ni garantiza que se ofrezcan en un semestre determinado. Por semestre se dictan 3 electivos, los cuales se eligen por mayoría."
+  },
+  "electivos": [
+    {
+      "id": "aprendizaje-adaptativo",
+      "nombre": "Aprendizaje Adaptativo para Ciencia de Datos",
+      "area": "Aprendizaje Automático y DL",
+      "creditosUdec": null,
+      "creditosSCT": null,
+      "nivelSugerido": "5º semestre (referencial en programa)",
+      "prerrequisitos": "Investigación de Operaciones – Lenguaje de Programación",
+      "herramientas": [
+        "Python",
+        "NetLogo"
+      ],
+      "descripcion": "Estudio y aplicación de modelos de aprendizaje adaptativo utilizados en ciencia de datos, incluyendo heurísticas, algoritmos genéticos, mapas autoorganizados (SOM) y aprendizaje por refuerzo (Q-Learning), con énfasis en experimentación computacional e interpretación estadística.",
+      "contenidos": [
+        "Introducción al aprendizaje adaptativo y sistemas autoorganizativos",
+        "Algoritmos Genéticos (codificación, selección, cruzamiento, mutación y validación estadística)",
+        "Mapas Autoorganizados (SOM): arquitectura, entrenamiento y U-Matrix",
+        "Aprendizaje por Refuerzo y Q-Learning (MDP, ecuación de Bellman y NetLogo)",
+        "Integración de modelos adaptativos y proyecto final aplicado"
+      ]
+    },
+    {
+      "id": "hands-on-deep-learning",
+      "nombre": "Hands-on Deep Learning",
+      "area": "Aprendizaje Automático y DL",
+      "creditosUdec": 4,
+      "creditosSCT": 6,
+      "nivelSugerido": "8º semestre (referencial en programa)",
+      "prerrequisitos": "523354 Modelos Lineales · 523255 Gestión y Arquitectura de Bases de Datos · 523356 Métodos No-Paramétricos",
+      "herramientas": [
+        "Python",
+        "TensorFlow/Keras",
+        "PyTorch",
+        "Google Colab"
+      ],
+      "descripcion": "Diseño, entrenamiento e implementación práctica de modelos de aprendizaje profundo orientados a proyectos: redes neuronales densas, CNN para visión por computador, embeddings y transformers para NLP, LLMs e IA generativa (fine-tuning y RAG).",
+      "contenidos": [
+        "Introducción al Deep Learning y fundamentos de redes neuronales artificiales",
+        "Frameworks modernos: TensorFlow/Keras y PyTorch (uso de GPU y Google Colab)",
+        "Deep Learning para datos estructurados/tabulares",
+        "Redes Neuronales Convolucionales (CNN), transfer learning y fine-tuning",
+        "Procesamiento de Lenguaje Natural con embeddings y transformers",
+        "Large Language Models (LLMs), prompt engineering, RAG e IA generativa",
+        "Evaluación, interpretabilidad (explainable AI) y consideraciones éticas",
+        "Proyecto aplicado de Deep Learning con datos reales"
+      ]
+    },
+    {
+      "id": "analisis-datos-longitudinales",
+      "nombre": "Análisis de Datos Longitudinales",
+      "area": "Modelamiento Estadístico",
+      "creditosUdec": null,
+      "creditosSCT": null,
+      "nivelSugerido": "7º semestre",
+      "prerrequisitos": "Inferencia Estadística · Modelos Lineales",
+      "herramientas": [
+        "R"
+      ],
+      "descripcion": "Fundamentos teóricos y metodológicos para analizar mediciones repetidas sobre una misma unidad de estudio a lo largo del tiempo: modelos lineales multivariados, lineales mixtos, lineales generalizados mixtos, GEE, modelos no lineales e introducción bayesiana.",
+      "contenidos": [
+        "Introducción y análisis exploratorio de datos longitudinales",
+        "Modelos lineales multivariados y estructuras de covarianza",
+        "Modelos lineales mixtos (efectos fijos, aleatorios y marginales)",
+        "Modelos lineales generalizados mixtos para respuestas no gaussianas",
+        "Tópicos complementarios: GEE, modelos no lineales e inferencia bayesiana"
+      ]
+    },
+    {
+      "id": "analisis-de-sobrevida",
+      "nombre": "Análisis de Sobrevida",
+      "area": "Modelamiento Estadístico",
+      "creditosUdec": 4,
+      "creditosSCT": 6,
+      "nivelSugerido": "Por definir",
+      "prerrequisitos": "523391 Inferencia Estadística II · 523401 Modelos Lineales",
+      "herramientas": [
+        "R"
+      ],
+      "descripcion": "Métodos estadísticos para el análisis de datos de tiempo hasta la ocurrencia de un evento, considerando censura, estimación no paramétrica (Kaplan-Meier, prueba log-rank), modelo de riesgos proporcionales de Cox, diagnósticos y modelos paramétricos (Weibull, AFT).",
+      "contenidos": [
+        "Fundamentos: tiempo hasta el evento, censura, truncamiento y funciones de supervivencia/riesgo",
+        "Métodos no paramétricos: Kaplan-Meier y prueba log-rank",
+        "Modelo de regresión de riesgos proporcionales de Cox",
+        "Evaluación y diagnóstico del modelo de Cox (residuos de Schoenfeld y Cox-Snell)",
+        "Modelos paramétricos (exponencial, Weibull, AFT), riesgos competitivos y eventos recurrentes",
+        "Comunicación reproducible de resultados en R"
+      ]
+    },
+    {
+      "id": "series-de-tiempo-financieras",
+      "nombre": "Series de Tiempo Financieras",
+      "area": "Espacial y Series de Tiempo",
+      "creditosUdec": 4,
+      "creditosSCT": 4,
+      "nivelSugerido": "Por definir",
+      "prerrequisitos": "Series de Tiempo",
+      "herramientas": [
+        "Software estadístico"
+      ],
+      "descripcion": "Estudio conceptual y práctico de modelos estadísticos de series de tiempo para representar, simular y predecir procesos económicos y financieros de alta frecuencia, incluyendo modelos ARCH/GARCH, Valor en Riesgo (VaR) y teoría del valor extremo.",
+      "contenidos": [
+        "Generalidades de series de tiempo y procesos estacionarios",
+        "Procesos estacionarios lineales: ARMA y vectores autorregresivos (VAR)",
+        "Procesos ARCH(1) y ARCH(p): identificación, estimación, diagnóstico y predicción",
+        "Procesos ARMA-ARCH, GARCH(p,q), IGARCH y FIGARCH",
+        "Valor en Riesgo (VaR) y evaluación de riesgo de portafolio",
+        "Teoría del Valor Extremo y distribución generalizada del valor extremo"
+      ]
+    },
+    {
+      "id": "datos-georreferenciados-ml",
+      "nombre": "Análisis de Datos Georreferenciados mediante Aprendizaje Automático",
+      "area": "Espacial y Series de Tiempo",
+      "creditosUdec": 3,
+      "creditosSCT": 6,
+      "nivelSugerido": "Desde 9º semestre (propuesta I-2027)",
+      "prerrequisitos": "Inferencia Estadística · Modelos Lineales (recomendable: Series de Tiempo, Estadística Espacial o Análisis Multivariado)",
+      "herramientas": [
+        "R",
+        "torch",
+        "Quarto",
+        "Git",
+        "HPC/GPU",
+        "Python (opcional)"
+      ],
+      "descripcion": "Integra estadística espacial clásica (variogramas, kriging, NNGP) con aprendizaje automático basado en árboles, validación cruzada espacial y aprendizaje profundo espacial (DeepKriging, DKNN y procesos puntuales espacio-temporales neuronales), con datos abiertos de Chile.",
+      "contenidos": [
+        "Datos georreferenciados, SIG programático (sf, terra, stars) y nivelación de ML reproducible",
+        "Dependencia espacial, kriging y aproximaciones escalables (Vecchia / NNGP)",
+        "Aprendizaje automático espacial (RFsp, RF-GLS), validación espacial y cuantificación de incertidumbre",
+        "Aprendizaje profundo espacial: DeepKriging y redes con kriging integrado (DKNN)",
+        "Procesos puntuales espacio-temporales clásicos y neuronales (Hawkes/ETAS, incendios, sismicidad)"
+      ]
+    },
+    {
+      "id": "vision-por-computador",
+      "nombre": "Ciencia de Datos para Visión por Computador",
+      "area": "Aprendizaje Automático y DL",
+      "creditosUdec": 4,
+      "creditosSCT": 6,
+      "nivelSugerido": "7º semestre",
+      "prerrequisitos": "6º semestre aprobado",
+      "herramientas": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "AutoKeras"
+      ],
+      "descripcion": "Análisis de imágenes mediante ciencia de datos y aprendizaje profundo: preprocesamiento, CNN, aprendizaje por transferencia, detección de objetos, segmentación, Vision Transformers (ViT) y autoencoders, cuidando la prevención de filtración de datos y la reproducibilidad.",
+      "contenidos": [
+        "Exploración y visualización de imágenes con NumPy, Pandas y Matplotlib",
+        "Redes neuronales densas, partición de datos, regularización y métricas",
+        "CNN, aprendizaje por transferencia y AutoKeras como línea de base",
+        "Preprocesamiento y aumentación de imágenes sin filtración de información",
+        "Detección de objetos, segmentación de imágenes y Vision Transformers",
+        "Autoencoders para reconstrucción, ética y comunicación de resultados"
+      ]
+    },
+    {
+      "id": "fundamentos-probabilisticos-ml",
+      "nombre": "Fundamentos Probabilísticos del Aprendizaje Automático",
+      "area": "Teoría y Probabilidad",
+      "creditosUdec": 4,
+      "creditosSCT": 6,
+      "nivelSugerido": "7º semestre",
+      "prerrequisitos": "6º semestre aprobado",
+      "herramientas": [
+        "Teoría matemática / demostraciones"
+      ],
+      "descripcion": "Asignatura teórico-práctica avanzada sobre garantías estadísticas no asintóticas de estimación y aprendizaje: desigualdades de concentración, supremos de procesos aleatorios, chaining, desigualdades oráculo y regresión de alta dimensión (LASSO, selector de Dantzig).",
+      "contenidos": [
+        "Desigualdades de concentración (Chernoff, Hoeffding, Bernstein, subgaussianas y subexponenciales)",
+        "Procesos aleatorios, números de recubrimiento, entropía métrica y chaining (Dudley)",
+        "Desigualdades oráculo y agregación de estimadores (convexa, lineal, exponencial)",
+        "Tópicos de regresión de alta dimensión (LASSO y selector de Dantzig)"
+      ]
+    },
+    {
+      "id": "pls-sem",
+      "nombre": "Modelos de Ecuaciones Estructurales mediante Mínimos Cuadrados Parciales (PLS-SEM)",
+      "area": "Modelamiento Estadístico",
+      "creditosUdec": null,
+      "creditosSCT": null,
+      "nivelSugerido": "Ciclo avanzado (propuesta I-2027)",
+      "prerrequisitos": "Econometría y Estadística Multivariada (AFE y AFC), sujetos a validación curricular",
+      "herramientas": [
+        "R",
+        "seminr",
+        "cSEM",
+        "plspm"
+      ],
+      "descripcion": "Estudio de modelos de ecuaciones estructurales basados en mínimos cuadrados parciales (PLS-SEM): variables compuestas, algoritmo PLS Path Modeling, evaluación de medición y estructural, predicción fuera de muestra (PLSpredict) y contraste con PLSc y CB-SEM.",
+      "contenidos": [
+        "Fundamentos de PLS-SEM: factores comunes vs. componentes y contraste con CB-SEM",
+        "Algoritmo PLS Path Modeling (modos A y B, esquemas interno/externo)",
+        "Evaluación de medición e inferencia (AVE, HTMT, VIF, bootstrap)",
+        "Evaluación estructural, mediación, moderación y PLSpredict",
+        "Extensiones: PLSc, modelos jerárquicos, comparación multigrupo e invarianza",
+        "Simulación Monte Carlo y proyecto aplicado en R"
+      ]
+    },
+    {
+      "id": "teoria-de-copulas",
+      "nombre": "Teoría de Cópulas y Modelamiento de la Dependencia",
+      "area": "Teoría y Probabilidad",
+      "creditosUdec": null,
+      "creditosSCT": null,
+      "nivelSugerido": "Especialidad (propuesta I-2027)",
+      "prerrequisitos": "Probabilidades e Inferencia Estadística; conocimientos básicos de R",
+      "herramientas": [
+        "R"
+      ],
+      "descripcion": "Estudio matemático, inferencial y computacional de la dependencia entre variables aleatorias mediante funciones cópula: teorema de Sklar, familias elípticas y arquimedianas, dependencia de colas, simulación, estimación, cópulas vine y aplicaciones en riesgo y finanzas.",
+      "contenidos": [
+        "Fundamentos de dependencia, teorema de Sklar y cotas de Fréchet–Hoeffding",
+        "Familias elípticas (gaussiana, t) y arquimedianas (Clayton, Gumbel, Frank)",
+        "Simulación y exploración computacional de cópulas en R",
+        "Inferencia y validación: máxima verosimilitud, IFM, pseudoverosimilitud y cópula empírica",
+        "Dependencia multivariada e introducción a cópulas vine (C-vine y D-vine)",
+        "Aplicaciones a riesgo conjunto, eventos extremos y proyecto integrador"
+      ]
+    }
+  ]
+}

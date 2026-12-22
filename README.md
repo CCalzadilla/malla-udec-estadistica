@@ -24,6 +24,7 @@ Plataforma web interactiva para visualizar y planificar la malla curricular de *
 - [`data/colors_EST.json`](data/colors_EST.json): categorías y colores.
 - [`data/info_EST.json`](data/info_EST.json): descripciones, equivalencias y horarios referenciales.
 - [`data/carreras.json`](data/carreras.json): configuración de la carrera (`EST`).
+- [`data/electivos_EST.json`](data/electivos_EST.json): opciones referenciales de electivos recopiladas de programas (sin garantía de dictación).
 
 ## Ejecutar en local
 No requiere build ni dependencias npm. Solo levanta un servidor estático:
@@ -37,6 +38,7 @@ y abre `http://localhost:8000/`. También puedes usar `npm start`.
 ## Estructura
 - `index.html`: malla curricular interactiva.
 - `prioridad/`: calculadora de promedio ponderado.
+- `electivos/`: opciones referenciales de electivos con filtros, búsqueda y descargo de responsabilidad.
 - `contact/`: créditos y contacto.
 - `js/`: lógica de la aplicación (se carga directamente, sin bundle).
 - `css/`: estilos y modo oscuro.

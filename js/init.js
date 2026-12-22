@@ -1,4 +1,4 @@
-const ASSET_VERSION = '20261221-4';
+const ASSET_VERSION = '20261222-1';
 window.ASSET_VERSION = ASSET_VERSION;
 
 function getEffectiveTheme() {
@@ -147,13 +147,14 @@ function render(props) {
 }
 let relaPath = './'
 let prioridad = document.URL.includes('prioridad')
+let electivos = document.URL.includes('electivos')
 let contact = document.URL.includes("contact")
 let fullCareerName = ""
 let texts = "Malla"
 if (prioridad)
     texts = "Prioridad"
 
-if (texts !== "Malla" || contact) {
+if (texts !== "Malla" || electivos || contact) {
     relaPath = '../'
 }
 // Disabled due to safari bug
@@ -214,6 +215,7 @@ if (params.get('SCT') === "false")
         let home = document.getElementById("goToHome")
         let mallaLink = document.getElementById("goToMalla")
         let calculator = document.getElementById("goToCalculator")
+        let goToElectivos = document.getElementById("goToElectivos")
         let goToContact = document.getElementById("contact")
         let footerContact = document.getElementById("footerContact")
         const themeBtn = document.getElementById("themeToggle")
@@ -236,7 +238,7 @@ if (params.get('SCT') === "false")
         }
         if (mallaLink) {
             mallaLink.setAttribute("href", relaPath + '?m=' + carr)
-            if (!prioridad && !contact) {
+            if (!prioridad && !electivos && !contact) {
                 mallaLink.classList.add("active")
             }
         }
@@ -247,6 +249,12 @@ if (params.get('SCT') === "false")
             calculator.setAttribute("href", relaPath + 'prioridad/?m=' + carr)
         else
             calculator.classList.add("active")
+        if (goToElectivos) {
+            goToElectivos.setAttribute("href", relaPath + 'electivos/')
+            if (electivos) {
+                goToElectivos.classList.add("active")
+            }
+        }
         if (contact)
             goToContact.classList.add("active")
         goToContact.setAttribute("href", relaPath + "contact/")
@@ -301,7 +309,7 @@ function removePopUp() {
 
 function doRendering () {
     let fulfillBeforeFirstRender = []
-      if (contact)
+      if (contact || electivos)
           return
 
       if (typeof d3 === 'undefined') {

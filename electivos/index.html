@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-cl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <title>Malla interactiva | Electivos referenciales</title>
+  <meta name="title" content="Malla interactiva | Electivos referenciales">
+  <meta name="description" content="Opciones referenciales de asignaturas electivas para Ingeniería Estadística en la Universidad de Concepción">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Malla interactiva | Electivos referenciales">
+  <meta property="og:description" content="Opciones referenciales de asignaturas electivas para Ingeniería Estadística en la Universidad de Concepción">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link id="dark-mode-css" rel="stylesheet" href="../css/darkMode.css?v=20261222-1" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/styles.css?v=20261222-1">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Icons -->
+  <link rel="apple-touch-icon" sizes="76x76" href="../apple-touch-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="../apple-touch-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="../apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="../apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-180x180.png">
+  <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="mask-icon" href="../safari-pinned-tab.svg" color="#2f58a7">
+  <meta name="apple-mobile-web-app-title" content="Malla Interactiva">
+  <meta name="application-name" content="Malla Interactiva">
+  <meta name="msapplication-TileColor" content="#2f58a7">
+  <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body class="d-flex flex-column">
+
+<div id="content" class="d-flex flex-column flex-grow-1">
+  <!-- Header -->
+  <header data-include="header"></header>
+
+  <!-- Main -->
+  <main class="container-xl flex-grow-1 py-4">
+    <div class="electivos-header">
+      <h1 class="electivos-title">Electivos referenciales</h1>
+      <p class="electivos-subtitle mb-0">
+        Explora propuestas y programas de asignaturas electivas recopilados para Ingeniería Estadística (UdeC).
+      </p>
+    </div>
+
+    <!-- Descargo de responsabilidad -->
+    <aside class="electivos-disclaimer" role="note" aria-label="Descargo de responsabilidad">
+      <div class="electivos-disclaimer-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <div class="electivos-disclaimer-body">
+        <strong id="disclaimerTitle">Información referencial — sin garantía de dictación</strong>
+        <p id="disclaimerText" class="mb-0">
+          Los electivos listados a continuación son únicamente de referencia (propuestas de programa o asignaturas que podrían haber existido o eventualmente dictarse). Que aparezcan aquí <strong>no asegura ni garantiza</strong> que se ofrezcan en un semestre determinado. Por semestre se dictan <strong>3 electivos</strong>, los cuales se eligen <strong>por mayoría</strong>.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Barra de filtros y búsqueda -->
+    <section class="electivos-toolbar" aria-label="Filtros de electivos">
+      <div class="segmented-control electivos-filter-bar" role="group" aria-label="Filtrar por área temática" id="electivoAreaFilter">
+        <button type="button" class="seg-btn active" data-area="ALL" aria-pressed="true">Todos</button>
+      </div>
+      <div class="electivos-toolbar-right">
+        <span id="electivosCount" class="electivos-count tabular-nums" aria-live="polite"></span>
+        <input type="search" id="electivoSearch" class="workspace-search" placeholder="Buscar electivo, tema o herramienta..." aria-label="Buscar electivo, tema o herramienta" autocomplete="off">
+      </div>
+    </section>
+
+    <!-- Listado de electivos -->
+    <section id="electivosGrid" class="electivos-grid" aria-label="Listado de electivos referenciales">
+      <p class="text-muted">Cargando electivos...</p>
+    </section>
+
+    <!-- Modal de detalle del electivo -->
+    <div class="modal fade" id="electivoDetailModal" tabindex="-1" role="dialog" aria-labelledby="electivoDetailTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="electivoDetailTitle">Programa referencial</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body text-left" id="electivoDetailBody"></div>
+          <div class="modal-footer">
+            <span class="electivo-modal-foot-note mr-auto">Solo referencial · sujeto a votación y oferta del semestre</span>
+            <button type="button" class="btn-ghost" data-dismiss="modal">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer data-include="footer" class="site-footer mt-auto"></footer>
+</div>
+
+<!-- scripts -->
+<script src="https://d3js.org/d3.v5.min.js"></script>
+<script src="../js/init.js?v=20261222-1"></script>
+<script src="../js/electivos.js?v=20261222-1"></script>
+<script type="text/template" data-template="tab-template1">
+  <li><a class="nav-item nav-link" href="?m=${Link}"><span class="d-md-none">Malla </span>${Nombre}</a></li>
+</script>
+<script type="text/template" data-template="tab-template2">
+  <a class="dropdown-item" href="?m=${Link}">Malla ${Nombre}</a>
+</script>
+</body>
+</html>
