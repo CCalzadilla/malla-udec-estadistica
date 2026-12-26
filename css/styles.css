@@ -1749,6 +1749,22 @@ html[data-contrast="high"] .electivo-chip {
   background-color: var(--bg-surface);
 }
 
+.horario-preset-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.horario-preset-select {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  font-size: var(--text-sm);
+}
+
 .horario-source-filter {
   width: 100%;
   display: flex;

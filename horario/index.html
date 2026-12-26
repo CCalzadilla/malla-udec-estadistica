@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-  <link id="dark-mode-css" rel="stylesheet" href="../css/darkMode.css?v=20261226-2" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/styles.css?v=20261226-2">
+  <link id="dark-mode-css" rel="stylesheet" href="../css/darkMode.css?v=20261226-3" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/styles.css?v=20261226-3">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
@@ -94,6 +94,22 @@
       <!-- Panel izquierdo: selección de ramos -->
       <aside class="horario-sidebar" aria-label="Selección de asignaturas">
         <div class="horario-sidebar-head">
+          <div class="horario-preset-row mb-2">
+            <label for="semesterPresetSelect" class="horario-preset-label mb-1">Cargar semestre rápido</label>
+            <select id="semesterPresetSelect" class="form-control form-control-sm horario-preset-select" aria-label="Seleccionar semestre para cargar sus ramos">
+              <option value="">Elegir semestre (I – X)...</option>
+              <option value="1">Semestre I</option>
+              <option value="2">Semestre II</option>
+              <option value="3">Semestre III</option>
+              <option value="4">Semestre IV</option>
+              <option value="5">Semestre V</option>
+              <option value="6">Semestre VI</option>
+              <option value="7">Semestre VII</option>
+              <option value="8">Semestre VIII</option>
+              <option value="9">Semestre IX</option>
+              <option value="10">Semestre X</option>
+            </select>
+          </div>
           <input type="search" id="horarioSearch" class="workspace-search w-100" placeholder="Buscar ramo o código..." aria-label="Buscar ramo o código" autocomplete="off">
           <div class="segmented-control horario-source-filter mt-2" role="group" aria-label="Filtrar disponibilidad" id="horarioSourceFilter">
             <button type="button" class="seg-btn active" data-source="ALL" aria-pressed="true">Todos</button>
@@ -156,8 +172,8 @@
 
 <!-- scripts -->
 <script src="https://d3js.org/d3.v5.min.js"></script>
-<script src="../js/init.js?v=20261226-2"></script>
-<script src="../js/horario.js?v=20261226-2"></script>
+<script src="../js/init.js?v=20261226-3"></script>
+<script src="../js/horario.js?v=20261226-3"></script>
 <script type="text/template" data-template="tab-template1">
   <li><a class="nav-item nav-link" href="?m=${Link}"><span class="d-md-none">Malla </span>${Nombre}</a></li>
 </script>

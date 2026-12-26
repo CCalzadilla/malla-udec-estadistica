@@ -779,14 +779,65 @@
     const clearBtn = document.getElementById("clearScheduleBtn");
     const prevComboBtn = document.getElementById("prevComboBtn");
     const nextComboBtn = document.getElementById("nextComboBtn");
+    const semesterPresetEl = document.getElementById("semesterPresetSelect");
 
-    if (suggestBtn) suggestBtn.addEventListener("click", suggestFromMalla);
+    function applySemesterPreset(semNum) {
+        const semCourses = state.mallaCourses.filter(c => c.sem === semNum);
+        if (!semCourses.length) return;
+
+        // Si es un semestre par (2,4,6,8) y estamos en 2027-1, o impar (1,3,5,7,9) y estamos en 2026-2, avisar suavemente o mantener
+        state.selected = new Set(semCourses.map(c => c.code));
+        state.selectedOption = {};
+        semCourses.forEach(c => {
+            state.selectedOption[c.code] = 0;
+        });
+
+        // Limpiar filtro de origen/búsqueda para que se vean todos los ramos cargados
+        if (searchEl) searchEl.value = "";
+        state.sourceFilter = "ALL";
+        if (sourceFilterEl) {
+            sourceFilterEl.querySelectorAll("[data-source]").forEach(b => {
+                const active = b.getAttribute("data-source") === "ALL";
+                b.classList.toggle("active", active);
+                b.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+        }
+
+        resetComboNav();
+        renderCoursePicker();
+
+        // Desplazar la lista al grupo del semestre elegido
+        const semTitle = ROMAN_SEM[semNum - 1] ? `Semestre ${ROMAN_SEM[semNum - 1]}` : `Semestre ${semNum}`;
+        if (coursePickerEl) {
+            const target = Array.from(coursePickerEl.querySelectorAll(".horario-sem-title"))
+                .find(el => el.textContent.trim() === semTitle);
+            if (target) {
+                target.scrollIntoView({ block: "start", behavior: "smooth" });
+            }
+        }
+
+        autoGenerateSchedule(false);
+    }
+
+    if (semesterPresetEl) {
+        semesterPresetEl.addEventListener("change", () => {
+            const val = Number(semesterPresetEl.value);
+            if (!val) return;
+            applySemesterPreset(val);
+        });
+    }
+
+    if (suggestBtn) suggestBtn.addEventListener("click", () => {
+        if (semesterPresetEl) semesterPresetEl.value = "";
+        suggestFromMalla();
+    });
     if (autoGenBtn) autoGenBtn.addEventListener("click", () => autoGenerateSchedule(false));
     if (downloadBtn) downloadBtn.addEventListener("click", downloadXLSX);
     if (clearBtn) {
         clearBtn.addEventListener("click", () => {
             state.selected.clear();
             state.selectedOption = {};
+            if (semesterPresetEl) semesterPresetEl.value = "";
             resetComboNav();
             clearFeedback();
             renderCoursePicker();
