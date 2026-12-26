@@ -244,6 +244,20 @@
         renderTimetable();
     }
 
+    function isOfferedInPeriod(course, period) {
+        if (!period) return true;
+        // Si tiene entrada explícita en el horario CFM de este periodo, sí se dicta
+        if (getCourseEntry(course.code)) return true;
+        // Si está marcado como solo Impar o solo Par opuesto -> no se dicta este semestre
+        const p = period.paridad;
+        if (course.dictatesIn === "I" && p === "P") return false;
+        if (course.dictatesIn === "P" && p === "I") return false;
+        // Si es un ramo propio de la CFM (523xxx / 527xxx) y no aparece en el PDF CFM de este periodo,
+        // no mostrarlo como "Otra facultad"
+        if (/^52[37]\d{3}$/.test(course.code)) return false;
+        return true;
+    }
+
     function buildPeriodSwitch() {
         if (!periodSwitchEl || !state.horariosData) return;
         periodSwitchEl.innerHTML = "";
@@ -258,6 +272,14 @@
                 if (state.periodId === pid) return;
                 state.periodId = pid;
                 state.selectedOption = {};
+                // Quitar de la selección ramos que no se dicten en el nuevo periodo
+                const nextPeriod = getCurrentPeriod();
+                Array.from(state.selected).forEach(code => {
+                    const c = getCourseByCode(code);
+                    if (!c || !isOfferedInPeriod(c, nextPeriod)) {
+                        state.selected.delete(code);
+                    }
+                });
                 resetComboNav();
                 clearFeedback();
                 periodSwitchEl.querySelectorAll(".seg-btn").forEach(b => {
@@ -280,6 +302,7 @@
 
         const groups = {};
         state.mallaCourses.forEach(c => {
+            if (!isOfferedInPeriod(c, period)) return;
             const entry = getCourseEntry(c.code);
             const isCfmOk = Boolean(entry && entry.status === "ok");
             const isCfmAny = Boolean(entry);
@@ -930,10 +953,18 @@
     const semesterPresetEl = document.getElementById("semesterPresetSelect");
 
     function applySemesterPreset(semNum) {
-        const semCourses = state.mallaCourses.filter(c => c.sem === semNum);
-        if (!semCourses.length) return;
+        const period = getCurrentPeriod();
+        const semCourses = state.mallaCourses.filter(c => c.sem === semNum && isOfferedInPeriod(c, period));
+        if (!semCourses.length) {
+            state.selected.clear();
+            state.selectedOption = {};
+            resetComboNav();
+            renderCoursePicker();
+            renderTimetable();
+            showFeedback(`El Semestre ${ROMAN_SEM[semNum - 1] || semNum} no tiene ramos publicados para ${period ? period.label : state.periodId}.`, "warn");
+            return;
+        }
 
-        // Si es un semestre par (2,4,6,8) y estamos en 2027-1, o impar (1,3,5,7,9) y estamos en 2026-2, avisar suavemente o mantener
         state.selected = new Set(semCourses.map(c => c.code));
         state.selectedOption = {};
         semCourses.forEach(c => {
@@ -1024,7 +1055,8 @@
                     code: String(item[1]),
                     credits: Number(item[3] || item[2] || 0),
                     category: item[4],
-                    prer: Array.isArray(item[5]) ? item[5].map(String) : []
+                    prer: Array.isArray(item[5]) ? item[5].map(String) : [],
+                    dictatesIn: String(item[6] || "").trim().toUpperCase()
                 });
             });
         });
