@@ -99,6 +99,11 @@
           "dept": "MAT",
           "archivo": "HORAMAT271.pdf",
           "url": "https://cfm.udec.cl/pdf/horarios/HORAMAT271.pdf"
+        },
+        {
+          "dept": "DIM",
+          "archivo": "HORADIM271.pdf",
+          "url": "https://cfm.udec.cl/pdf/horarios/HORADIM271.pdf"
         }
       ],
       "ramos": {

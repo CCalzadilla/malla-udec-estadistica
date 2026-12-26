@@ -1,0 +1,54 @@
+name: Actualizar horarios CFM 2027-1
+
+on:
+  schedule:
+    # Lunes y jueves a las 13:00 UTC (~10:00 AM hora de Chile), de enero a marzo
+    - cron: "0 13 * 1-3 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: "update-horarios-cfm"
+  cancel-in-progress: false
+
+jobs:
+  update-horarios:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install --quiet pdfplumber
+
+      - name: Revisar y actualizar horarios 2027-1 desde cfm.cl
+        id: check
+        run: python3 scripts/update_horarios_cfm.py
+
+      - name: Validar JSON resultante
+        if: steps.check.outputs.changed == 'true'
+        run: python3 -m json.tool data/horarios_CFM.json > /dev/null
+
+      - name: Commit y push automático si hubo cambios
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/horarios_CFM.json
+          git commit -m "Actualización automática de horarios CFM 2027-1"
+          git push
+
+      - name: Desplegar cambios en GitHub Pages
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-and-deploy.yml --ref main
