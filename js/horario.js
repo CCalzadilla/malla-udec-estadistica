@@ -52,7 +52,12 @@
 
     function getCourseEntry(code) {
         const period = getCurrentPeriod();
-        return (period && period.ramos && period.ramos[code]) || null;
+        if (!period) return null;
+        if (period.ramos && period.ramos[code]) return period.ramos[code];
+        if (Array.isArray(period.extras)) {
+            return period.extras.find(e => e.code === code) || null;
+        }
+        return null;
     }
 
     function getCategoryColor(cat) {
@@ -61,7 +66,25 @@
     }
 
     function getCourseByCode(code) {
-        return state.mallaCourses.find(c => c.code === code) || null;
+        const found = state.mallaCourses.find(c => c.code === code);
+        if (found) return found;
+        const period = getCurrentPeriod();
+        if (period && Array.isArray(period.extras)) {
+            const extra = period.extras.find(e => e.code === code);
+            if (extra) {
+                return {
+                    sem: 99,
+                    name: extra.name,
+                    code: extra.code,
+                    credits: Number(extra.credits || 4),
+                    category: extra.category || "ESP",
+                    prer: [],
+                    dictatesIn: period.paridad || "",
+                    isExtra: true
+                };
+            }
+        }
+        return null;
     }
 
     function sessionToKeys(sessions) {
@@ -246,6 +269,10 @@
 
     function isOfferedInPeriod(course, period) {
         if (!period) return true;
+        // Ocultar placeholders genéricos Electiva 1–5 (101–105); se listan los ramos reales en "Electivos / Otros CFM"
+        if (/^10[1-5]$/.test(course.code)) return false;
+        // Si es un ramo extra de este periodo, sí está disponible
+        if (course.isExtra) return true;
         // Si tiene entrada explícita en el horario CFM de este periodo, sí se dicta
         if (getCourseEntry(course.code)) return true;
         // Si está marcado como solo Impar o solo Par opuesto -> no se dicta este semestre
@@ -319,6 +346,35 @@
             groups[c.sem].push({ course: c, entry, isCfmOk, isCfmAny });
         });
 
+        // Agregar grupo de electivos y otros ramos CFM reales del PDF
+        if (Array.isArray(period.extras) && period.extras.length && state.sourceFilter !== "OTHER") {
+            const extraItems = [];
+            period.extras.forEach(extra => {
+                if (query) {
+                    const hay = normalizeText(`${extra.code} ${extra.name} ${extra.sourceName || ""}`);
+                    if (!hay.includes(query)) return;
+                }
+                extraItems.push({
+                    course: {
+                        sem: 99,
+                        name: extra.name,
+                        code: extra.code,
+                        credits: Number(extra.credits || 4),
+                        category: extra.category || "ESP",
+                        prer: [],
+                        dictatesIn: period.paridad || "",
+                        isExtra: true
+                    },
+                    entry: extra,
+                    isCfmOk: extra.status === "ok",
+                    isCfmAny: true
+                });
+            });
+            if (extraItems.length) {
+                groups[99] = extraItems;
+            }
+        }
+
         coursePickerEl.innerHTML = "";
         const semKeys = Object.keys(groups).map(Number).sort((a, b) => a - b);
         if (!semKeys.length) {
@@ -335,7 +391,9 @@
 
             const heading = document.createElement("div");
             heading.className = "horario-sem-title";
-            heading.textContent = `Semestre ${ROMAN_SEM[sem - 1] || sem}`;
+            heading.textContent = sem === 99
+                ? "Electivos / Otros CFM"
+                : `Semestre ${ROMAN_SEM[sem - 1] || sem}`;
             groupEl.appendChild(heading);
 
             groups[sem].forEach(({ course, entry, isCfmOk }) => {

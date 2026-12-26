@@ -352,7 +352,80 @@
           "nota": "Horario a convenir en el Departamento de Estadística.",
           "options": []
         }
-      }
+      },
+      "extras": [
+        {
+          "code": "523374",
+          "name": "Regresión",
+          "credits": 4,
+          "category": "EST",
+          "sourceCode": "523374",
+          "sourceDept": "EST",
+          "sourceName": "Regresión",
+          "status": "ok",
+          "options": [
+            {
+              "label": "Sección 1",
+              "sessions": [
+                { "tipo": "T", "dia": "LU", "bloques": [3, 4], "sala": "FM-203" },
+                { "tipo": "T", "dia": "MI", "bloques": [3], "sala": "FM-203" },
+                { "tipo": "P", "dia": "VI", "bloques": [8, 9], "sala": "LC-302" }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "523391",
+          "name": "Informática Estadística",
+          "credits": 4,
+          "category": "CMP",
+          "sourceCode": "523391",
+          "sourceDept": "EST",
+          "sourceName": "Informática Estadística",
+          "status": "ok",
+          "options": [
+            {
+              "label": "Sección 1",
+              "sessions": [
+                { "tipo": "T", "dia": "LU", "bloques": [5], "sala": "LC-EST" },
+                { "tipo": "T", "dia": "MA", "bloques": [8, 9], "sala": "LC-EST" },
+                { "tipo": "L", "dia": "VI", "bloques": [3, 4], "sala": "LC-EST" }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "523586",
+          "name": "Data Mining",
+          "credits": 4,
+          "category": "ESP",
+          "sourceCode": "523586",
+          "sourceDept": "EST",
+          "sourceName": "Data Minning",
+          "status": "ok",
+          "options": [
+            {
+              "label": "Sección 1",
+              "sessions": [
+                { "tipo": "T", "dia": "VI", "bloques": [8, 9, 10], "sala": "LC-301" },
+                { "tipo": "L", "dia": "MI", "bloques": [3, 4], "sala": "LC-302" }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "523475",
+          "name": "Taller II",
+          "credits": 4,
+          "category": "ESP",
+          "sourceCode": "523475",
+          "sourceDept": "EST",
+          "sourceName": "Taller II",
+          "status": "convenir",
+          "nota": "Horario a convenir en el Departamento de Estadística.",
+          "options": []
+        }
+      ]
     },
     "2026-2": {
       "label": "2026-2 (Par)",
@@ -670,7 +743,67 @@
           "nota": "Horario a convenir en el Departamento de Estadística.",
           "options": []
         }
-      }
+      },
+      "extras": [
+        {
+          "code": "523406",
+          "name": "Estimación y Simulación de Procesos",
+          "credits": 4,
+          "category": "ESP",
+          "sourceCode": "523406",
+          "sourceDept": "EST",
+          "sourceName": "Est y Sim de proc.",
+          "status": "ok",
+          "options": [
+            {
+              "label": "Sección 1",
+              "sessions": [
+                { "tipo": "T", "dia": "MA", "bloques": [3, 4], "sala": "Sala reuniones" },
+                { "tipo": "L", "dia": "JU", "bloques": [1, 2], "sala": "LC-EST" }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "523312",
+          "name": "Muestreo",
+          "credits": 4,
+          "category": "EST",
+          "sourceCode": "523312",
+          "sourceDept": "EST",
+          "sourceName": "MUESTREO",
+          "status": "ok",
+          "options": [
+            {
+              "label": "Sección 1",
+              "sessions": [
+                { "tipo": "T", "dia": "JU", "bloques": [10, 11], "sala": "LC-302" },
+                { "tipo": "T", "dia": "VI", "bloques": [2], "sala": "LC-304" },
+                { "tipo": "P", "dia": "MA", "bloques": [3, 4], "sala": "LC-304" }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "523452",
+          "name": "Taller I",
+          "credits": 4,
+          "category": "ESP",
+          "sourceCode": "523452",
+          "sourceDept": "EST",
+          "sourceName": "Taller I",
+          "status": "ok",
+          "options": [
+            {
+              "label": "Sección 1",
+              "sessions": [
+                { "tipo": "T", "dia": "MA", "bloques": [1, 2], "sala": "FM-201" },
+                { "tipo": "P", "dia": "MI", "bloques": [1, 2], "sala": "Sala reuniones Estadística" }
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }
