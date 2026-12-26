@@ -1,11 +1,32 @@
 {
   "527002": {
     "equiv": "PLEV: 2221 - Cálculo I",
-    "nota": "Se dicta en ambos semestres y también en PLEV."
+    "nota": "Se dicta en ambos semestres y también en PLEV. Descripción referencial tomada de asignatura equivalente 525102 (Depto. Ingeniería Matemática, UdeC Concepción).",
+    "descripcion": "Asignatura teórico-práctica que introduce los conceptos básicos del cálculo diferencial e integral para funciones de una variable real, junto con elementos básicos de ecuaciones diferenciales ordinarias aplicados a problemas de la especialidad.",
+    "contenidos": [
+      "Números reales, plano cartesiano y tópicos de precálculo",
+      "Cálculo diferencial: límites, continuidad, derivada, regla de la cadena, derivación implícita, derivadas de orden superior y aplicaciones (optimización, L'Hôpital)",
+      "Cálculo integral: antiderivada, métodos de integración, Teorema Fundamental del Cálculo, áreas, longitud de curva e integrales impropias",
+      "Ecuaciones diferenciales ordinarias de primer orden: variables separables, lineales homogéneas y no homogéneas y modelos aplicados"
+    ],
+    "evaluacion": "Tres pruebas con ponderación 25%, 35% y 40%, y evaluación de recuperación según Reglamento CFM (ref. 525102)."
   },
   "527001": {
     "equiv": "PLEV: 2211 - Álgebra I (carrera matemat)",
-    "nota": "Se dicta en ambos semestres y también en PLEV."
+    "nota": "Se dicta en ambos semestres y también en PLEV. Descripción referencial tomada de asignatura equivalente 520011 (Depto. Ingeniería Matemática, UdeC Concepción).",
+    "descripcion": "Asignatura teórico-práctica que aborda los conceptos fundamentales de álgebra como fundamento e instrumento para otras asignaturas científicas, presentando los temas con un enfoque sencillo y aplicado.",
+    "contenidos": [
+      "Lógica: conectivos lógicos simples, tablas de verdad y cuantificadores",
+      "Conjuntos: definiciones, operaciones, propiedades y cardinalidad",
+      "Funciones: gráficas, monotonía, paridad, composición, inyectividad, sobreyectividad e inversa",
+      "Funciones exponenciales y logarítmicas: propiedades algebraicas, ecuaciones y aplicaciones",
+      "Funciones circulares: seno, coseno, tangente, inversas, gráficas sinusoidales y teoremas del seno y coseno",
+      "Principio de inducción, teorema del binomio, progresiones y análisis combinatorio",
+      "Números complejos: forma polar y exponencial, potencias y raíces",
+      "Polinomios: álgebra de polinomios, teoremas del resto, del factor y fundamental del álgebra, factorización",
+      "Matrices: operaciones elementales, determinante, inversa, rango y resolución de sistemas de ecuaciones lineales"
+    ],
+    "evaluacion": "Tres evaluaciones (25%, 35% y 40%) y evaluación de recuperación voluntaria (60% / 40%), según Reglamento CFM (ref. 520011)."
   },
   "523103": {
     "horario": "2027-1 (Impar): Teoría MA/MI 3-4 | Lab MI 8-9 (LC-EST)"
@@ -27,7 +48,16 @@
     "nota": "Bibliografía ref.: Ballenato Prieto (2023); Van-der Hofstadt (2022); Pease & Pease (2023)."
   },
   "527052": {
-    "nota": "Caso excepcional en PLEV (no marcado como PLEV regular). Se dicta en ambos semestres."
+    "nota": "Caso excepcional en PLEV (no marcado como PLEV regular). Se dicta en ambos semestres. Descripción referencial tomada de asignatura equivalente 527104 (Depto. Matemática, UdeC Concepción).",
+    "descripcion": "Asignatura teórico-práctica que introduce los conceptos del cálculo diferencial e integral en una variable real y sus aplicaciones, fortaleciendo el pensamiento lógico, formal, heurístico y algorítmico.",
+    "contenidos": [
+      "Presentación axiomática de los números reales: cuerpo, orden y completitud",
+      "Límite, continuidad y derivada de funciones reales de una variable; Teorema del Valor Medio, optimización y regla de L'Hôpital",
+      "Integral de Riemann, Teorema Fundamental del Cálculo, métodos de integración, integrales impropias, integración numérica (trapecio y Simpson) y aplicaciones geométricas",
+      "Ecuaciones paramétricas y coordenadas polares",
+      "Sucesiones y series de números reales, criterios de convergencia, Teorema de Taylor y series de potencias"
+    ],
+    "evaluacion": "Certámenes y tests según Reglamento Interno de Docencia de Pregrado CFM (ref. 527104)."
   },
   "527051": {
     "descripcion": "Asignatura teórico-práctica que introduce los conceptos básicos del álgebra lineal y sus aplicaciones, desarrollando pensamiento lógico, formal, geométrico y algorítmico.",
@@ -147,22 +177,60 @@
   },
   "523304": {
     "equiv": "Reemplaza 523396",
-    "horario": "2027-1 (Impar): Teoría MA 10-11 / VI 10 | Práct. JU 1-2"
+    "horario": "2027-1 (Impar): Teoría MA 10-11 / VI 10 | Práct. JU 1-2",
+    "descripcion": "Segundo curso de inferencia estadística enfocado en la evaluación asintótica de estimadores y en el proceso completo de estimación y test de hipótesis para modelos de regresión lineal y análisis de varianza.",
+    "contenidos": [
+      "Test de hipótesis: métodos de construcción y evaluación",
+      "Evaluación asintótica de estimadores: consistencia, eficiencia, robustez, distribución asintótica e intervalos de máxima verosimilitud aproximados",
+      "Análisis de la varianza (ANOVA) de una vía: especificación, test F, contrastes y partición de la suma de cuadrados",
+      "Análisis de regresión lineal simple: mínimos cuadrados, estimadores MELI, modelo normal, predicción y bandas de confianza"
+    ],
+    "evaluacion": "Evaluaciones escritas (ref. 523396).",
+    "nota": "Descripción referencial tomada de asignatura equivalente 523396 (Depto. Estadística, UdeC Concepción)."
   },
   "523306": {
     "equiv": "Reemplaza 523268",
-    "horario": "2027-1 (Impar): Teoría LU 8-9 / JU 3-4 | Práct. VI 1-2"
+    "horario": "2027-1 (Impar): Teoría LU 8-9 / JU 3-4 | Práct. VI 1-2",
+    "descripcion": "Asignatura que enseña los diversos diseños muestrales para estimar la media, varianza y/o proporción de una variable en una población finita, y entrega las técnicas para confeccionar y validar distintos tipos de encuestas.",
+    "contenidos": [
+      "Introducción al muestreo y estimación; errores muestrales y no muestrales",
+      "Muestreo aleatorio simple: media, total, proporciones, razones, subpoblaciones y estimadores de regresión",
+      "Muestreo estratificado y asignación",
+      "Muestreo sistemático y por conglomerados; estimadores de Hansen-Hurwitz y Horvitz-Thompson",
+      "Diseños multietápicos (dos etapas, probabilidad proporcional al tamaño)",
+      "Muestreo y probabilidad de detección; muestreo por líneas transectas",
+      "Muestreo por captura y recaptura: estimadores de Petersen y Chapman",
+      "Construcción de encuestas: cuestionario, validación, obtención y análisis de datos"
+    ],
+    "evaluacion": "Evaluaciones escritas, trabajo de laboratorio, evaluaciones grupales y orales (ref. 523268).",
+    "nota": "Descripción referencial tomada de asignatura equivalente 523268 (Depto. Estadística, UdeC Concepción)."
   },
   "523322": {
     "equiv": "523427 Control de Calidad (2027-1) / 523454 Gestión de la Calidad (2026-2)",
-    "horario": "2027-1: MI 1-2-3 / LU 3-4 | 2026-2: MI 3-4, VI 5 / MA 10-11"
+    "horario": "2027-1: MI 1-2-3 / LU 3-4 | 2026-2: MI 3-4, VI 5 / MA 10-11",
+    "descripcion": "Asignatura que proporciona los elementos de un sistema integrado de gestión y las herramientas estadísticas indispensables para realizar control estadístico de la calidad en procesos industriales.",
+    "contenidos": [
+      "Conceptos previos: calidad, costos de la calidad, control y variabilidad en un proceso",
+      "Sistemas integrados de gestión, herramientas para mejoramiento y gestión de la calidad y normas ISO",
+      "Control estadístico de la calidad: cartas de control para atributos y variables, sumas acumuladas, medias móviles y ponderadas",
+      "Análisis de capacidad de un proceso y curvas características de operación",
+      "Muestreo de aceptación: planes por atributos y variables, calidad media de salida y normas MIL-STD"
+    ],
+    "nota": "Descripción referencial tomada de asignatura equivalente 523427 (Depto. Estadística, UdeC Concepción)."
   },
   "523324": {
     "horario": "2027-1 (Impar): Teoría LU 3-4 | Lab JU 6-7, VI 5-6 (LC-EST)"
   },
   "523354": {
     "equiv": "2026-2: 523401 - Modelos Lineales",
-    "horario": "2026-2 (Par, cód. 523401): Teoría JU 5 / VI 3-4 | Práct. JU 1-2"
+    "horario": "2026-2 (Par, cód. 523401): Teoría JU 5 / VI 3-4 | Práct. JU 1-2",
+    "descripcion": "Asignatura que desarrolla la teoría básica de los modelos de regresión y técnicas estadísticas para modelar la dependencia lineal entre una variable respuesta y una o más variables explicativas.",
+    "contenidos": [
+      "Regresión lineal simple: mínimos cuadrados, estimación de parámetros y varianza del error, intervalos de confianza/predicción y prueba F general",
+      "Validación del modelo: análisis de residuos, diagnósticos, transformaciones y datos influyentes",
+      "Regresión lineal múltiple: notación matricial, estimación, predicción, interacción, variables indicadoras y selección de modelos"
+    ],
+    "nota": "Descripción referencial tomada de asignatura equivalente 523374 — Regresión (Depto. Estadística, UdeC Concepción)."
   },
   "523356": {
     "equiv": "2026-2: 523397 - Métodos No Paramétricos",
@@ -185,15 +253,49 @@
   },
   "523408": {
     "equiv": "2027-1: 523403 - Modelos Lineales Generalizados",
-    "horario": "2027-1 (Impar, cód. 523403): Teoría LU 1-2 / VI 4-5 | Lab MI 10-11"
+    "horario": "2027-1 (Impar, cód. 523403): Teoría LU 1-2 / VI 4-5 | Lab MI 10-11",
+    "descripcion": "Asignatura que aborda los Modelos Lineales Generalizados (MLG), incluyendo modelos para respuestas binomiales, multinomiales, de conteo y respuestas positivas.",
+    "contenidos": [
+      "Introducción a los MLG: familia exponencial de distribuciones, tablas de contingencia e inferencia para datos binarios",
+      "Modelos para respuestas binomiales: regresión logística, selección, diagnóstico, potencia y enlaces alternativos",
+      "Modelos para respuestas multinomiales: regresión logística multinomial, logit de tasa de continuación y sobrevida discreta",
+      "Modelos para respuestas de conteo: regresión Poisson",
+      "Modelos log-lineales para tablas de dos, tres y más entradas",
+      "Modelos para respuestas positivas: regresión gamma y exponencial"
+    ],
+    "evaluacion": "Evaluaciones escritas y trabajo de laboratorio (ref. 523403).",
+    "nota": "Descripción referencial tomada de asignatura equivalente 523403 (Depto. Estadística, UdeC Concepción)."
   },
   "523410": {
     "equiv": "2027-1: 523435 - Series de Tiempo I",
-    "horario": "2027-1 (Impar, cód. 523435): Teoría MA 5 / JU 3-4 | Lab LU 8-9"
+    "horario": "2027-1 (Impar, cód. 523435): Teoría MA 5 / JU 3-4 | Lab LU 8-9",
+    "descripcion": "Asignatura enfocada en el estudio de procesos y fenómenos con variaciones sistemáticas en el tiempo, mediante modelos construidos sobre observaciones secuenciales con finalidad principal de predicción.",
+    "contenidos": [
+      "Conceptos básicos de predicción, tendencias y componentes periódicas",
+      "Procesos estacionarios: ruido blanco, operador de rezago, teorema de Wold y funciones de autocorrelación y autocorrelación parcial",
+      "Modelos ARMA (AR, MA y ARMA)",
+      "Análisis espectral: densidad espectral y periodograma",
+      "Estimación, diagnóstico y predicción de procesos",
+      "Modelos no estacionarios: ARIMA y estacionales SARIMA",
+      "Series de tiempo multivariadas: ARMA/AR multivariados y cointegración"
+    ],
+    "evaluacion": "Evaluaciones escritas, trabajo de laboratorio y evaluaciones grupales (ref. 523435).",
+    "nota": "Descripción referencial tomada de asignatura equivalente 523435 — Series de Tiempo I (Depto. Estadística, UdeC Concepción)."
   },
   "523420": {
     "equiv": "2027-1: 523488 - Diseño de Experimentos",
-    "horario": "2027-1 (Impar, cód. 523488): Teoría MI 4 / JU 8-9 | Lab MA 3-4, MI 8-9"
+    "horario": "2027-1 (Impar, cód. 523488): Teoría MI 4 / JU 8-9 | Lab MA 3-4, MI 8-9",
+    "descripcion": "Asignatura que presenta los principios estadísticos del diseño experimental, con énfasis en aplicaciones prácticas mediante software estadístico adecuado.",
+    "contenidos": [
+      "Elementos del diseño experimental: aleatorización, replicación, formación de bloques, diseños balanceados y no balanceados",
+      "Diseño completamente aleatorio: efectos fijos y aleatorios, contrastes ortogonales, supuestos, comparaciones múltiples y test de Kruskal-Wallis",
+      "Bloques completos al azar, prueba de Friedman, bloques incompletos, cuadrado latino y grecolatino",
+      "Diseños factoriales, interacciones e introducción a modelos de efectos aleatorios y mixtos",
+      "Diseños jerárquicos o anidados y en parcelas divididas",
+      "Análisis de medidas repetidas y análisis de covarianza (ANCOVA)"
+    ],
+    "evaluacion": "Evaluación escrita y trabajo grupal (ref. 523488).",
+    "nota": "Descripción referencial tomada de asignatura equivalente 523488 — Diseño de Experimentos I (Depto. Estadística, UdeC Concepción)."
   },
   "523422": {
     "horario": "2027-1 (Impar): horario por asignar"
@@ -216,10 +318,58 @@
   },
   "523518": {
     "equiv": "2027-1: 523567 - Seminario de Proyecto de Título",
-    "horario": "2027-1 (Impar, cód. 523567): MA 2-3 / 4-5 (of. 611)"
+    "horario": "2027-1 (Impar, cód. 523567): MA 2-3 / 4-5 (of. 611)",
+    "descripcion": "Curso que entrega un amplio espectro de áreas de investigación del Departamento de Estadística (u otras externas) para que el estudiante elija un tema y desarrolle la propuesta de su proyecto de título.",
+    "contenidos": [
+      "Definición del objeto de estudio, elección del título y planteamiento del problema",
+      "Fundamentación teórica, revisión bibliográfica crítica y construcción del marco teórico",
+      "Diseño teórico: problema científico, objetivos e hipótesis",
+      "Tipo de investigación, diseño apropiado y cronograma de trabajo",
+      "Presentación escrita (informes técnicos, pósters, publicaciones) y oral (debate y argumentación)"
+    ],
+    "evaluacion": "Avance (30%) y presentación escrita y oral de la propuesta de proyecto de título (70%) (ref. 523567).",
+    "nota": "Descripción referencial tomada de asignatura equivalente 523567 (Depto. Estadística, UdeC Concepción)."
   },
   "523522": {
     "equiv": "2026-2 / 2027-1: 523593 - Proyecto de Título",
-    "horario": "A convenir (ambos semestres)"
+    "horario": "A convenir (ambos semestres)",
+    "descripcion": "Trabajo final de la carrera desarrollado de manera autónoma en modalidad teórica (investigación) o aplicada (resolución de un problema real mediante herramientas estadísticas avanzadas).",
+    "contenidos": [
+      "Desarrollo del trabajo (investigación bibliográfica/computacional o proyecto aplicado)",
+      "Elaboración del informe final escrito",
+      "Exposición oral y defensa del trabajo ante comisión"
+    ],
+    "evaluacion": "Informe final (70%) y exposición oral (30%) ante comisión del Departamento de Estadística (ref. 523593).",
+    "nota": "Descripción referencial tomada de asignatura equivalente 523593 (Depto. Estadística, UdeC Concepción)."
+  },
+  "734047": {
+    "descripcion": "Curso de inglés comunicativo orientado a alcanzar el nivel A1(1) (usuario básico) según el Marco Común Europeo de Referencia (CEF), fortaleciendo la autonomía de aprendizaje y el trabajo colaborativo mediante la comunidad UdeC English Online.",
+    "contenidos": [
+      "Comprensión auditiva y lectora de expresiones cotidianas y textos muy breves",
+      "Producción oral elemental para presentarse y responder preguntas básicas",
+      "Producción escrita de mensajes, notas, correos sencillos y formularios básicos",
+      "Competencias sociocultural, pragmática y discursiva iniciales"
+    ],
+    "nota": "Descripción referencial tomada de asignatura equivalente 733935 (UdeC English Online, Concepción)."
+  },
+  "734048": {
+    "descripcion": "Curso de inglés comunicativo orientado a alcanzar el nivel A1(2) (usuario básico) según el Marco Común Europeo de Referencia (CEF), desarrollando autonomía de aprendizaje y trabajo colaborativo mediante UdeC English Online.",
+    "contenidos": [
+      "Comprensión auditiva y lectora de expresiones habituales sobre rutinas, compras, direcciones y horarios",
+      "Producción oral sencilla sobre actividades rutinarias e información de relevancia inmediata",
+      "Producción escrita breve de rutinas diarias, correos y consultas simples",
+      "Competencias sociocultural, pragmática y discursiva nivel A1(2)"
+    ],
+    "nota": "Descripción referencial tomada de asignatura equivalente 733936 (UdeC English Online, Concepción)."
+  },
+  "734049": {
+    "descripcion": "Curso de inglés comunicativo orientado a alcanzar el nivel A2(1) (usuario básico) según el Marco Común Europeo de Referencia (CEF), promoviendo la autonomía de aprendizaje y el trabajo colaborativo en UdeC English Online.",
+    "contenidos": [
+      "Comprensión auditiva y lectora de avisos, mensajes breves y artículos cotidianos sencillos",
+      "Producción oral para intercambios sociales breves, describir el entorno y hablar de experiencias",
+      "Producción escrita de correos, notas, invitaciones y descripciones personales breves",
+      "Competencias sociocultural, pragmática y discursiva nivel A2(1)"
+    ],
+    "nota": "Descripción referencial tomada de asignatura equivalente 733937 (UdeC English Online, Concepción)."
   }
 }
