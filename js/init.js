@@ -1,4 +1,4 @@
-const ASSET_VERSION = '20261226-10';
+const ASSET_VERSION = '20261226-11';
 window.ASSET_VERSION = ASSET_VERSION;
 
 function getEffectiveTheme() {

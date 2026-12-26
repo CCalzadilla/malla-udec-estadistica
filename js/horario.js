@@ -252,23 +252,36 @@
         renderTimetable();
     }
 
-    function moveCustomBlock(id, newDia, newStartBloque) {
+    function moveCustomBlock(id, slotIdx, newDia, newBloque) {
         const cb = state.customBlocks.find(item => item.id === id);
         if (!cb) return;
-        const len = Math.max(1, (cb.bloques || [1]).length);
-        const start = Math.max(1, Math.min(Number(newStartBloque) || 1, 13 - len));
-        const newBloques = Array.from({ length: len }, (_, k) => start + k);
-        if (cb.dia === newDia && JSON.stringify(cb.bloques) === JSON.stringify(newBloques)) {
+        const bloques = Array.isArray(cb.bloques) && cb.bloques.length ? cb.bloques : [1];
+        const idx = Math.max(0, Math.min(Number(slotIdx) || 0, bloques.length - 1));
+        const targetBloque = Math.max(1, Math.min(Number(newBloque) || 1, 12));
+        if (cb.dia === newDia && bloques[idx] === targetBloque) {
             return;
         }
-        cb.dia = newDia;
-        cb.bloques = newBloques;
+        if (bloques.length === 1) {
+            cb.dia = newDia;
+            cb.bloques = [targetBloque];
+        } else {
+            // Separar solo el bloque arrastrado y dejar los demás en su lugar
+            cb.bloques = bloques.filter((_, k) => k !== idx);
+            const newId = `cb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+            state.customBlocks.push({
+                id: newId,
+                name: cb.name,
+                tipo: cb.tipo || "OTRO",
+                dia: newDia,
+                bloques: [targetBloque],
+                sala: cb.sala || ""
+            });
+        }
         saveCustomBlocks();
         resetComboNav();
         renderCustomBlocksList();
         renderTimetable();
-        const bText = len > 1 ? `${newBloques[0]}-${newBloques[len - 1]}` : `${newBloques[0]}`;
-        showFeedback(`"${cb.name}" movido a ${newDia} ${bText}.`, "ok");
+        showFeedback(`"${cb.name}" movido a ${newDia} ${targetBloque}.`, "ok");
     }
 
     function overridesStorageKey(pid) {
@@ -299,7 +312,20 @@
         return `${code}|${optionIdx}|${sessionIdx}`;
     }
 
-    function moveCfmSession(code, optionIdx, sessionIdx, newDia, newStartBloque) {
+    function getSessionSlots(origSession, ov) {
+        const origBloques = Array.isArray(origSession.bloques) && origSession.bloques.length
+            ? origSession.bloques
+            : [1];
+        if (ov && Array.isArray(ov.slots) && ov.slots.length === origBloques.length) {
+            return ov.slots.map(s => ({ dia: s.dia, bloque: Number(s.bloque) }));
+        }
+        if (ov && ov.dia && Array.isArray(ov.bloques) && ov.bloques.length === origBloques.length) {
+            return ov.bloques.map(b => ({ dia: ov.dia, bloque: Number(b) }));
+        }
+        return origBloques.map(b => ({ dia: origSession.dia, bloque: Number(b) }));
+    }
+
+    function moveCfmSession(code, optionIdx, sessionIdx, slotIdx, newDia, newBloque) {
         const entry = getCourseEntry(code);
         const course = getCourseByCode(code);
         if (!entry || !course || !entry.options || !entry.options[optionIdx]) return;
@@ -307,27 +333,31 @@
         if (!origSession) return;
 
         const key = overrideKey(code, optionIdx, sessionIdx);
-        const current = state.sessionOverrides[key] || { dia: origSession.dia, bloques: origSession.bloques };
-        const len = Math.max(1, (current.bloques || [1]).length);
-        const start = Math.max(1, Math.min(Number(newStartBloque) || 1, 13 - len));
-        const newBloques = Array.from({ length: len }, (_, k) => start + k);
+        const slots = getSessionSlots(origSession, state.sessionOverrides[key]);
+        const idx = Math.max(0, Math.min(Number(slotIdx) || 0, slots.length - 1));
+        const targetBloque = Math.max(1, Math.min(Number(newBloque) || 1, 12));
 
-        if (current.dia === newDia && JSON.stringify(current.bloques) === JSON.stringify(newBloques)) {
+        if (slots[idx].dia === newDia && slots[idx].bloque === targetBloque) {
             return;
         }
 
-        // Si vuelve exactamente a la posición oficial CFM, eliminar el override
-        if (origSession.dia === newDia && JSON.stringify(origSession.bloques) === JSON.stringify(newBloques)) {
+        slots[idx] = { dia: newDia, bloque: targetBloque };
+
+        // Si todos los bloques volvieron exactamente a su posición oficial CFM, eliminar el override
+        const origBloques = Array.isArray(origSession.bloques) && origSession.bloques.length
+            ? origSession.bloques
+            : [1];
+        const allOriginal = slots.every((s, k) => s.dia === origSession.dia && s.bloque === Number(origBloques[k]));
+        if (allOriginal) {
             delete state.sessionOverrides[key];
         } else {
-            state.sessionOverrides[key] = { dia: newDia, bloques: newBloques };
+            state.sessionOverrides[key] = { slots };
         }
         saveSessionOverrides();
         resetComboNav();
         renderTimetable();
-        const bText = len > 1 ? `${newBloques[0]}-${newBloques[len - 1]}` : `${newBloques[0]}`;
         const tipoTxt = TIPO_LABEL[origSession.tipo] || origSession.tipo;
-        showFeedback(`"${course.name}" (${tipoTxt}) movido a ${newDia} ${bText}.`, "ok");
+        showFeedback(`"${course.name}" (${tipoTxt}) movido a ${newDia} ${targetBloque}.`, "ok");
     }
 
     function autoGenerateSchedule(fromSuggest) {
@@ -649,22 +679,25 @@
             opt.sessions.forEach((origSession, si) => {
                 const oKey = overrideKey(code, oi, si);
                 const ov = state.sessionOverrides[oKey];
-                const session = ov
-                    ? { ...origSession, dia: ov.dia, bloques: ov.bloques }
-                    : origSession;
-                session.bloques.forEach(b => {
-                    const key = `${session.dia}-${b}`;
+                const slots = getSessionSlots(origSession, ov);
+                const origBloques = Array.isArray(origSession.bloques) && origSession.bloques.length
+                    ? origSession.bloques
+                    : [1];
+                slots.forEach((slot, slotIdx) => {
+                    const key = `${slot.dia}-${slot.bloque}`;
                     if (!cellMap[key]) cellMap[key] = [];
+                    const slotMoved = slot.dia !== origSession.dia || slot.bloque !== Number(origBloques[slotIdx]);
                     cellMap[key].push({
                         course,
                         entry,
-                        session,
+                        session: { ...origSession, dia: slot.dia, bloques: [slot.bloque] },
                         optionLabel: opt.label,
                         isCustom: false,
                         courseCode: code,
                         optionIdx: oi,
                         sessionIdx: si,
-                        isMoved: Boolean(ov)
+                        slotIdx,
+                        isMoved: slotMoved
                     });
                 });
             });
@@ -680,22 +713,23 @@
                 isCustom: true,
                 customId: cb.id
             };
-            const customSession = {
-                tipo: cb.tipo || "OTRO",
-                dia: cb.dia,
-                bloques: cb.bloques || [1],
-                sala: cb.sala || ""
-            };
-            (cb.bloques || []).forEach(b => {
+            const cbBloques = Array.isArray(cb.bloques) && cb.bloques.length ? cb.bloques : [1];
+            cbBloques.forEach((b, slotIdx) => {
                 const key = `${cb.dia}-${b}`;
                 if (!cellMap[key]) cellMap[key] = [];
                 cellMap[key].push({
                     course: customCourse,
                     entry: null,
-                    session: customSession,
+                    session: {
+                        tipo: cb.tipo || "OTRO",
+                        dia: cb.dia,
+                        bloques: [b],
+                        sala: cb.sala || ""
+                    },
                     optionLabel: "Bloque propio",
                     isCustom: true,
                     customId: cb.id,
+                    slotIdx,
                     isMoved: false
                 });
             });
@@ -767,13 +801,13 @@
                     ev.preventDefault();
                     state.draggingPayload = null;
                     if (payload.isCustom) {
-                        moveCustomBlock(payload.customId, d.id, bl.n);
+                        moveCustomBlock(payload.customId, payload.slotIdx, d.id, bl.n);
                     } else {
-                        moveCfmSession(payload.courseCode, payload.optionIdx, payload.sessionIdx, d.id, bl.n);
+                        moveCfmSession(payload.courseCode, payload.optionIdx, payload.sessionIdx, payload.slotIdx, d.id, bl.n);
                     }
                 });
 
-                items.forEach(({ course, session, isCustom, customId, courseCode, optionIdx, sessionIdx, isMoved }) => {
+                items.forEach(({ course, session, isCustom, customId, courseCode, optionIdx, sessionIdx, slotIdx, isMoved }) => {
                     const card = document.createElement("div");
                     card.className = `horario-event${isCustom ? " is-custom" : ""}${isMoved ? " is-moved" : ""}`;
                     card.style.borderLeftColor = isCustom ? "#0F766E" : getCategoryColor(course.category);
@@ -792,8 +826,8 @@
                         <div class="horario-event-meta tabular-nums">${escapeHtml(TIPO_LABEL[session.tipo] || session.tipo)}${escapeHtml(salaText)}</div>
                     `;
                     const payload = isCustom
-                        ? { isCustom: true, customId }
-                        : { isCustom: false, courseCode, optionIdx, sessionIdx };
+                        ? { isCustom: true, customId, slotIdx }
+                        : { isCustom: false, courseCode, optionIdx, sessionIdx, slotIdx };
                     card.addEventListener("dragstart", (ev) => {
                         state.draggingPayload = payload;
                         card.classList.add("is-dragging");
