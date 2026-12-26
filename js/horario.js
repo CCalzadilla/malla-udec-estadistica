@@ -19,7 +19,8 @@
         T: "Teoría",
         P: "Práctica",
         L: "Lab",
-        TEST: "Test"
+        TEST: "Test",
+        OTRO: "Otro"
     };
 
     const state = {
@@ -30,6 +31,9 @@
         periodId: "2027-1",
         selected: new Set(),
         selectedOption: {}, // code -> optionIndex
+        customBlocks: [],
+        sessionOverrides: {}, // "code|oi|si" -> { dia, bloques }
+        draggingPayload: null,
         sourceFilter: "ALL",
         solutions: [],
         solutionIdx: 0
@@ -49,6 +53,11 @@
     const evalBodyEl = document.getElementById("evalBody");
     const evalStatusBadgeEl = document.getElementById("evalStatusBadge");
     const downloadIcsBtn = document.getElementById("downloadIcsBtn");
+    const customBlockFormEl = document.getElementById("customBlockForm");
+    const customBlocksListEl = document.getElementById("customBlocksList");
+    const customBlocksCountEl = document.getElementById("customBlocksCount");
+    const customBlocksPanelEl = document.getElementById("customBlocksPanel");
+    const resetMovesBtn = document.getElementById("resetMovesBtn");
 
     function getCurrentPeriod() {
         return state.horariosData && state.horariosData.periodos[state.periodId];
@@ -178,9 +187,152 @@
         autoGenerateSchedule(true);
     }
 
+    function customStorageKey(pid) {
+        return `customBlocks_EST_${pid || state.periodId}`;
+    }
+
+    function loadCustomBlocks() {
+        try {
+            const raw = localStorage.getItem(customStorageKey());
+            if (!raw) {
+                state.customBlocks = [];
+                return;
+            }
+            const parsed = JSON.parse(raw);
+            state.customBlocks = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+            state.customBlocks = [];
+        }
+    }
+
+    function saveCustomBlocks() {
+        try {
+            localStorage.setItem(customStorageKey(), JSON.stringify(state.customBlocks));
+        } catch (err) {}
+    }
+
+    function getCustomOccupiedKeys() {
+        const set = new Set();
+        state.customBlocks.forEach(cb => {
+            (cb.bloques || []).forEach(b => set.add(`${cb.dia}-${b}`));
+        });
+        return set;
+    }
+
+    function renderCustomBlocksList() {
+        if (customBlocksCountEl) {
+            customBlocksCountEl.textContent = String(state.customBlocks.length);
+        }
+        if (!customBlocksListEl) return;
+        customBlocksListEl.innerHTML = "";
+        state.customBlocks.forEach(cb => {
+            const li = document.createElement("li");
+            li.className = "custom-block-li";
+            const bText = cb.bloques.length > 1
+                ? `${cb.bloques[0]}-${cb.bloques[cb.bloques.length - 1]}`
+                : `${cb.bloques[0]}`;
+            const sala = cb.sala ? ` · ${cb.sala}` : "";
+            li.innerHTML = `
+                <div class="custom-block-li-info">
+                    <div class="custom-block-li-name">${escapeHtml(cb.name)}</div>
+                    <div class="custom-block-li-meta tabular-nums">${escapeHtml(cb.dia)} ${escapeHtml(bText)} · ${escapeHtml(TIPO_LABEL[cb.tipo] || cb.tipo)}${escapeHtml(sala)}</div>
+                </div>
+                <button type="button" class="custom-block-del" aria-label="Eliminar ${escapeHtml(cb.name)}" title="Eliminar">&times;</button>
+            `;
+            li.querySelector(".custom-block-del").addEventListener("click", () => deleteCustomBlock(cb.id));
+            customBlocksListEl.appendChild(li);
+        });
+    }
+
+    function deleteCustomBlock(id) {
+        state.customBlocks = state.customBlocks.filter(cb => cb.id !== id);
+        saveCustomBlocks();
+        resetComboNav();
+        renderCustomBlocksList();
+        renderTimetable();
+    }
+
+    function moveCustomBlock(id, newDia, newStartBloque) {
+        const cb = state.customBlocks.find(item => item.id === id);
+        if (!cb) return;
+        const len = Math.max(1, (cb.bloques || [1]).length);
+        const start = Math.max(1, Math.min(Number(newStartBloque) || 1, 13 - len));
+        const newBloques = Array.from({ length: len }, (_, k) => start + k);
+        if (cb.dia === newDia && JSON.stringify(cb.bloques) === JSON.stringify(newBloques)) {
+            return;
+        }
+        cb.dia = newDia;
+        cb.bloques = newBloques;
+        saveCustomBlocks();
+        resetComboNav();
+        renderCustomBlocksList();
+        renderTimetable();
+        const bText = len > 1 ? `${newBloques[0]}-${newBloques[len - 1]}` : `${newBloques[0]}`;
+        showFeedback(`"${cb.name}" movido a ${newDia} ${bText}.`, "ok");
+    }
+
+    function overridesStorageKey(pid) {
+        return `sessionOverrides_EST_${pid || state.periodId}`;
+    }
+
+    function loadSessionOverrides() {
+        try {
+            const raw = localStorage.getItem(overridesStorageKey());
+            if (!raw) {
+                state.sessionOverrides = {};
+                return;
+            }
+            const parsed = JSON.parse(raw);
+            state.sessionOverrides = (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+        } catch (err) {
+            state.sessionOverrides = {};
+        }
+    }
+
+    function saveSessionOverrides() {
+        try {
+            localStorage.setItem(overridesStorageKey(), JSON.stringify(state.sessionOverrides));
+        } catch (err) {}
+    }
+
+    function overrideKey(code, optionIdx, sessionIdx) {
+        return `${code}|${optionIdx}|${sessionIdx}`;
+    }
+
+    function moveCfmSession(code, optionIdx, sessionIdx, newDia, newStartBloque) {
+        const entry = getCourseEntry(code);
+        const course = getCourseByCode(code);
+        if (!entry || !course || !entry.options || !entry.options[optionIdx]) return;
+        const origSession = entry.options[optionIdx].sessions[sessionIdx];
+        if (!origSession) return;
+
+        const key = overrideKey(code, optionIdx, sessionIdx);
+        const current = state.sessionOverrides[key] || { dia: origSession.dia, bloques: origSession.bloques };
+        const len = Math.max(1, (current.bloques || [1]).length);
+        const start = Math.max(1, Math.min(Number(newStartBloque) || 1, 13 - len));
+        const newBloques = Array.from({ length: len }, (_, k) => start + k);
+
+        if (current.dia === newDia && JSON.stringify(current.bloques) === JSON.stringify(newBloques)) {
+            return;
+        }
+
+        // Si vuelve exactamente a la posición oficial CFM, eliminar el override
+        if (origSession.dia === newDia && JSON.stringify(origSession.bloques) === JSON.stringify(newBloques)) {
+            delete state.sessionOverrides[key];
+        } else {
+            state.sessionOverrides[key] = { dia: newDia, bloques: newBloques };
+        }
+        saveSessionOverrides();
+        resetComboNav();
+        renderTimetable();
+        const bText = len > 1 ? `${newBloques[0]}-${newBloques[len - 1]}` : `${newBloques[0]}`;
+        const tipoTxt = TIPO_LABEL[origSession.tipo] || origSession.tipo;
+        showFeedback(`"${course.name}" (${tipoTxt}) movido a ${newDia} ${bText}.`, "ok");
+    }
+
     function autoGenerateSchedule(fromSuggest) {
         const selectedCodes = Array.from(state.selected);
-        if (!selectedCodes.length) {
+        if (!selectedCodes.length && !state.customBlocks.length) {
             showFeedback("Selecciona al menos un ramo para generar el horario.", "warn");
             return;
         }
@@ -194,7 +346,11 @@
         });
 
         if (!schedulable.length) {
-            showFeedback("Ninguno de los ramos seleccionados tiene bloques horarios en la CFM para este semestre.", "warn");
+            if (state.customBlocks.length) {
+                showFeedback("Tus bloques propios están visibles en la tabla.", "ok");
+            } else {
+                showFeedback("Ninguno de los ramos seleccionados tiene bloques horarios en la CFM para este semestre.", "warn");
+            }
             renderTimetable();
             return;
         }
@@ -226,7 +382,8 @@
             }
         }
 
-        backtrack(0, new Set());
+        // Sembrar el solver con los bloques propios para evitar topes con ellos también
+        backtrack(0, getCustomOccupiedKeys());
 
         if (solutions.length > 0) {
             state.solutions = solutions;
@@ -242,7 +399,7 @@
             showFeedback(`${prefix}${extra}`, "ok");
         } else {
             resetComboNav();
-            showFeedback("No existe una combinación completamente libre de topes con los ramos seleccionados. Se muestran los bloques marcados en rojo para que ajustes tu selección.", "error");
+            showFeedback("No existe una combinación completamente libre de topes con los ramos y bloques propios seleccionados. Revisa las celdas marcadas en rojo.", "error");
         }
 
         renderCoursePicker();
@@ -313,6 +470,9 @@
                 });
                 resetComboNav();
                 clearFeedback();
+                loadCustomBlocks();
+                loadSessionOverrides();
+                renderCustomBlocksList();
                 periodSwitchEl.querySelectorAll(".seg-btn").forEach(b => {
                     const active = b.getAttribute("data-period") === pid;
                     b.classList.toggle("active", active);
@@ -486,11 +646,57 @@
             }
             const oi = Math.min(state.selectedOption[code] || 0, entry.options.length - 1);
             const opt = entry.options[oi];
-            opt.sessions.forEach(session => {
+            opt.sessions.forEach((origSession, si) => {
+                const oKey = overrideKey(code, oi, si);
+                const ov = state.sessionOverrides[oKey];
+                const session = ov
+                    ? { ...origSession, dia: ov.dia, bloques: ov.bloques }
+                    : origSession;
                 session.bloques.forEach(b => {
                     const key = `${session.dia}-${b}`;
                     if (!cellMap[key]) cellMap[key] = [];
-                    cellMap[key].push({ course, entry, session, optionLabel: opt.label });
+                    cellMap[key].push({
+                        course,
+                        entry,
+                        session,
+                        optionLabel: opt.label,
+                        isCustom: false,
+                        courseCode: code,
+                        optionIdx: oi,
+                        sessionIdx: si,
+                        isMoved: Boolean(ov)
+                    });
+                });
+            });
+        });
+
+        state.customBlocks.forEach(cb => {
+            const customCourse = {
+                sem: 0,
+                name: cb.name,
+                code: `PROPIO:${cb.name}`,
+                credits: 0,
+                category: "FIN",
+                isCustom: true,
+                customId: cb.id
+            };
+            const customSession = {
+                tipo: cb.tipo || "OTRO",
+                dia: cb.dia,
+                bloques: cb.bloques || [1],
+                sala: cb.sala || ""
+            };
+            (cb.bloques || []).forEach(b => {
+                const key = `${cb.dia}-${b}`;
+                if (!cellMap[key]) cellMap[key] = [];
+                cellMap[key].push({
+                    course: customCourse,
+                    entry: null,
+                    session: customSession,
+                    optionLabel: "Bloque propio",
+                    isCustom: true,
+                    customId: cb.id,
+                    isMoved: false
                 });
             });
         });
@@ -527,6 +733,8 @@
 
             dias.forEach(d => {
                 const td = document.createElement("td");
+                td.dataset.dia = d.id;
+                td.dataset.bloque = String(bl.n);
                 const items = cellMap[`${d.id}-${bl.n}`] || [];
                 if (items.length > 1) {
                     td.className = "horario-cell has-conflict";
@@ -537,15 +745,78 @@
                     td.className = "horario-cell";
                 }
 
-                items.forEach(({ course, session }) => {
+                // Destino de drag & drop para cualquier ramo o bloque propio
+                td.addEventListener("dragover", (ev) => {
+                    if (!state.draggingPayload) return;
+                    ev.preventDefault();
+                    ev.dataTransfer.dropEffect = "move";
+                    td.classList.add("is-drop-target");
+                });
+                td.addEventListener("dragleave", () => {
+                    td.classList.remove("is-drop-target");
+                });
+                td.addEventListener("drop", (ev) => {
+                    td.classList.remove("is-drop-target");
+                    let payload = state.draggingPayload;
+                    if (!payload && ev.dataTransfer) {
+                        try {
+                            payload = JSON.parse(ev.dataTransfer.getData("application/json"));
+                        } catch (err) {}
+                    }
+                    if (!payload) return;
+                    ev.preventDefault();
+                    state.draggingPayload = null;
+                    if (payload.isCustom) {
+                        moveCustomBlock(payload.customId, d.id, bl.n);
+                    } else {
+                        moveCfmSession(payload.courseCode, payload.optionIdx, payload.sessionIdx, d.id, bl.n);
+                    }
+                });
+
+                items.forEach(({ course, session, isCustom, customId, courseCode, optionIdx, sessionIdx, isMoved }) => {
                     const card = document.createElement("div");
-                    card.className = "horario-event";
-                    card.style.borderLeftColor = getCategoryColor(course.category);
+                    card.className = `horario-event${isCustom ? " is-custom" : ""}${isMoved ? " is-moved" : ""}`;
+                    card.style.borderLeftColor = isCustom ? "#0F766E" : getCategoryColor(course.category);
+                    card.draggable = true;
+                    card.title = "Arrastra con el mouse para mover este bloque a otro día u hora";
                     const salaText = session.sala ? ` · ${session.sala}` : "";
+                    const tagHtml = isCustom
+                        ? '<span class="horario-event-custom-tag">propio</span>'
+                        : (isMoved ? '<span class="horario-event-custom-tag">movido</span>' : "");
+                    const delBtn = isCustom
+                        ? `<button type="button" class="horario-event-del" aria-label="Eliminar ${escapeHtml(course.name)}" title="Eliminar">&times;</button>`
+                        : "";
                     card.innerHTML = `
-                        <div class="horario-event-name">${escapeHtml(course.name)}</div>
+                        ${delBtn}
+                        <div class="horario-event-name">${escapeHtml(course.name)}${tagHtml}</div>
                         <div class="horario-event-meta tabular-nums">${escapeHtml(TIPO_LABEL[session.tipo] || session.tipo)}${escapeHtml(salaText)}</div>
                     `;
+                    const payload = isCustom
+                        ? { isCustom: true, customId }
+                        : { isCustom: false, courseCode, optionIdx, sessionIdx };
+                    card.addEventListener("dragstart", (ev) => {
+                        state.draggingPayload = payload;
+                        card.classList.add("is-dragging");
+                        if (ev.dataTransfer) {
+                            ev.dataTransfer.setData("application/json", JSON.stringify(payload));
+                            ev.dataTransfer.setData("text/plain", isCustom ? customId : `${courseCode}-${sessionIdx}`);
+                            ev.dataTransfer.effectAllowed = "move";
+                        }
+                    });
+                    card.addEventListener("dragend", () => {
+                        state.draggingPayload = null;
+                        card.classList.remove("is-dragging");
+                        tableBodyEl.querySelectorAll(".is-drop-target").forEach(el => el.classList.remove("is-drop-target"));
+                    });
+                    if (isCustom) {
+                        const btnDel = card.querySelector(".horario-event-del");
+                        if (btnDel) {
+                            btnDel.addEventListener("click", (ev) => {
+                                ev.stopPropagation();
+                                deleteCustomBlock(customId);
+                            });
+                        }
+                    }
                     td.appendChild(card);
                 });
 
@@ -562,12 +833,19 @@
             tableBodyEl.appendChild(tr);
         });
 
+        if (resetMovesBtn) {
+            resetMovesBtn.hidden = Object.keys(state.sessionOverrides).length === 0;
+        }
+
         if (statsEl) {
             const rText = state.selected.size === 1 ? "1 ramo" : `${state.selected.size} ramos`;
+            const cbText = state.customBlocks.length > 0
+                ? ` · ${state.customBlocks.length} propio${state.customBlocks.length === 1 ? "" : "s"}`
+                : "";
             const cStatus = conflictCells > 0
                 ? `<span class="horario-stat-conflict">${conflictCells} bloque${conflictCells === 1 ? "" : "s"} con tope</span>`
                 : `<span class="horario-stat-ok">Sin topes</span>`;
-            statsEl.innerHTML = `${rText} · ${totalCredits} créditos · ${cStatus}`;
+            statsEl.innerHTML = `${rText}${cbText} · ${totalCredits} créditos · ${cStatus}`;
         }
 
         if (externalBoxEl && externalListEl) {
@@ -815,8 +1093,8 @@
     }
 
     function downloadXLSX() {
-        if (!state.selected.size) {
-            showFeedback("Selecciona al menos un ramo antes de descargar el archivo XLSX.", "warn");
+        if (!state.selected.size && !state.customBlocks.length) {
+            showFeedback("Selecciona al menos un ramo o agrega un bloque propio antes de descargar el archivo XLSX.", "warn");
             return;
         }
         if (typeof XLSX === "undefined") {
@@ -843,7 +1121,11 @@
 
         const courseColorMap = {};
         let colorIdx = 0;
-        Array.from(state.selected).sort().forEach(code => {
+        const allKeys = Array.from(new Set([
+            ...Array.from(state.selected).sort(),
+            ...state.customBlocks.map(cb => `PROPIO:${cb.name}`).sort()
+        ]));
+        allKeys.forEach(code => {
             courseColorMap[code] = COURSE_PALETTE[colorIdx % COURSE_PALETTE.length];
             colorIdx++;
         });
@@ -1043,6 +1325,21 @@
             }
         });
 
+        state.customBlocks.forEach(cb => {
+            const bText = cb.bloques.length > 1
+                ? `${cb.bloques[0]}-${cb.bloques[cb.bloques.length - 1]}`
+                : `${cb.bloques[0]}`;
+            const sala = cb.sala ? ` (${cb.sala})` : "";
+            summaryRows.push([
+                "Propio",
+                cb.name,
+                "—",
+                "Bloque propio / otra facultad",
+                "—",
+                `${TIPO_LABEL[cb.tipo] || cb.tipo} ${cb.dia} ${bText}${sala}`
+            ]);
+        });
+
         if (external.length) {
             summaryRows.push([]);
             summaryRows.push(["Nota", "Los ramos que no aparecen en el horario de la CFM son dictados por otra facultad que no es la CFM."]);
@@ -1072,8 +1369,8 @@
     }
 
     function downloadPDF() {
-        if (!state.selected.size) {
-            showFeedback("Selecciona al menos un ramo antes de descargar el archivo PDF.", "warn");
+        if (!state.selected.size && !state.customBlocks.length) {
+            showFeedback("Selecciona al menos un ramo o agrega un bloque propio antes de descargar el archivo PDF.", "warn");
             return;
         }
         if (!window.jspdf || typeof window.jspdf.jsPDF !== "function") {
@@ -1100,7 +1397,11 @@
 
         const courseColorMap = {};
         let colorIdx = 0;
-        Array.from(state.selected).sort().forEach(code => {
+        const allKeys = Array.from(new Set([
+            ...Array.from(state.selected).sort(),
+            ...state.customBlocks.map(cb => `PROPIO:${cb.name}`).sort()
+        ]));
+        allKeys.forEach(code => {
             courseColorMap[code] = COURSE_PALETTE[colorIdx % COURSE_PALETTE.length];
             colorIdx++;
         });
@@ -1304,6 +1605,8 @@
         clearBtn.addEventListener("click", () => {
             state.selected.clear();
             state.selectedOption = {};
+            state.sessionOverrides = {};
+            saveSessionOverrides();
             if (semesterPresetEl) semesterPresetEl.value = "";
             resetComboNav();
             clearFeedback();
@@ -1311,9 +1614,68 @@
             renderTimetable();
         });
     }
+    if (resetMovesBtn) {
+        resetMovesBtn.addEventListener("click", () => {
+            state.sessionOverrides = {};
+            saveSessionOverrides();
+            renderTimetable();
+            showFeedback("Horarios restaurados a la publicación oficial de la CFM.", "ok");
+        });
+    }
     if (prevComboBtn) prevComboBtn.addEventListener("click", () => applySolution(state.solutionIdx - 1));
     if (nextComboBtn) nextComboBtn.addEventListener("click", () => applySolution(state.solutionIdx + 1));
     if (downloadIcsBtn) downloadIcsBtn.addEventListener("click", downloadICS);
+
+    // Formulario de bloques propios / otra facultad
+    const cbStartEl = document.getElementById("cbStart");
+    const cbEndEl = document.getElementById("cbEnd");
+    if (cbStartEl && cbEndEl) {
+        cbStartEl.addEventListener("change", () => {
+            if (Number(cbEndEl.value) < Number(cbStartEl.value)) {
+                cbEndEl.value = cbStartEl.value;
+            }
+        });
+        cbEndEl.addEventListener("change", () => {
+            if (Number(cbEndEl.value) < Number(cbStartEl.value)) {
+                cbStartEl.value = cbEndEl.value;
+            }
+        });
+    }
+
+    if (customBlockFormEl) {
+        customBlockFormEl.addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            const name = (document.getElementById("cbName").value || "").trim();
+            if (!name) return;
+            const dia = document.getElementById("cbDia").value || "LU";
+            const tipo = document.getElementById("cbTipo").value || "OTRO";
+            const start = Math.max(1, Math.min(12, Number(document.getElementById("cbStart").value) || 1));
+            const end = Math.max(start, Math.min(12, Number(document.getElementById("cbEnd").value) || start));
+            const sala = (document.getElementById("cbSala").value || "").trim();
+            const bloques = Array.from({ length: end - start + 1 }, (_, k) => start + k);
+
+            state.customBlocks.push({
+                id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                name,
+                dia,
+                tipo,
+                bloques,
+                sala
+            });
+            saveCustomBlocks();
+            resetComboNav();
+            renderCustomBlocksList();
+            renderTimetable();
+            customBlockFormEl.reset();
+            if (cbStartEl && cbEndEl) {
+                cbStartEl.value = "1";
+                cbEndEl.value = "1";
+            }
+            if (customBlocksPanelEl) customBlocksPanelEl.open = true;
+            const bText = bloques.length > 1 ? `${start}-${end}` : `${start}`;
+            showFeedback(`Bloque propio "${name}" agregado (${dia} ${bText}). Puedes arrastrarlo en la tabla con el mouse.`, "ok");
+        });
+    }
 
     // Carga de datos
     Promise.all([
@@ -1355,7 +1717,10 @@
         });
         state.mallaCourses = courses;
 
+        loadCustomBlocks();
+        loadSessionOverrides();
         buildPeriodSwitch();
+        renderCustomBlocksList();
         renderCoursePicker();
         renderTimetable();
     }).catch(err => {

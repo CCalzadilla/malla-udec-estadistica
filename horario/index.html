@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-  <link id="dark-mode-css" rel="stylesheet" href="../css/darkMode.css?v=20261226-8" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/styles.css?v=20261226-8">
+  <link id="dark-mode-css" rel="stylesheet" href="../css/darkMode.css?v=20261226-10" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/styles.css?v=20261226-10">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
@@ -123,6 +123,88 @@
         <div id="coursePicker" class="horario-course-list">
           <p class="text-muted small mb-0 p-3">Cargando asignaturas...</p>
         </div>
+
+        <!-- Bloques propios / otra facultad -->
+        <details class="custom-blocks-panel" id="customBlocksPanel">
+          <summary class="custom-blocks-summary">
+            <span>+ Bloque propio / otra facultad</span>
+            <span id="customBlocksCount" class="custom-blocks-count tabular-nums">0</span>
+          </summary>
+          <div class="custom-blocks-body">
+            <p class="custom-blocks-hint mb-2">
+              Agrega Inglés, Complementaria, deporte o trabajo. El generador automático evitará topes con ellos y podrás <strong>arrastrarlos con el mouse</strong> en la tabla.
+            </p>
+            <form id="customBlockForm" class="custom-block-form" autocomplete="off">
+              <div class="mb-2">
+                <label for="cbName" class="cb-label">Nombre</label>
+                <input type="text" id="cbName" class="form-control form-control-sm" placeholder="Ej: Inglés Comunicativo 1" required maxlength="60">
+              </div>
+              <div class="cb-row-2 mb-2">
+                <div>
+                  <label for="cbDia" class="cb-label">Día</label>
+                  <select id="cbDia" class="form-control form-control-sm">
+                    <option value="LU">Lunes</option>
+                    <option value="MA">Martes</option>
+                    <option value="MI">Miércoles</option>
+                    <option value="JU">Jueves</option>
+                    <option value="VI">Viernes</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cbTipo" class="cb-label">Tipo</label>
+                  <select id="cbTipo" class="form-control form-control-sm">
+                    <option value="T">Teoría</option>
+                    <option value="P">Práctica</option>
+                    <option value="L">Lab</option>
+                    <option value="OTRO">Otro</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cb-row-2 mb-2">
+                <div>
+                  <label for="cbStart" class="cb-label">Bloque inicio</label>
+                  <select id="cbStart" class="form-control form-control-sm">
+                    <option value="1">1 (08:15)</option>
+                    <option value="2">2 (09:15)</option>
+                    <option value="3">3 (10:15)</option>
+                    <option value="4">4 (11:15)</option>
+                    <option value="5">5 (12:15)</option>
+                    <option value="6">6 (13:15)</option>
+                    <option value="7">7 (14:15)</option>
+                    <option value="8">8 (15:15)</option>
+                    <option value="9">9 (16:15)</option>
+                    <option value="10">10 (17:15)</option>
+                    <option value="11">11 (18:15)</option>
+                    <option value="12">12 (19:15)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cbEnd" class="cb-label">Bloque fin</label>
+                  <select id="cbEnd" class="form-control form-control-sm">
+                    <option value="1">1 (09:00)</option>
+                    <option value="2">2 (10:00)</option>
+                    <option value="3">3 (11:00)</option>
+                    <option value="4">4 (12:00)</option>
+                    <option value="5">5 (13:00)</option>
+                    <option value="6">6 (14:00)</option>
+                    <option value="7">7 (15:00)</option>
+                    <option value="8">8 (16:00)</option>
+                    <option value="9">9 (17:00)</option>
+                    <option value="10">10 (18:00)</option>
+                    <option value="11">11 (19:00)</option>
+                    <option value="12">12 (20:00)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-2">
+                <label for="cbSala" class="cb-label">Sala <span class="text-muted">(opcional)</span></label>
+                <input type="text" id="cbSala" class="form-control form-control-sm" placeholder="Ej: Ed. Idiomas 201" maxlength="40">
+              </div>
+              <button type="submit" class="btn-primary-udec btn-sm w-100">Agregar bloque</button>
+            </form>
+            <ul id="customBlocksList" class="custom-blocks-list mb-0 mt-2"></ul>
+          </div>
+        </details>
       </aside>
 
       <!-- Panel derecho: tabla horaria -->
@@ -136,6 +218,7 @@
             <span id="comboCounter" class="tabular-nums small"></span>
             <button type="button" id="nextComboBtn" class="btn-ghost btn-sm-pad" aria-label="Siguiente opción">Siguiente</button>
           </div>
+          <button type="button" id="resetMovesBtn" class="btn-ghost btn-sm-pad" title="Volver todos los ramos movidos a su horario oficial CFM" hidden>Restaurar horarios CFM</button>
         </div>
 
         <div id="horarioFeedback" class="horario-feedback" role="status" aria-live="polite" hidden></div>
@@ -196,8 +279,8 @@
 
 <!-- scripts -->
 <script src="https://d3js.org/d3.v5.min.js"></script>
-<script src="../js/init.js?v=20261226-8"></script>
-<script src="../js/horario.js?v=20261226-8"></script>
+<script src="../js/init.js?v=20261226-10"></script>
+<script src="../js/horario.js?v=20261226-10"></script>
 <script type="text/template" data-template="tab-template1">
   <li><a class="nav-item nav-link" href="?m=${Link}"><span class="d-md-none">Malla </span>${Nombre}</a></li>
 </script>
