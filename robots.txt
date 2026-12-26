@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ccalzadilla.github.io/malla-udec-estadistica/sitemap.xml
