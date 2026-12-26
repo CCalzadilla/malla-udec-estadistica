@@ -519,22 +519,22 @@
         const bloques = state.horariosData.bloques;
         const periodLabel = getCurrentPeriod() ? getCurrentPeriod().label : state.periodId;
 
-        // Paleta pastel de la plantilla (Horario-shrh8y.xlsx)
-        const PASTEL_PALETTE = [
-            "A9DEF9", // celeste
-            "FCF6BD", // amarillo pastel
-            "E4C1F9", // lavanda
-            "D0F4DE", // verde menta
-            "FF99C8", // rosa pastel
-            "FCD5CE", // durazno
-            "BEE1E6", // aqua
-            "FDE4CF"  // crema
+        // Paleta de 8 colores comunes distintos (con texto de alto contraste)
+        const COURSE_PALETTE = [
+            { bg: "2563EB", fg: "FFFFFF" }, // azul
+            { bg: "16A34A", fg: "FFFFFF" }, // verde
+            { bg: "EA580C", fg: "FFFFFF" }, // naranjo
+            { bg: "7C3AED", fg: "FFFFFF" }, // morado
+            { bg: "FACC15", fg: "000000" }, // amarillo
+            { bg: "DC2626", fg: "FFFFFF" }, // rojo
+            { bg: "0891B2", fg: "FFFFFF" }, // turquesa
+            { bg: "DB2777", fg: "FFFFFF" }  // magenta
         ];
 
         const courseColorMap = {};
         let colorIdx = 0;
         Array.from(state.selected).sort().forEach(code => {
-            courseColorMap[code] = PASTEL_PALETTE[colorIdx % PASTEL_PALETTE.length];
+            courseColorMap[code] = COURSE_PALETTE[colorIdx % COURSE_PALETTE.length];
             colorIdx++;
         });
 
@@ -635,20 +635,19 @@
                     });
                 } else if (items.length === 1) {
                     const { course, session } = items[0];
-                    const bg = courseColorMap[course.code] || PASTEL_PALETTE[0];
-                    const fill = { patternType: "solid", fgColor: { rgb: bg } };
+                    const colorEntry = courseColorMap[course.code] || COURSE_PALETTE[0];
+                    const fill = { patternType: "solid", fgColor: { rgb: colorEntry.bg } };
                     const titleText = `${course.name}${suffixForTipo(session.tipo)}`;
                     const salaText = session.sala || "";
-                    const isLab = /LC-EST|LCS-EST|LC-/i.test(salaText);
 
                     ws[XLSX.utils.encode_cell({ r: rTop, c: colIdx })] = makeCell(titleText, {
-                        font: { name: "Aptos Narrow", sz: 11, bold: false, color: { rgb: "000000" } },
+                        font: { name: "Aptos Narrow", sz: 11, bold: true, color: { rgb: colorEntry.fg } },
                         fill,
                         alignment: { horizontal: "center", vertical: "center", wrapText: true },
                         border: topBorder
                     });
                     ws[XLSX.utils.encode_cell({ r: rBot, c: colIdx })] = makeCell(salaText, {
-                        font: { name: "Aptos Narrow", sz: 10, bold: true, color: { rgb: isLab ? "C00000" : "1E293B" } },
+                        font: { name: "Aptos Narrow", sz: 10, bold: true, color: { rgb: colorEntry.fg } },
                         fill,
                         alignment: { horizontal: "center", vertical: "center", wrapText: true },
                         border: botBorder
@@ -753,7 +752,155 @@
         XLSX.utils.book_append_sheet(wb, ws, state.periodId);
         XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen");
         XLSX.writeFile(wb, `horario_estadistica_udec_${state.periodId}.xlsx`);
-        showFeedback(`Archivo horario_estadistica_udec_${state.periodId}.xlsx descargado con plantilla pastel.`, "ok");
+        showFeedback(`Archivo horario_estadistica_udec_${state.periodId}.xlsx descargado.`, "ok");
+    }
+
+    function hexToRgb(hex) {
+        const clean = String(hex || "").replace("#", "");
+        const n = parseInt(clean, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function downloadPDF() {
+        if (!state.selected.size) {
+            showFeedback("Selecciona al menos un ramo antes de descargar el archivo PDF.", "warn");
+            return;
+        }
+        if (!window.jspdf || typeof window.jspdf.jsPDF !== "function") {
+            showFeedback("No se pudo cargar la librería para generar PDF. Revisa tu conexión y recarga la página.", "error");
+            return;
+        }
+
+        const { cellMap, external } = buildCellMap();
+        const dias = state.horariosData.dias;
+        const bloques = state.horariosData.bloques;
+        const periodLabel = getCurrentPeriod() ? getCurrentPeriod().label : state.periodId;
+
+        // Misma paleta de 8 colores comunes distintos que el XLSX
+        const COURSE_PALETTE = [
+            { bg: "2563EB", fg: "FFFFFF" }, // azul
+            { bg: "16A34A", fg: "FFFFFF" }, // verde
+            { bg: "EA580C", fg: "FFFFFF" }, // naranjo
+            { bg: "7C3AED", fg: "FFFFFF" }, // morado
+            { bg: "FACC15", fg: "000000" }, // amarillo
+            { bg: "DC2626", fg: "FFFFFF" }, // rojo
+            { bg: "0891B2", fg: "FFFFFF" }, // turquesa
+            { bg: "DB2777", fg: "FFFFFF" }  // magenta
+        ];
+
+        const courseColorMap = {};
+        let colorIdx = 0;
+        Array.from(state.selected).sort().forEach(code => {
+            courseColorMap[code] = COURSE_PALETTE[colorIdx % COURSE_PALETTE.length];
+            colorIdx++;
+        });
+
+        const suffixForTipo = (tipo) => {
+            if (tipo === "P") return " (P)";
+            if (tipo === "L") return " (L)";
+            if (tipo === "TEST") return " (TEST)";
+            return "";
+        };
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+
+        // Encabezado del documento
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14);
+        doc.setTextColor(15, 23, 42);
+        doc.text(`Horario Ingeniería Estadística (UdeC) — ${periodLabel}`, 12, 12);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text("Fuente: cfm.cl (Pregrado > Horarios) · Si un ramo no aparece en el horario CFM, lo dicta otra facultad.", 12, 17);
+
+        const head = [["Hora", "Bloque", ...dias.map(d => d.nombre)]];
+        const cellMeta = {}; // "r-c" -> { bg, fg, bold }
+
+        const body = bloques.map((bl, ri) => {
+            const row = [String(bl.n), `${bl.inicio} - ${bl.fin}`];
+            dias.forEach((d, di) => {
+                const items = cellMap[`${d.id}-${bl.n}`] || [];
+                const colIdx = di + 2;
+                if (!items.length) {
+                    row.push("");
+                } else if (items.length === 1) {
+                    const { course, session } = items[0];
+                    const colorEntry = courseColorMap[course.code] || COURSE_PALETTE[0];
+                    const title = `${course.name}${suffixForTipo(session.tipo)}`;
+                    const sala = session.sala ? `\n${session.sala}` : "";
+                    row.push(`${title}${sala}`);
+                    cellMeta[`${ri}-${colIdx}`] = { bg: colorEntry.bg, fg: colorEntry.fg, bold: true };
+                } else {
+                    const title = items.map(({ course, session }) => `${course.name}${suffixForTipo(session.tipo)}`).join(" / ");
+                    const sala = items.map(({ session }) => session.sala || "—").join(" / ");
+                    row.push(`TOPE: ${title}\n${sala}`);
+                    cellMeta[`${ri}-${colIdx}`] = { bg: "FECACA", fg: "991B1B", bold: true };
+                }
+            });
+            return row;
+        });
+
+        doc.autoTable({
+            startY: 20,
+            head,
+            body,
+            theme: "grid",
+            margin: { left: 10, right: 10, bottom: 14 },
+            styles: {
+                font: "helvetica",
+                fontSize: 7.2,
+                cellPadding: 1.6,
+                halign: "center",
+                valign: "middle",
+                lineColor: [0, 0, 0],
+                lineWidth: 0.2,
+                textColor: [15, 23, 42],
+                minCellHeight: 12.2
+            },
+            headStyles: {
+                fillColor: [242, 242, 242],
+                textColor: [0, 0, 0],
+                fontStyle: "bold",
+                fontSize: 8.5,
+                minCellHeight: 8
+            },
+            columnStyles: {
+                0: { cellWidth: 11, fillColor: [242, 242, 242], fontStyle: "bold" },
+                1: { cellWidth: 23, fillColor: [242, 242, 242] },
+                2: { cellWidth: 48.6 },
+                3: { cellWidth: 48.6 },
+                4: { cellWidth: 48.6 },
+                5: { cellWidth: 48.6 },
+                6: { cellWidth: 48.6 }
+            },
+            didParseCell: (data) => {
+                if (data.section === "body" && data.column.index >= 2) {
+                    const meta = cellMeta[`${data.row.index}-${data.column.index}`];
+                    if (meta) {
+                        data.cell.styles.fillColor = hexToRgb(meta.bg);
+                        data.cell.styles.textColor = hexToRgb(meta.fg);
+                        data.cell.styles.fontStyle = meta.bold ? "bold" : "normal";
+                    }
+                }
+            }
+        });
+
+        // Nota al pie con ramos fuera de CFM (si hay seleccionados)
+        if (external.length) {
+            const finalY = Math.min((doc.lastAutoTable && doc.lastAutoTable.finalY) || 190, 194);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(7.5);
+            doc.setTextColor(71, 85, 105);
+            const names = external.map(({ course }) => `${course.code} ${course.name}`).join(" · ");
+            const noteLine = `Sin horario CFM (otra facultad o por asignar): ${names}`;
+            doc.text(doc.splitTextToSize(noteLine, 275).slice(0, 2), 12, finalY + 5);
+        }
+
+        doc.save(`horario_estadistica_udec_${state.periodId}.pdf`);
+        showFeedback(`Archivo horario_estadistica_udec_${state.periodId}.pdf descargado en horizontal.`, "ok");
     }
 
     // Eventos UI
@@ -776,6 +923,7 @@
     const suggestBtn = document.getElementById("suggestFromMallaBtn");
     const autoGenBtn = document.getElementById("autoGenerateBtn");
     const downloadBtn = document.getElementById("downloadXlsxBtn");
+    const downloadPdfBtn = document.getElementById("downloadPdfBtn");
     const clearBtn = document.getElementById("clearScheduleBtn");
     const prevComboBtn = document.getElementById("prevComboBtn");
     const nextComboBtn = document.getElementById("nextComboBtn");
@@ -833,6 +981,7 @@
     });
     if (autoGenBtn) autoGenBtn.addEventListener("click", () => autoGenerateSchedule(false));
     if (downloadBtn) downloadBtn.addEventListener("click", downloadXLSX);
+    if (downloadPdfBtn) downloadPdfBtn.addEventListener("click", downloadPDF);
     if (clearBtn) {
         clearBtn.addEventListener("click", () => {
             state.selected.clear();
