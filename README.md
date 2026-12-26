@@ -25,6 +25,7 @@ Plataforma web interactiva para visualizar y planificar la malla curricular de *
 - [`data/info_EST.json`](data/info_EST.json): descripciones, equivalencias y horarios referenciales.
 - [`data/carreras.json`](data/carreras.json): configuración de la carrera (`EST`).
 - [`data/electivos_EST.json`](data/electivos_EST.json): opciones referenciales de electivos recopiladas de programas (sin garantía de dictación).
+- [`data/horarios_CFM.json`](data/horarios_CFM.json): horarios oficiales publicados por la CFM (`2027-1` y `2026-2`) para el generador de horario.
 
 ## Ejecutar en local
 No requiere build ni dependencias npm. Solo levanta un servidor estático:
@@ -39,6 +40,7 @@ y abre `http://localhost:8000/`. También puedes usar `npm start`.
 - `index.html`: malla curricular interactiva.
 - `prioridad/`: calculadora de promedio ponderado.
 - `electivos/`: opciones referenciales de electivos con filtros, búsqueda y descargo de responsabilidad.
+- `horario/`: generador automático de horario desde `cfm.cl` con visualización semanal y descarga en XLSX.
 - `contact/`: créditos y contacto.
 - `js/`: lógica de la aplicación (se carga directamente, sin bundle).
 - `css/`: estilos y modo oscuro.

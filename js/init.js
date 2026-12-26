@@ -1,4 +1,4 @@
-const ASSET_VERSION = '20261222-1';
+const ASSET_VERSION = '20261226-2';
 window.ASSET_VERSION = ASSET_VERSION;
 
 function getEffectiveTheme() {
@@ -148,13 +148,14 @@ function render(props) {
 let relaPath = './'
 let prioridad = document.URL.includes('prioridad')
 let electivos = document.URL.includes('electivos')
+let horario = document.URL.includes('horario')
 let contact = document.URL.includes("contact")
 let fullCareerName = ""
 let texts = "Malla"
 if (prioridad)
     texts = "Prioridad"
 
-if (texts !== "Malla" || electivos || contact) {
+if (texts !== "Malla" || electivos || horario || contact) {
     relaPath = '../'
 }
 // Disabled due to safari bug
@@ -216,6 +217,7 @@ if (params.get('SCT') === "false")
         let mallaLink = document.getElementById("goToMalla")
         let calculator = document.getElementById("goToCalculator")
         let goToElectivos = document.getElementById("goToElectivos")
+        let goToHorario = document.getElementById("goToHorario")
         let goToContact = document.getElementById("contact")
         let footerContact = document.getElementById("footerContact")
         const themeBtn = document.getElementById("themeToggle")
@@ -238,7 +240,7 @@ if (params.get('SCT') === "false")
         }
         if (mallaLink) {
             mallaLink.setAttribute("href", relaPath + '?m=' + carr)
-            if (!prioridad && !electivos && !contact) {
+            if (!prioridad && !electivos && !horario && !contact) {
                 mallaLink.classList.add("active")
             }
         }
@@ -253,6 +255,12 @@ if (params.get('SCT') === "false")
             goToElectivos.setAttribute("href", relaPath + 'electivos/')
             if (electivos) {
                 goToElectivos.classList.add("active")
+            }
+        }
+        if (goToHorario) {
+            goToHorario.setAttribute("href", relaPath + 'horario/')
+            if (horario) {
+                goToHorario.classList.add("active")
             }
         }
         if (contact)
@@ -309,7 +317,7 @@ function removePopUp() {
 
 function doRendering () {
     let fulfillBeforeFirstRender = []
-      if (contact || electivos)
+      if (contact || electivos || horario)
           return
 
       if (typeof d3 === 'undefined') {

@@ -1705,3 +1705,395 @@ html[data-contrast="high"] .electivo-chip {
   }
 }
 
+/* ==========================================================================
+   Página de Generador de horario (CFM)
+   ========================================================================== */
+.horario-header {
+  margin-bottom: 1.25rem;
+}
+
+.horario-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.horario-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.horario-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.horario-sidebar {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.horario-sidebar-head {
+  padding: 0.85rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+}
+
+.horario-source-filter {
+  width: 100%;
+  display: flex;
+}
+
+.horario-source-filter .seg-btn {
+  flex: 1 1 0;
+  text-align: center;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+  font-size: 0.78rem;
+}
+
+.horario-course-list {
+  max-height: 620px;
+  overflow-y: auto;
+  padding: 0.45rem 0.65rem 0.85rem;
+}
+
+.horario-sem-group {
+  margin-top: 0.6rem;
+}
+
+.horario-sem-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 0.35rem 0.35rem 0.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 0.25rem;
+}
+
+.horario-course-item {
+  border-radius: 8px;
+  padding: 0.35rem 0.45rem;
+  transition: background-color 0.12s ease;
+}
+
+.horario-course-item:hover {
+  background-color: var(--bg-subtle);
+}
+
+.horario-course-item.is-selected {
+  background-color: var(--accent-soft);
+}
+
+.horario-course-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.horario-course-label input[type="checkbox"] {
+  margin-top: 0.24rem;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.horario-course-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.horario-course-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--text-primary);
+}
+
+.horario-course-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.horario-badge {
+  display: inline-block;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.horario-badge.is-cfm {
+  background-color: rgba(5, 150, 105, 0.14);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+html[data-theme="dark"] .horario-badge.is-cfm {
+  color: #6EE7B7;
+  background-color: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.38);
+}
+
+.horario-badge.is-tbd {
+  background-color: rgba(217, 155, 0, 0.14);
+  color: #B45309;
+  border-color: rgba(217, 155, 0, 0.32);
+}
+
+html[data-theme="dark"] .horario-badge.is-tbd {
+  color: #FCD34D;
+  background-color: rgba(245, 197, 24, 0.14);
+  border-color: rgba(245, 197, 24, 0.36);
+}
+
+.horario-badge.is-other {
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+}
+
+.horario-opt-select {
+  margin-top: 0.35rem;
+  margin-left: 1.35rem;
+  width: calc(100% - 1.35rem);
+  font-size: 0.78rem;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.horario-main {
+  min-width: 0;
+}
+
+.horario-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+}
+
+.horario-stats {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.horario-stat-ok {
+  color: var(--emerald);
+}
+
+.horario-stat-conflict {
+  color: var(--danger);
+}
+
+.horario-combo-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-sm-pad {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+.horario-feedback {
+  padding: 0.65rem 0.9rem;
+  border-radius: 9px;
+  margin-bottom: 0.75rem;
+  font-size: var(--text-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.horario-feedback.is-ok {
+  border-color: rgba(5, 150, 105, 0.45);
+  background-color: rgba(5, 150, 105, 0.08);
+}
+
+.horario-feedback.is-warn {
+  border-color: rgba(217, 155, 0, 0.5);
+  background-color: rgba(217, 155, 0, 0.10);
+}
+
+.horario-feedback.is-error {
+  border-color: rgba(185, 28, 28, 0.45);
+  background-color: var(--danger-soft);
+}
+
+.horario-table-wrap {
+  overflow-x: auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.horario-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.horario-table th,
+.horario-table td {
+  border: 1px solid var(--border-hairline);
+  padding: 0.4rem 0.45rem;
+  vertical-align: top;
+}
+
+.horario-table thead th {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.55rem 0.4rem;
+}
+
+.horario-table .col-bloque {
+  width: 58px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+
+.horario-table .col-hora {
+  width: 102px;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.horario-cell {
+  height: 54px;
+  background-color: var(--bg-surface);
+}
+
+.horario-cell.has-conflict {
+  background-color: var(--danger-soft);
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+.horario-event {
+  background-color: var(--bg-subtle);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.25rem 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.horario-event:last-child {
+  margin-bottom: 0;
+}
+
+.horario-event-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.horario-event-meta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.horario-conflict-tag {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 4px;
+  background-color: var(--danger);
+  color: #FFFFFF;
+}
+
+.horario-external-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1.05rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-gold);
+  border-radius: 10px;
+}
+
+.horario-external-title {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.horario-external-list {
+  padding-left: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+html[data-contrast="high"] .horario-sidebar,
+html[data-contrast="high"] .horario-status-bar,
+html[data-contrast="high"] .horario-table-wrap,
+html[data-contrast="high"] .horario-external-box,
+html[data-contrast="high"] .horario-feedback {
+  border-width: 2px;
+  border-color: var(--text-primary);
+}
+
+@media (forced-colors: active) {
+  .horario-sidebar,
+  .horario-status-bar,
+  .horario-table-wrap,
+  .horario-external-box,
+  .horario-feedback {
+    border: 2px solid ButtonBorder !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .horario-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .horario-course-list {
+    max-height: 360px;
+  }
+}
+
+

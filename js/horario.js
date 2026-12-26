@@ -1,0 +1,842 @@
+(function () {
+    const version = window.ASSET_VERSION || "20261226-1";
+    const MAX_SOLUTIONS = 20;
+
+    const escapeHtml = (str) => String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    const normalizeText = (str) => String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+    const ROMAN_SEM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+    const TIPO_LABEL = {
+        T: "Teoría",
+        P: "Práctica",
+        L: "Lab",
+        TEST: "Test"
+    };
+
+    const state = {
+        horariosData: null,
+        mallaCourses: [],
+        categories: {},
+        periodId: "2027-1",
+        selected: new Set(),
+        selectedOption: {}, // code -> optionIndex
+        sourceFilter: "ALL",
+        solutions: [],
+        solutionIdx: 0
+    };
+
+    const periodSwitchEl = document.getElementById("periodSwitch");
+    const coursePickerEl = document.getElementById("coursePicker");
+    const searchEl = document.getElementById("horarioSearch");
+    const sourceFilterEl = document.getElementById("horarioSourceFilter");
+    const statsEl = document.getElementById("horarioStats");
+    const feedbackEl = document.getElementById("horarioFeedback");
+    const tableBodyEl = document.getElementById("horarioTableBody");
+    const externalBoxEl = document.getElementById("externalCoursesBox");
+    const externalListEl = document.getElementById("externalCoursesList");
+    const comboNavEl = document.getElementById("comboNav");
+    const comboCounterEl = document.getElementById("comboCounter");
+
+    function getCurrentPeriod() {
+        return state.horariosData && state.horariosData.periodos[state.periodId];
+    }
+
+    function getCourseEntry(code) {
+        const period = getCurrentPeriod();
+        return (period && period.ramos && period.ramos[code]) || null;
+    }
+
+    function getCategoryColor(cat) {
+        const info = state.categories[cat];
+        return info ? info[0] : "#005696";
+    }
+
+    function getCourseByCode(code) {
+        return state.mallaCourses.find(c => c.code === code) || null;
+    }
+
+    function sessionToKeys(sessions) {
+        const keys = [];
+        sessions.forEach(s => {
+            (s.bloques || []).forEach(b => {
+                keys.push(`${s.dia}-${b}`);
+            });
+        });
+        return keys;
+    }
+
+    function formatSessionsInline(sessions) {
+        if (!sessions || !sessions.length) return "Sin bloques asignados";
+        return sessions.map(s => {
+            const bText = s.bloques.length > 1
+                ? `${s.bloques[0]}-${s.bloques[s.bloques.length - 1]}`
+                : `${s.bloques[0]}`;
+            const sala = s.sala ? ` (${s.sala})` : "";
+            return `${TIPO_LABEL[s.tipo] || s.tipo} ${s.dia} ${bText}${sala}`;
+        }).join(" · ");
+    }
+
+    function showFeedback(message, kind) {
+        if (!feedbackEl) return;
+        feedbackEl.hidden = false;
+        feedbackEl.className = `horario-feedback is-${kind || "info"}`;
+        feedbackEl.textContent = message;
+    }
+
+    function clearFeedback() {
+        if (!feedbackEl) return;
+        feedbackEl.hidden = true;
+        feedbackEl.textContent = "";
+    }
+
+    function resetComboNav() {
+        state.solutions = [];
+        state.solutionIdx = 0;
+        if (comboNavEl) comboNavEl.hidden = true;
+    }
+
+    function loadApprovedSet() {
+        try {
+            const raw = localStorage.getItem("approvedRamos_EST");
+            if (!raw) return new Set();
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return new Set(parsed.map(String));
+            return new Set();
+        } catch (err) {
+            return new Set();
+        }
+    }
+
+    function suggestFromMalla() {
+        const approved = loadApprovedSet();
+        const period = getCurrentPeriod();
+        if (!period) return;
+
+        const unlocked = state.mallaCourses.filter(c => {
+            if (approved.has(c.code)) return false;
+            return c.prer.every(p => approved.has(p));
+        });
+
+        // Preferir ramos con horario CFM en este periodo; si no hay aprobados guardados, sugerir 1er semestre del periodo
+        let candidates = unlocked.filter(c => {
+            const entry = period.ramos[c.code];
+            return entry && entry.status === "ok";
+        });
+
+        if (!candidates.length) {
+            showFeedback("No se encontraron ramos desbloqueados con horario publicado en este semestre.", "warn");
+            return;
+        }
+
+        // Limitar sugerencia inicial a un máximo razonable (ej. 5 ramos de los semestres más bajos)
+        candidates = candidates
+            .sort((a, b) => a.sem - b.sem || a.code.localeCompare(b.code))
+            .slice(0, 5);
+
+        state.selected = new Set(candidates.map(c => c.code));
+        candidates.forEach(c => {
+            state.selectedOption[c.code] = 0;
+        });
+        resetComboNav();
+        renderCoursePicker();
+        autoGenerateSchedule(true);
+    }
+
+    function autoGenerateSchedule(fromSuggest) {
+        const selectedCodes = Array.from(state.selected);
+        if (!selectedCodes.length) {
+            showFeedback("Selecciona al menos un ramo para generar el horario.", "warn");
+            return;
+        }
+
+        const schedulable = [];
+        selectedCodes.forEach(code => {
+            const entry = getCourseEntry(code);
+            if (entry && entry.status === "ok" && entry.options.length > 0) {
+                schedulable.push({ code, options: entry.options });
+            }
+        });
+
+        if (!schedulable.length) {
+            showFeedback("Ninguno de los ramos seleccionados tiene bloques horarios en la CFM para este semestre.", "warn");
+            renderTimetable();
+            return;
+        }
+
+        const solutions = [];
+        const currentPick = {};
+
+        function backtrack(idx, occupied) {
+            if (solutions.length >= MAX_SOLUTIONS) return;
+            if (idx === schedulable.length) {
+                solutions.push({ ...currentPick });
+                return;
+            }
+            const item = schedulable[idx];
+            for (let oi = 0; oi < item.options.length; oi++) {
+                const keys = sessionToKeys(item.options[oi].sessions);
+                let clash = false;
+                for (const k of keys) {
+                    if (occupied.has(k)) {
+                        clash = true;
+                        break;
+                    }
+                }
+                if (clash) continue;
+                keys.forEach(k => occupied.add(k));
+                currentPick[item.code] = oi;
+                backtrack(idx + 1, occupied);
+                keys.forEach(k => occupied.delete(k));
+            }
+        }
+
+        backtrack(0, new Set());
+
+        if (solutions.length > 0) {
+            state.solutions = solutions;
+            state.solutionIdx = 0;
+            Object.entries(solutions[0]).forEach(([code, oi]) => {
+                state.selectedOption[code] = oi;
+            });
+            updateComboNav();
+            const prefix = fromSuggest ? "Sugerencia cargada desde tu avance: " : "";
+            const extra = solutions.length === 1
+                ? "se encontró 1 combinación sin topes."
+                : `se encontraron ${solutions.length}${solutions.length >= MAX_SOLUTIONS ? "+" : ""} combinaciones sin topes.`;
+            showFeedback(`${prefix}${extra}`, "ok");
+        } else {
+            resetComboNav();
+            showFeedback("No existe una combinación completamente libre de topes con los ramos seleccionados. Se muestran los bloques marcados en rojo para que ajustes tu selección.", "error");
+        }
+
+        renderCoursePicker();
+        renderTimetable();
+    }
+
+    function updateComboNav() {
+        if (!comboNavEl || !comboCounterEl) return;
+        if (state.solutions.length > 1) {
+            comboNavEl.hidden = false;
+            comboCounterEl.textContent = `Opción ${state.solutionIdx + 1} de ${state.solutions.length}`;
+        } else {
+            comboNavEl.hidden = true;
+        }
+    }
+
+    function applySolution(idx) {
+        if (!state.solutions.length) return;
+        const n = state.solutions.length;
+        state.solutionIdx = ((idx % n) + n) % n;
+        Object.entries(state.solutions[state.solutionIdx]).forEach(([code, oi]) => {
+            state.selectedOption[code] = oi;
+        });
+        updateComboNav();
+        renderCoursePicker();
+        renderTimetable();
+    }
+
+    function buildPeriodSwitch() {
+        if (!periodSwitchEl || !state.horariosData) return;
+        periodSwitchEl.innerHTML = "";
+        Object.entries(state.horariosData.periodos).forEach(([pid, pdata]) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `seg-btn${pid === state.periodId ? " active" : ""}`;
+            btn.setAttribute("data-period", pid);
+            btn.setAttribute("aria-pressed", pid === state.periodId ? "true" : "false");
+            btn.textContent = pdata.label;
+            btn.addEventListener("click", () => {
+                if (state.periodId === pid) return;
+                state.periodId = pid;
+                state.selectedOption = {};
+                resetComboNav();
+                clearFeedback();
+                periodSwitchEl.querySelectorAll(".seg-btn").forEach(b => {
+                    const active = b.getAttribute("data-period") === pid;
+                    b.classList.toggle("active", active);
+                    b.setAttribute("aria-pressed", active ? "true" : "false");
+                });
+                renderCoursePicker();
+                renderTimetable();
+            });
+            periodSwitchEl.appendChild(btn);
+        });
+    }
+
+    function renderCoursePicker() {
+        if (!coursePickerEl) return;
+        const query = searchEl ? normalizeText(searchEl.value.trim()) : "";
+        const period = getCurrentPeriod();
+        if (!period) return;
+
+        const groups = {};
+        state.mallaCourses.forEach(c => {
+            const entry = getCourseEntry(c.code);
+            const isCfmOk = Boolean(entry && entry.status === "ok");
+            const isCfmAny = Boolean(entry);
+
+            if (state.sourceFilter === "CFM" && !isCfmAny) return;
+            if (state.sourceFilter === "OTHER" && isCfmAny) return;
+
+            if (query) {
+                const hay = normalizeText(`${c.code} ${c.name} ${entry ? entry.sourceCode + " " + entry.sourceName : ""}`);
+                if (!hay.includes(query)) return;
+            }
+
+            if (!groups[c.sem]) groups[c.sem] = [];
+            groups[c.sem].push({ course: c, entry, isCfmOk, isCfmAny });
+        });
+
+        coursePickerEl.innerHTML = "";
+        const semKeys = Object.keys(groups).map(Number).sort((a, b) => a - b);
+        if (!semKeys.length) {
+            const empty = document.createElement("p");
+            empty.className = "text-muted small mb-0 p-3";
+            empty.textContent = "No hay ramos que coincidan con el filtro.";
+            coursePickerEl.appendChild(empty);
+            return;
+        }
+
+        semKeys.forEach(sem => {
+            const groupEl = document.createElement("div");
+            groupEl.className = "horario-sem-group";
+
+            const heading = document.createElement("div");
+            heading.className = "horario-sem-title";
+            heading.textContent = `Semestre ${ROMAN_SEM[sem - 1] || sem}`;
+            groupEl.appendChild(heading);
+
+            groups[sem].forEach(({ course, entry, isCfmOk }) => {
+                const row = document.createElement("div");
+                row.className = `horario-course-item${state.selected.has(course.code) ? " is-selected" : ""}`;
+
+                let badgeHtml = "";
+                if (isCfmOk) {
+                    const isEquiv = entry.sourceCode !== course.code;
+                    badgeHtml = `<span class="horario-badge is-cfm">${isEquiv ? `CFM · ${escapeHtml(entry.sourceCode)}` : "CFM"}</span>`;
+                } else if (entry && entry.status === "convenir") {
+                    badgeHtml = `<span class="horario-badge is-tbd">A convenir</span>`;
+                } else if (entry && entry.status === "tbd") {
+                    badgeHtml = `<span class="horario-badge is-tbd">Por asignar</span>`;
+                } else {
+                    badgeHtml = `<span class="horario-badge is-other" title="Si no aparece en el horario de la CFM, lo dicta otra facultad que no es la CFM.">Otra facultad</span>`;
+                }
+
+                const label = document.createElement("label");
+                label.className = "horario-course-label";
+                label.innerHTML = `
+                    <input type="checkbox" ${state.selected.has(course.code) ? "checked" : ""}>
+                    <span class="horario-course-info">
+                        <span class="horario-course-name">${escapeHtml(course.name)}</span>
+                        <span class="horario-course-meta tabular-nums">${escapeHtml(course.code)} · ${course.credits} cr. ${badgeHtml}</span>
+                    </span>
+                `;
+
+                const cb = label.querySelector("input");
+                cb.addEventListener("change", () => {
+                    if (cb.checked) {
+                        state.selected.add(course.code);
+                        if (state.selectedOption[course.code] === undefined) {
+                            state.selectedOption[course.code] = 0;
+                        }
+                    } else {
+                        state.selected.delete(course.code);
+                    }
+                    resetComboNav();
+                    clearFeedback();
+                    row.classList.toggle("is-selected", cb.checked);
+                    renderTimetable();
+                });
+
+                row.appendChild(label);
+
+                // Selector de sección/lab cuando el ramo está seleccionado y tiene múltiples opciones
+                if (isCfmOk && entry.options.length > 1 && state.selected.has(course.code)) {
+                    const sel = document.createElement("select");
+                    sel.className = "form-control form-control-sm horario-opt-select";
+                    sel.setAttribute("aria-label", `Opción de horario para ${course.name}`);
+                    entry.options.forEach((opt, oi) => {
+                        const o = document.createElement("option");
+                        o.value = String(oi);
+                        o.textContent = opt.label;
+                        if ((state.selectedOption[course.code] || 0) === oi) o.selected = true;
+                        sel.appendChild(o);
+                    });
+                    sel.addEventListener("change", () => {
+                        state.selectedOption[course.code] = Number(sel.value) || 0;
+                        resetComboNav();
+                        clearFeedback();
+                        renderTimetable();
+                    });
+                    row.appendChild(sel);
+                }
+
+                groupEl.appendChild(row);
+            });
+
+            coursePickerEl.appendChild(groupEl);
+        });
+    }
+
+    function buildCellMap() {
+        const cellMap = {}; // "LU-1" -> [ { course, entry, session, optionLabel } ]
+        const external = [];
+
+        state.selected.forEach(code => {
+            const course = getCourseByCode(code);
+            if (!course) return;
+            const entry = getCourseEntry(code);
+            if (!entry || entry.status !== "ok" || !entry.options.length) {
+                external.push({ course, entry });
+                return;
+            }
+            const oi = Math.min(state.selectedOption[code] || 0, entry.options.length - 1);
+            const opt = entry.options[oi];
+            opt.sessions.forEach(session => {
+                session.bloques.forEach(b => {
+                    const key = `${session.dia}-${b}`;
+                    if (!cellMap[key]) cellMap[key] = [];
+                    cellMap[key].push({ course, entry, session, optionLabel: opt.label });
+                });
+            });
+        });
+
+        return { cellMap, external };
+    }
+
+    function renderTimetable() {
+        if (!tableBodyEl || !state.horariosData) return;
+        const { cellMap, external } = buildCellMap();
+        const dias = state.horariosData.dias;
+        const bloques = state.horariosData.bloques;
+
+        let conflictCells = 0;
+        let totalCredits = 0;
+        state.selected.forEach(code => {
+            const c = getCourseByCode(code);
+            if (c) totalCredits += c.credits;
+        });
+
+        tableBodyEl.innerHTML = "";
+        bloques.forEach(bl => {
+            const tr = document.createElement("tr");
+
+            const tdNum = document.createElement("td");
+            tdNum.className = "col-bloque tabular-nums";
+            tdNum.textContent = String(bl.n);
+            tr.appendChild(tdNum);
+
+            const tdHora = document.createElement("td");
+            tdHora.className = "col-hora tabular-nums";
+            tdHora.textContent = `${bl.inicio}–${bl.fin}`;
+            tr.appendChild(tdHora);
+
+            dias.forEach(d => {
+                const td = document.createElement("td");
+                const items = cellMap[`${d.id}-${bl.n}`] || [];
+                if (items.length > 1) {
+                    td.className = "horario-cell has-conflict";
+                    conflictCells++;
+                } else if (items.length === 1) {
+                    td.className = "horario-cell has-class";
+                } else {
+                    td.className = "horario-cell";
+                }
+
+                items.forEach(({ course, session }) => {
+                    const card = document.createElement("div");
+                    card.className = "horario-event";
+                    card.style.borderLeftColor = getCategoryColor(course.category);
+                    const salaText = session.sala ? ` · ${session.sala}` : "";
+                    card.innerHTML = `
+                        <div class="horario-event-name">${escapeHtml(course.name)}</div>
+                        <div class="horario-event-meta tabular-nums">${escapeHtml(TIPO_LABEL[session.tipo] || session.tipo)}${escapeHtml(salaText)}</div>
+                    `;
+                    td.appendChild(card);
+                });
+
+                if (items.length > 1) {
+                    const tag = document.createElement("div");
+                    tag.className = "horario-conflict-tag";
+                    tag.textContent = "TOPE";
+                    td.appendChild(tag);
+                }
+
+                tr.appendChild(td);
+            });
+
+            tableBodyEl.appendChild(tr);
+        });
+
+        if (statsEl) {
+            const rText = state.selected.size === 1 ? "1 ramo" : `${state.selected.size} ramos`;
+            const cStatus = conflictCells > 0
+                ? `<span class="horario-stat-conflict">${conflictCells} bloque${conflictCells === 1 ? "" : "s"} con tope</span>`
+                : `<span class="horario-stat-ok">Sin topes</span>`;
+            statsEl.innerHTML = `${rText} · ${totalCredits} créditos · ${cStatus}`;
+        }
+
+        if (externalBoxEl && externalListEl) {
+            if (external.length > 0) {
+                externalBoxEl.hidden = false;
+                externalListEl.innerHTML = "";
+                external.forEach(({ course, entry }) => {
+                    const li = document.createElement("li");
+                    if (entry && entry.nota) {
+                        li.innerHTML = `<strong>${escapeHtml(course.code)} · ${escapeHtml(course.name)}:</strong> ${escapeHtml(entry.nota)}`;
+                    } else {
+                        li.innerHTML = `<strong>${escapeHtml(course.code)} · ${escapeHtml(course.name)}:</strong> No aparece en el horario CFM. Si no aparece aquí, lo dicta otra facultad que no es la CFM.`;
+                    }
+                    externalListEl.appendChild(li);
+                });
+            } else {
+                externalBoxEl.hidden = true;
+            }
+        }
+    }
+
+    function downloadXLSX() {
+        if (!state.selected.size) {
+            showFeedback("Selecciona al menos un ramo antes de descargar el archivo XLSX.", "warn");
+            return;
+        }
+        if (typeof XLSX === "undefined") {
+            showFeedback("No se pudo cargar la librería para generar XLSX. Revisa tu conexión y recarga la página.", "error");
+            return;
+        }
+
+        const { cellMap, external } = buildCellMap();
+        const dias = state.horariosData.dias;
+        const bloques = state.horariosData.bloques;
+        const periodLabel = getCurrentPeriod() ? getCurrentPeriod().label : state.periodId;
+
+        // Paleta pastel de la plantilla (Horario-shrh8y.xlsx)
+        const PASTEL_PALETTE = [
+            "A9DEF9", // celeste
+            "FCF6BD", // amarillo pastel
+            "E4C1F9", // lavanda
+            "D0F4DE", // verde menta
+            "FF99C8", // rosa pastel
+            "FCD5CE", // durazno
+            "BEE1E6", // aqua
+            "FDE4CF"  // crema
+        ];
+
+        const courseColorMap = {};
+        let colorIdx = 0;
+        Array.from(state.selected).sort().forEach(code => {
+            courseColorMap[code] = PASTEL_PALETTE[colorIdx % PASTEL_PALETTE.length];
+            colorIdx++;
+        });
+
+        const thinBorder = {
+            top: { style: "thin", color: { rgb: "000000" } },
+            bottom: { style: "thin", color: { rgb: "000000" } },
+            left: { style: "thin", color: { rgb: "000000" } },
+            right: { style: "thin", color: { rgb: "000000" } }
+        };
+
+        const headerFill = { patternType: "solid", fgColor: { rgb: "F2F2F2" } };
+        const whiteFill = { patternType: "solid", fgColor: { rgb: "FFFFFF" } };
+        const conflictFill = { patternType: "solid", fgColor: { rgb: "FECACA" } };
+
+        const makeCell = (v, s, t) => ({ v, t: t || (typeof v === "number" ? "n" : "s"), s });
+
+        const suffixForTipo = (tipo) => {
+            if (tipo === "P") return " (P)";
+            if (tipo === "L") return " (L)";
+            if (tipo === "TEST") return " (TEST)";
+            return "";
+        };
+
+        const ws = {};
+        const merges = [];
+        const rowsMeta = [{ hpt: 12 }]; // Row 1 vacía (margen superior)
+
+        // Row 2: Encabezados (B2:H2)
+        rowsMeta.push({ hpt: 24 });
+        const headers = ["Hora", "Bloque", ...dias.map(d => d.nombre)];
+        headers.forEach((h, i) => {
+            const addr = XLSX.utils.encode_cell({ r: 1, c: i + 1 }); // B=1 .. H=7
+            ws[addr] = makeCell(h, {
+                font: { name: "Aptos Narrow", sz: 14, bold: true, color: { rgb: "000000" } },
+                fill: headerFill,
+                alignment: { horizontal: "center", vertical: "center" },
+                border: thinBorder
+            });
+        });
+
+        // Bloques 1..12 (2 filas por bloque: nombre arriba, sala abajo)
+        bloques.forEach((bl, bi) => {
+            const rTop = 2 + bi * 2; // 0-indexed (row 3 = index 2)
+            const rBot = rTop + 1;
+            rowsMeta.push({ hpt: 20 });
+            rowsMeta.push({ hpt: 17 });
+
+            // Columna B: número de bloque fusionado (B3:B4, ...)
+            merges.push({ s: { r: rTop, c: 1 }, e: { r: rBot, c: 1 } });
+            ws[XLSX.utils.encode_cell({ r: rTop, c: 1 })] = makeCell(bl.n, {
+                font: { name: "Aptos Narrow", sz: 14, bold: true, color: { rgb: "000000" } },
+                fill: headerFill,
+                alignment: { horizontal: "center", vertical: "center" },
+                border: thinBorder
+            }, "n");
+            ws[XLSX.utils.encode_cell({ r: rBot, c: 1 })] = makeCell("", {
+                fill: headerFill,
+                border: thinBorder
+            });
+
+            // Columna C: rango de hora fusionado (C3:C4, ...)
+            merges.push({ s: { r: rTop, c: 2 }, e: { r: rBot, c: 2 } });
+            ws[XLSX.utils.encode_cell({ r: rTop, c: 2 })] = makeCell(`${bl.inicio} - ${bl.fin}`, {
+                font: { name: "Aptos Narrow", sz: 13, bold: false, color: { rgb: "000000" } },
+                fill: headerFill,
+                alignment: { horizontal: "center", vertical: "center" },
+                border: thinBorder
+            });
+            ws[XLSX.utils.encode_cell({ r: rBot, c: 2 })] = makeCell("", {
+                fill: headerFill,
+                border: thinBorder
+            });
+
+            // Columnas D..H: Lunes a Viernes
+            dias.forEach((d, di) => {
+                const colIdx = 3 + di;
+                const items = cellMap[`${d.id}-${bl.n}`] || [];
+
+                const topBorder = {
+                    top: { style: "thin", color: { rgb: "000000" } },
+                    left: { style: "thin", color: { rgb: "000000" } },
+                    right: { style: "thin", color: { rgb: "000000" } }
+                };
+                const botBorder = {
+                    bottom: { style: "thin", color: { rgb: "000000" } },
+                    left: { style: "thin", color: { rgb: "000000" } },
+                    right: { style: "thin", color: { rgb: "000000" } }
+                };
+
+                if (!items.length) {
+                    ws[XLSX.utils.encode_cell({ r: rTop, c: colIdx })] = makeCell("", {
+                        fill: whiteFill,
+                        border: topBorder
+                    });
+                    ws[XLSX.utils.encode_cell({ r: rBot, c: colIdx })] = makeCell("", {
+                        fill: whiteFill,
+                        border: botBorder
+                    });
+                } else if (items.length === 1) {
+                    const { course, session } = items[0];
+                    const bg = courseColorMap[course.code] || PASTEL_PALETTE[0];
+                    const fill = { patternType: "solid", fgColor: { rgb: bg } };
+                    const titleText = `${course.name}${suffixForTipo(session.tipo)}`;
+                    const salaText = session.sala || "";
+                    const isLab = /LC-EST|LCS-EST|LC-/i.test(salaText);
+
+                    ws[XLSX.utils.encode_cell({ r: rTop, c: colIdx })] = makeCell(titleText, {
+                        font: { name: "Aptos Narrow", sz: 11, bold: false, color: { rgb: "000000" } },
+                        fill,
+                        alignment: { horizontal: "center", vertical: "center", wrapText: true },
+                        border: topBorder
+                    });
+                    ws[XLSX.utils.encode_cell({ r: rBot, c: colIdx })] = makeCell(salaText, {
+                        font: { name: "Aptos Narrow", sz: 10, bold: true, color: { rgb: isLab ? "C00000" : "1E293B" } },
+                        fill,
+                        alignment: { horizontal: "center", vertical: "center", wrapText: true },
+                        border: botBorder
+                    });
+                } else {
+                    // Tope de horario
+                    const titleText = items.map(({ course, session }) => `${course.name}${suffixForTipo(session.tipo)}`).join(" / ");
+                    const salaText = `TOPE · ${items.map(({ session }) => session.sala || "—").join(" / ")}`;
+                    ws[XLSX.utils.encode_cell({ r: rTop, c: colIdx })] = makeCell(titleText, {
+                        font: { name: "Aptos Narrow", sz: 10, bold: true, color: { rgb: "991B1B" } },
+                        fill: conflictFill,
+                        alignment: { horizontal: "center", vertical: "center", wrapText: true },
+                        border: topBorder
+                    });
+                    ws[XLSX.utils.encode_cell({ r: rBot, c: colIdx })] = makeCell(salaText, {
+                        font: { name: "Aptos Narrow", sz: 9, bold: true, color: { rgb: "991B1B" } },
+                        fill: conflictFill,
+                        alignment: { horizontal: "center", vertical: "center", wrapText: true },
+                        border: botBorder
+                    });
+                }
+            });
+        });
+
+        ws["!ref"] = XLSX.utils.encode_range({
+            s: { r: 0, c: 0 },
+            e: { r: 1 + bloques.length * 2, c: 7 }
+        });
+        ws["!merges"] = merges;
+        ws["!rows"] = rowsMeta;
+        ws["!cols"] = [
+            { wch: 4 },  // A (margen)
+            { wch: 10 }, // B (Hora / número bloque)
+            { wch: 18 }, // C (Bloque / rango horario)
+            { wch: 28 }, // D (Lunes)
+            { wch: 28 }, // E (Martes)
+            { wch: 28 }, // F (Miércoles)
+            { wch: 28 }, // G (Jueves)
+            { wch: 28 }  // H (Viernes)
+        ];
+
+        // Hoja 2: Resumen de ramos seleccionados
+        const summaryRows = [
+            ["Semestre", periodLabel],
+            ["Fuente horarios CFM", "https://www.cfm.cl/pregrado/horarios/"],
+            [],
+            ["Código Malla", "Asignatura", "Créditos", "Estado", "Código CFM", "Opción / Detalle"]
+        ];
+
+        state.selected.forEach(code => {
+            const course = getCourseByCode(code);
+            if (!course) return;
+            const entry = getCourseEntry(code);
+            if (entry && entry.status === "ok" && entry.options.length) {
+                const oi = Math.min(state.selectedOption[code] || 0, entry.options.length - 1);
+                const opt = entry.options[oi];
+                summaryRows.push([
+                    course.code,
+                    course.name,
+                    course.credits,
+                    "CFM",
+                    entry.sourceCode,
+                    `${opt.label}: ${formatSessionsInline(opt.sessions)}`
+                ]);
+            } else if (entry) {
+                summaryRows.push([
+                    course.code,
+                    course.name,
+                    course.credits,
+                    entry.status === "convenir" ? "A convenir (CFM)" : "Por asignar (CFM)",
+                    entry.sourceCode,
+                    entry.nota || "Sin bloques publicados aún."
+                ]);
+            } else {
+                summaryRows.push([
+                    course.code,
+                    course.name,
+                    course.credits,
+                    "Otra facultad / no en CFM",
+                    "—",
+                    "Si no aparece en el horario CFM, lo dicta otra facultad que no es la CFM."
+                ]);
+            }
+        });
+
+        if (external.length) {
+            summaryRows.push([]);
+            summaryRows.push(["Nota", "Los ramos que no aparecen en el horario de la CFM son dictados por otra facultad que no es la CFM."]);
+        }
+
+        const wsResumen = XLSX.utils.aoa_to_sheet(summaryRows);
+        wsResumen["!cols"] = [
+            { wch: 14 },
+            { wch: 42 },
+            { wch: 10 },
+            { wch: 24 },
+            { wch: 12 },
+            { wch: 62 }
+        ];
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, state.periodId);
+        XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen");
+        XLSX.writeFile(wb, `horario_estadistica_udec_${state.periodId}.xlsx`);
+        showFeedback(`Archivo horario_estadistica_udec_${state.periodId}.xlsx descargado con plantilla pastel.`, "ok");
+    }
+
+    // Eventos UI
+    if (searchEl) searchEl.addEventListener("input", renderCoursePicker);
+    if (sourceFilterEl) {
+        const btns = sourceFilterEl.querySelectorAll("[data-source]");
+        btns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                state.sourceFilter = btn.getAttribute("data-source");
+                btns.forEach(b => {
+                    const active = b === btn;
+                    b.classList.toggle("active", active);
+                    b.setAttribute("aria-pressed", active ? "true" : "false");
+                });
+                renderCoursePicker();
+            });
+        });
+    }
+
+    const suggestBtn = document.getElementById("suggestFromMallaBtn");
+    const autoGenBtn = document.getElementById("autoGenerateBtn");
+    const downloadBtn = document.getElementById("downloadXlsxBtn");
+    const clearBtn = document.getElementById("clearScheduleBtn");
+    const prevComboBtn = document.getElementById("prevComboBtn");
+    const nextComboBtn = document.getElementById("nextComboBtn");
+
+    if (suggestBtn) suggestBtn.addEventListener("click", suggestFromMalla);
+    if (autoGenBtn) autoGenBtn.addEventListener("click", () => autoGenerateSchedule(false));
+    if (downloadBtn) downloadBtn.addEventListener("click", downloadXLSX);
+    if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+            state.selected.clear();
+            state.selectedOption = {};
+            resetComboNav();
+            clearFeedback();
+            renderCoursePicker();
+            renderTimetable();
+        });
+    }
+    if (prevComboBtn) prevComboBtn.addEventListener("click", () => applySolution(state.solutionIdx - 1));
+    if (nextComboBtn) nextComboBtn.addEventListener("click", () => applySolution(state.solutionIdx + 1));
+
+    // Carga de datos
+    Promise.all([
+        fetch(`../data/horarios_CFM.json?v=${version}`, { cache: "no-cache" }).then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status} en horarios_CFM.json`);
+            return r.json();
+        }),
+        fetch(`../data/data_EST.json?v=${version}`, { cache: "no-cache" }).then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status} en data_EST.json`);
+            return r.json();
+        }),
+        fetch(`../data/colors_EST.json?v=${version}`, { cache: "no-cache" }).then(r => {
+            if (!r.ok) return {};
+            return r.json();
+        })
+    ]).then(([horariosData, dataEst, colorsEst]) => {
+        state.horariosData = horariosData;
+        state.categories = colorsEst || {};
+
+        const courses = [];
+        Object.keys(dataEst).forEach(semKey => {
+            const semNum = parseInt(semKey.replace("s", ""), 10) || 1;
+            dataEst[semKey].forEach(item => {
+                courses.push({
+                    sem: semNum,
+                    name: item[0],
+                    code: String(item[1]),
+                    credits: Number(item[3] || item[2] || 0),
+                    category: item[4],
+                    prer: Array.isArray(item[5]) ? item[5].map(String) : []
+                });
+            });
+        });
+        state.mallaCourses = courses;
+
+        buildPeriodSwitch();
+        renderCoursePicker();
+        renderTimetable();
+    }).catch(err => {
+        console.error("Error al cargar generador de horario:", err);
+        if (coursePickerEl) {
+            coursePickerEl.innerHTML = '<p class="fatal-error-box mb-0 m-2" role="alert">No se pudieron cargar los horarios CFM. Recarga la página.</p>';
+        }
+    });
+})();

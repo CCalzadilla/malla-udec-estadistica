@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es-cl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <title>Malla interactiva | Generador de horario</title>
+  <meta name="title" content="Malla interactiva | Generador de horario">
+  <meta name="description" content="Genera y descarga tu horario en XLSX a partir de los horarios publicados en cfm.cl">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Malla interactiva | Generador de horario">
+  <meta property="og:description" content="Genera y descarga tu horario en XLSX a partir de los horarios publicados en cfm.cl">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link id="dark-mode-css" rel="stylesheet" href="../css/darkMode.css?v=20261226-2" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/styles.css?v=20261226-2">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+
+  <!-- Icons -->
+  <link rel="apple-touch-icon" sizes="76x76" href="../apple-touch-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="../apple-touch-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="../apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="../apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-180x180.png">
+  <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="mask-icon" href="../safari-pinned-tab.svg" color="#2f58a7">
+  <meta name="apple-mobile-web-app-title" content="Malla Interactiva">
+  <meta name="application-name" content="Malla Interactiva">
+  <meta name="msapplication-TileColor" content="#2f58a7">
+  <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body class="d-flex flex-column">
+
+<div id="content" class="d-flex flex-column flex-grow-1">
+  <!-- Header -->
+  <header data-include="header"></header>
+
+  <!-- Main -->
+  <main class="container-xl flex-grow-1 py-4">
+    <div class="horario-header">
+      <h1 class="electivos-title">Generador de horario</h1>
+      <p class="electivos-subtitle mb-0">
+        Arma tu horario automáticamente usando los horarios publicados en
+        <a href="https://www.cfm.cl/pregrado/horarios/" target="_blank" rel="noopener">cfm.cl (Pregrado → Horarios)</a>
+        y descárgalo en formato <strong>XLSX</strong>.
+      </p>
+    </div>
+
+    <aside class="electivos-disclaimer" role="note" aria-label="Aviso sobre ramos de otras facultades">
+      <div class="electivos-disclaimer-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <div class="electivos-disclaimer-body">
+        <strong>Sobre los ramos que no aparecen en la tabla</strong>
+        <p class="mb-0">
+          Aquí se incluyen los horarios publicados por la <strong>Facultad de Ciencias Físicas y Matemáticas (CFM)</strong>.
+          Si un ramo <strong>no aparece</strong> en el horario, es porque <strong>lo dicta otra facultad que no es la CFM</strong>
+          (o aún no tiene bloques asignados). Verifica siempre la versión oficial vigente antes de inscribir.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Barra de acciones -->
+    <section class="horario-toolbar" aria-label="Controles del generador de horario">
+      <div class="segmented-control" role="group" aria-label="Seleccionar semestre" id="periodSwitch"></div>
+      <div class="horario-actions">
+        <button type="button" id="suggestFromMallaBtn" class="btn-ghost">Sugerir según mi avance</button>
+        <button type="button" id="autoGenerateBtn" class="btn-primary-udec">Generar horario automático</button>
+        <button type="button" id="downloadXlsxBtn" class="btn-ghost">Descargar XLSX</button>
+        <button type="button" id="clearScheduleBtn" class="btn-ghost btn-ghost-danger">Limpiar</button>
+      </div>
+    </section>
+
+    <div class="horario-layout">
+      <!-- Panel izquierdo: selección de ramos -->
+      <aside class="horario-sidebar" aria-label="Selección de asignaturas">
+        <div class="horario-sidebar-head">
+          <input type="search" id="horarioSearch" class="workspace-search w-100" placeholder="Buscar ramo o código..." aria-label="Buscar ramo o código" autocomplete="off">
+          <div class="segmented-control horario-source-filter mt-2" role="group" aria-label="Filtrar disponibilidad" id="horarioSourceFilter">
+            <button type="button" class="seg-btn active" data-source="ALL" aria-pressed="true">Todos</button>
+            <button type="button" class="seg-btn" data-source="CFM" aria-pressed="false">En CFM</button>
+            <button type="button" class="seg-btn" data-source="OTHER" aria-pressed="false">Otra facultad</button>
+          </div>
+        </div>
+        <div id="coursePicker" class="horario-course-list">
+          <p class="text-muted small mb-0 p-3">Cargando asignaturas...</p>
+        </div>
+      </aside>
+
+      <!-- Panel derecho: tabla horaria -->
+      <section class="horario-main" aria-label="Visualización del horario">
+        <div class="horario-status-bar">
+          <div class="horario-stats tabular-nums" id="horarioStats">
+            0 ramos · 0 créditos
+          </div>
+          <div class="horario-combo-nav" id="comboNav" hidden>
+            <button type="button" id="prevComboBtn" class="btn-ghost btn-sm-pad" aria-label="Opción anterior">Anterior</button>
+            <span id="comboCounter" class="tabular-nums small"></span>
+            <button type="button" id="nextComboBtn" class="btn-ghost btn-sm-pad" aria-label="Siguiente opción">Siguiente</button>
+          </div>
+        </div>
+
+        <div id="horarioFeedback" class="horario-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="horario-table-wrap">
+          <table class="horario-table" id="horarioTable">
+            <thead>
+              <tr>
+                <th class="col-bloque">Bloque</th>
+                <th class="col-hora">Hora</th>
+                <th>Lunes</th>
+                <th>Martes</th>
+                <th>Miércoles</th>
+                <th>Jueves</th>
+                <th>Viernes</th>
+              </tr>
+            </thead>
+            <tbody id="horarioTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Ramos seleccionados que no están en el horario CFM -->
+        <div id="externalCoursesBox" class="horario-external-box" hidden>
+          <h2 class="horario-external-title">Ramos fuera del horario CFM o sin bloques publicados</h2>
+          <p class="small text-muted mb-2">
+            Si un ramo no aparece en el horario de la CFM, <strong>lo dicta otra facultad que no es la CFM</strong>.
+          </p>
+          <ul id="externalCoursesList" class="horario-external-list mb-0"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer data-include="footer" class="site-footer mt-auto"></footer>
+</div>
+
+<!-- scripts -->
+<script src="https://d3js.org/d3.v5.min.js"></script>
+<script src="../js/init.js?v=20261226-2"></script>
+<script src="../js/horario.js?v=20261226-2"></script>
+<script type="text/template" data-template="tab-template1">
+  <li><a class="nav-item nav-link" href="?m=${Link}"><span class="d-md-none">Malla </span>${Nombre}</a></li>
+</script>
+<script type="text/template" data-template="tab-template2">
+  <a class="dropdown-item" href="?m=${Link}">Malla ${Nombre}</a>
+</script>
+</body>
+</html>
