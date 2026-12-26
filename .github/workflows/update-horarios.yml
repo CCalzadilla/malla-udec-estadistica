@@ -1,4 +1,4 @@
-name: Actualizar horarios CFM 2027-1
+name: Actualizar horarios y evaluaciones CFM 2027-1
 
 on:
   schedule:
@@ -31,24 +31,30 @@ jobs:
         run: pip install --quiet pdfplumber
 
       - name: Revisar y actualizar horarios 2027-1 desde cfm.cl
-        id: check
+        id: check_horarios
         run: python3 scripts/update_horarios_cfm.py
 
-      - name: Validar JSON resultante
-        if: steps.check.outputs.changed == 'true'
-        run: python3 -m json.tool data/horarios_CFM.json > /dev/null
+      - name: Revisar y actualizar evaluaciones 2027-1 desde cfm.cl
+        id: check_eval
+        run: python3 scripts/update_evaluaciones_cfm.py
+
+      - name: Validar JSON resultantes
+        if: steps.check_horarios.outputs.changed == 'true' || steps.check_eval.outputs.changed == 'true'
+        run: |
+          python3 -m json.tool data/horarios_CFM.json > /dev/null
+          python3 -m json.tool data/evaluaciones_CFM.json > /dev/null
 
       - name: Commit y push automático si hubo cambios
-        if: steps.check.outputs.changed == 'true'
+        if: steps.check_horarios.outputs.changed == 'true' || steps.check_eval.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/horarios_CFM.json
-          git commit -m "Actualización automática de horarios CFM 2027-1"
+          git add data/horarios_CFM.json data/evaluaciones_CFM.json
+          git commit -m "Actualización automática de datos CFM 2027-1"
           git push
 
       - name: Desplegar cambios en GitHub Pages
-        if: steps.check.outputs.changed == 'true'
+        if: steps.check_horarios.outputs.changed == 'true' || steps.check_eval.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run build-and-deploy.yml --ref main

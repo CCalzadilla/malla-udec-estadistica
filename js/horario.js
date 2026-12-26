@@ -24,6 +24,7 @@
 
     const state = {
         horariosData: null,
+        evalData: null,
         mallaCourses: [],
         categories: {},
         periodId: "2027-1",
@@ -45,6 +46,9 @@
     const externalListEl = document.getElementById("externalCoursesList");
     const comboNavEl = document.getElementById("comboNav");
     const comboCounterEl = document.getElementById("comboCounter");
+    const evalBodyEl = document.getElementById("evalBody");
+    const evalStatusBadgeEl = document.getElementById("evalStatusBadge");
+    const downloadIcsBtn = document.getElementById("downloadIcsBtn");
 
     function getCurrentPeriod() {
         return state.horariosData && state.horariosData.periodos[state.periodId];
@@ -583,6 +587,231 @@
                 externalBoxEl.hidden = true;
             }
         }
+
+        renderEvaluaciones();
+    }
+
+    function timeToMinutes(hhmm) {
+        if (!hhmm || !/^\d{1,2}:\d{2}$/.test(hhmm)) return null;
+        const [h, m] = hhmm.split(":").map(Number);
+        return h * 60 + m;
+    }
+
+    function formatDateEs(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "Por confirmar";
+        const [y, m, d] = iso.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        const dias = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+        const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"];
+        return `${dias[dt.getDay()]} ${d} ${meses[m - 1]}`;
+    }
+
+    function collectSelectedEvaluaciones() {
+        const evalPeriod = state.evalData && state.evalData.periodos && state.evalData.periodos[state.periodId];
+        if (!evalPeriod || !evalPeriod.publicado) return { evalPeriod, items: [], conflictCount: 0 };
+
+        const items = [];
+        state.selected.forEach(code => {
+            const course = getCourseByCode(code);
+            const list = evalPeriod.ramos && evalPeriod.ramos[code];
+            if (!course || !Array.isArray(list)) return;
+            list.forEach(ev => {
+                items.push({
+                    code,
+                    courseName: course.name,
+                    tipo: ev.tipo || "E",
+                    fecha: ev.fecha || null,
+                    inicio: ev.inicio || null,
+                    fin: ev.fin || null,
+                    aula: ev.aula || "",
+                    nota: ev.nota || "",
+                    conflictWith: []
+                });
+            });
+        });
+
+        // Ordenar cronológicamente; las sin fecha van al final
+        items.sort((a, b) => {
+            if (a.fecha && !b.fecha) return -1;
+            if (!a.fecha && b.fecha) return 1;
+            if (a.fecha !== b.fecha) return (a.fecha || "").localeCompare(b.fecha || "");
+            if (a.inicio !== b.inicio) return (a.inicio || "").localeCompare(b.inicio || "");
+            return a.courseName.localeCompare(b.courseName);
+        });
+
+        // TOPE únicamente si coinciden MISMO DÍA y HORARIO SOLAPADO
+        for (let i = 0; i < items.length; i++) {
+            const a = items[i];
+            if (!a.fecha) continue;
+            const aIni = timeToMinutes(a.inicio);
+            const aFin = timeToMinutes(a.fin);
+            if (aIni === null || aFin === null) continue;
+            for (let j = i + 1; j < items.length; j++) {
+                const b = items[j];
+                if (b.fecha !== a.fecha) continue;
+                const bIni = timeToMinutes(b.inicio);
+                const bFin = timeToMinutes(b.fin);
+                if (bIni === null || bFin === null) continue;
+                if (aIni < bFin && bIni < aFin) {
+                    a.conflictWith.push(`${b.courseName} (${b.tipo})`);
+                    b.conflictWith.push(`${a.courseName} (${a.tipo})`);
+                }
+            }
+        }
+
+        const conflictCount = items.filter(it => it.conflictWith.length > 0).length;
+        return { evalPeriod, items, conflictCount };
+    }
+
+    function renderEvaluaciones() {
+        if (!evalBodyEl) return;
+        const { evalPeriod, items, conflictCount } = collectSelectedEvaluaciones();
+        const datedCount = items.filter(it => it.fecha && it.inicio && it.fin).length;
+
+        if (downloadIcsBtn) {
+            downloadIcsBtn.disabled = datedCount === 0;
+        }
+
+        if (!evalPeriod || !evalPeriod.publicado) {
+            if (evalStatusBadgeEl) evalStatusBadgeEl.hidden = true;
+            evalBodyEl.innerHTML = `
+                <p class="text-muted small mb-0">
+                    ${escapeHtml((evalPeriod && evalPeriod.mensaje) || "Aún no hay calendario de evaluaciones publicado para este semestre.")}
+                    Puedes revisar novedades en
+                    <a href="https://www.cfm.cl/pregrado/calendario-de-evaluaciones/" target="_blank" rel="noopener">cfm.cl/pregrado/calendario-de-evaluaciones</a>.
+                </p>
+            `;
+            return;
+        }
+
+        if (!state.selected.size) {
+            if (evalStatusBadgeEl) evalStatusBadgeEl.hidden = true;
+            evalBodyEl.innerHTML = '<p class="text-muted small mb-0">Selecciona ramos en tu horario para ver sus fechas de certámenes y evaluaciones.</p>';
+            return;
+        }
+
+        if (!items.length) {
+            if (evalStatusBadgeEl) evalStatusBadgeEl.hidden = true;
+            evalBodyEl.innerHTML = '<p class="text-muted small mb-0">Los ramos seleccionados no tienen evaluaciones publicadas en el calendario CFM de este semestre.</p>';
+            return;
+        }
+
+        if (evalStatusBadgeEl) {
+            evalStatusBadgeEl.hidden = false;
+            if (conflictCount > 0) {
+                evalStatusBadgeEl.className = "eval-status-badge is-conflict";
+                evalStatusBadgeEl.textContent = conflictCount === 1
+                    ? "1 evaluación con tope de horario"
+                    : `${conflictCount} evaluaciones con tope de horario`;
+            } else {
+                evalStatusBadgeEl.className = "eval-status-badge is-ok";
+                evalStatusBadgeEl.textContent = "Sin topes de horario";
+            }
+        }
+
+        const rowsHtml = items.map(ev => {
+            const hasConflict = ev.conflictWith.length > 0;
+            const tipoClass = ev.tipo === "ER" ? "eval-tipo-badge is-er" : "eval-tipo-badge";
+            const horaText = ev.inicio && ev.fin ? `${ev.inicio}–${ev.fin}` : "Por definir";
+            const detalle = [ev.aula || "", ev.nota || ""].filter(Boolean).join(" · ") || "Por asignar";
+            const conflictPill = hasConflict
+                ? `<span class="eval-conflict-pill" title="Topa con: ${escapeHtml(ev.conflictWith.join(', '))}">TOPE</span>`
+                : "";
+            return `
+                <tr class="eval-row${hasConflict ? " has-conflict" : ""}">
+                    <td><span class="${tipoClass}">${escapeHtml(ev.tipo)}</span></td>
+                    <td><strong>${escapeHtml(ev.courseName)}</strong>${conflictPill}<div class="text-muted small tabular-nums">${escapeHtml(ev.code)}</div></td>
+                    <td class="tabular-nums">${escapeHtml(formatDateEs(ev.fecha))}</td>
+                    <td class="tabular-nums">${escapeHtml(horaText)}</td>
+                    <td>${escapeHtml(detalle)}</td>
+                </tr>
+            `;
+        }).join("");
+
+        evalBodyEl.innerHTML = `
+            <div class="eval-table-wrap">
+                <table class="eval-table">
+                    <thead>
+                        <tr>
+                            <th>Eval.</th>
+                            <th>Asignatura</th>
+                            <th>Fecha</th>
+                            <th>Horario</th>
+                            <th>Sala / Nota</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            </div>
+            <p class="eval-note mb-0">
+                Nota: tener dos o más certámenes el mismo día en <strong>distinto horario</strong> no se marca como tope.
+                Revisa siempre el syllabus de cada asignatura ante posibles reprogramaciones.
+            </p>
+        `;
+    }
+
+    function escapeIcs(str) {
+        return String(str || "")
+            .replace(/\\/g, "\\\\")
+            .replace(/;/g, "\\;")
+            .replace(/,/g, "\\,")
+            .replace(/\n/g, "\\n");
+    }
+
+    function toIcsDateTime(isoDate, hhmm) {
+        const d = isoDate.replace(/-/g, "");
+        const t = hhmm.replace(":", "") + "00";
+        return `${d}T${t}`;
+    }
+
+    function downloadICS() {
+        const { items } = collectSelectedEvaluaciones();
+        const events = items.filter(ev => ev.fecha && ev.inicio && ev.fin);
+        if (!events.length) {
+            showFeedback("No hay evaluaciones con fecha y hora confirmada para exportar a .ics.", "warn");
+            return;
+        }
+
+        const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+        const lines = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Malla UdeC Estadistica//Calendario Evaluaciones//ES",
+            "CALSCALE:GREGORIAN",
+            "METHOD:PUBLISH",
+            "X-WR-CALNAME:Certámenes Estadística UdeC " + state.periodId,
+            "X-WR-TIMEZONE:America/Santiago"
+        ];
+
+        events.forEach((ev, idx) => {
+            const uid = `${ev.code}-${ev.tipo}-${ev.fecha}-${idx}@malla-udec-estadistica`;
+            const descParts = [`Código: ${ev.code}`, `Periodo: ${state.periodId}`];
+            if (ev.nota) descParts.push(ev.nota);
+            if (ev.conflictWith.length) descParts.push(`TOPE con: ${ev.conflictWith.join(", ")}`);
+            lines.push(
+                "BEGIN:VEVENT",
+                `UID:${uid}`,
+                `DTSTAMP:${now}`,
+                `DTSTART;TZID=America/Santiago:${toIcsDateTime(ev.fecha, ev.inicio)}`,
+                `DTEND;TZID=America/Santiago:${toIcsDateTime(ev.fecha, ev.fin)}`,
+                `SUMMARY:${escapeIcs(`${ev.tipo} - ${ev.courseName}`)}`,
+                `LOCATION:${escapeIcs(ev.aula || "UdeC")}`,
+                `DESCRIPTION:${escapeIcs(descParts.join(" | "))}`,
+                "END:VEVENT"
+            );
+        });
+
+        lines.push("END:VCALENDAR");
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `certamenes_estadistica_udec_${state.periodId}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showFeedback(`Calendario certamenes_estadistica_udec_${state.periodId}.ics exportado (${events.length} evaluaciones).`, "ok");
     }
 
     function downloadXLSX() {
@@ -1084,6 +1313,7 @@
     }
     if (prevComboBtn) prevComboBtn.addEventListener("click", () => applySolution(state.solutionIdx - 1));
     if (nextComboBtn) nextComboBtn.addEventListener("click", () => applySolution(state.solutionIdx + 1));
+    if (downloadIcsBtn) downloadIcsBtn.addEventListener("click", downloadICS);
 
     // Carga de datos
     Promise.all([
@@ -1098,9 +1328,14 @@
         fetch(`../data/colors_EST.json?v=${version}`, { cache: "no-cache" }).then(r => {
             if (!r.ok) return {};
             return r.json();
-        })
-    ]).then(([horariosData, dataEst, colorsEst]) => {
+        }),
+        fetch(`../data/evaluaciones_CFM.json?v=${version}`, { cache: "no-cache" }).then(r => {
+            if (!r.ok) return null;
+            return r.json();
+        }).catch(() => null)
+    ]).then(([horariosData, dataEst, colorsEst, evalData]) => {
         state.horariosData = horariosData;
+        state.evalData = evalData;
         state.categories = colorsEst || {};
 
         const courses = [];

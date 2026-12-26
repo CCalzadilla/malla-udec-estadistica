@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-  <link id="dark-mode-css" rel="stylesheet" href="../css/darkMode.css?v=20261226-7" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../css/styles.css?v=20261226-7">
+  <link id="dark-mode-css" rel="stylesheet" href="../css/darkMode.css?v=20261226-8" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/styles.css?v=20261226-8">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
@@ -165,6 +165,27 @@
           </p>
           <ul id="externalCoursesList" class="horario-external-list mb-0"></ul>
         </div>
+
+        <!-- Calendario de evaluaciones / certámenes -->
+        <section id="evalSection" class="eval-section" aria-label="Calendario de evaluaciones y certámenes">
+          <div class="eval-header">
+            <div>
+              <h2 class="eval-title">Evaluaciones y certámenes</h2>
+              <p class="eval-subtitle mb-0">
+                Fechas de los ramos marcados en tu horario según
+                <a href="https://www.cfm.cl/pregrado/calendario-de-evaluaciones/" target="_blank" rel="noopener">cfm.cl</a>.
+                Solo se marca <strong>TOPE</strong> cuando coinciden <strong>mismo día y mismo horario</strong>.
+              </p>
+            </div>
+            <div class="eval-actions">
+              <span id="evalStatusBadge" class="eval-status-badge" hidden></span>
+              <button type="button" id="downloadIcsBtn" class="btn-ghost btn-sm-pad" disabled>Exportar .ics</button>
+            </div>
+          </div>
+          <div id="evalBody" class="eval-body">
+            <p class="text-muted small mb-0">Selecciona ramos para ver sus evaluaciones.</p>
+          </div>
+        </section>
       </section>
     </div>
   </main>
@@ -175,8 +196,8 @@
 
 <!-- scripts -->
 <script src="https://d3js.org/d3.v5.min.js"></script>
-<script src="../js/init.js?v=20261226-7"></script>
-<script src="../js/horario.js?v=20261226-7"></script>
+<script src="../js/init.js?v=20261226-8"></script>
+<script src="../js/horario.js?v=20261226-8"></script>
 <script type="text/template" data-template="tab-template1">
   <li><a class="nav-item nav-link" href="?m=${Link}"><span class="d-md-none">Malla </span>${Nombre}</a></li>
 </script>

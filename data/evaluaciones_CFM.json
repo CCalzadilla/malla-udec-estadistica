@@ -1,0 +1,125 @@
+{
+  "actualizado": "2026-12-26",
+  "fuente": "https://www.cfm.cl/pregrado/calendario-de-evaluaciones/",
+  "periodos": {
+    "2027-1": {
+      "label": "2027-1 (Impar)",
+      "publicado": false,
+      "mensaje": "La CFM aún no publica el calendario de evaluaciones para 2027-1.",
+      "fuentes": [],
+      "ramos": {}
+    },
+    "2026-2": {
+      "label": "2026-2 (Par)",
+      "publicado": true,
+      "fuentes": [
+        { "dept": "EST", "archivo": "EVALEST262.pdf", "url": "https://cfm.udec.cl/pdf/evaluaciones/EVALEST262.pdf" },
+        { "dept": "MAT", "archivo": "EVALMAT262.pdf", "url": "https://cfm.udec.cl/pdf/evaluaciones/EVALMAT262.pdf" }
+      ],
+      "ramos": {
+        "523152": [
+          { "tipo": "E1", "fecha": "2026-09-29", "inicio": "13:15", "fin": "15:00", "aula": "A-201" },
+          { "tipo": "E1", "fecha": "2026-10-06", "inicio": "10:15", "fin": "12:00", "aula": "LC-304", "nota": "Parte práctica / lab" },
+          { "tipo": "E2", "fecha": "2026-11-17", "inicio": "13:15", "fin": "15:00", "aula": "A-201 / LC-304" },
+          { "tipo": "ER", "fecha": "2026-12-17", "inicio": "13:15", "fin": "15:00", "aula": "LC-EST" }
+        ],
+        "523255": [
+          { "tipo": "E1", "fecha": "2026-09-24", "inicio": "17:15", "fin": "19:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-11-05", "inicio": "17:15", "fin": "19:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-16", "inicio": "17:15", "fin": "19:00", "aula": "LC-EST" }
+        ],
+        "523256": [
+          { "tipo": "E1", "fecha": "2026-10-15", "inicio": "10:15", "fin": "12:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-12-10", "inicio": "10:15", "fin": "12:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-17", "inicio": "13:15", "fin": "15:00", "aula": "FM-206" }
+        ],
+        "523223": [
+          { "tipo": "E1", "fecha": "2026-10-08", "inicio": "13:15", "fin": "15:00", "aula": "FM-202" },
+          { "tipo": "E2", "fecha": "2026-12-10", "inicio": "13:15", "fin": "15:00", "aula": "FM-202" },
+          { "tipo": "ER", "fecha": "2026-12-17", "inicio": "09:15", "fin": "11:00", "aula": "FM-206" }
+        ],
+        "523254": [
+          { "tipo": "E1", "fecha": "2026-09-30", "inicio": "15:15", "fin": "17:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-11-04", "inicio": "15:15", "fin": "17:00", "aula": "Sala Clases" },
+          { "tipo": "E3", "fecha": "2026-12-02", "inicio": "15:15", "fin": "17:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-15", "inicio": "11:15", "fin": "13:00", "aula": "LC-302" }
+        ],
+        "523253": [
+          { "tipo": "E1", "fecha": "2026-10-05", "inicio": "08:15", "fin": "10:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-11-30", "inicio": "08:15", "fin": "10:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-14", "inicio": "09:15", "fin": "11:00", "aula": "FM-203" }
+        ],
+        "523312": [
+          { "tipo": "E1", "fecha": "2026-09-29", "inicio": "10:15", "fin": "12:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-12-01", "inicio": "10:15", "fin": "12:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-15", "inicio": "09:15", "fin": "11:00", "aula": "LC-304" }
+        ],
+        "523357": [
+          { "tipo": "E1", "fecha": null, "inicio": null, "fin": null, "aula": "Sala Clases", "nota": "A convenir" },
+          { "tipo": "E2", "fecha": null, "inicio": null, "fin": null, "aula": "Sala Clases", "nota": "A convenir" },
+          { "tipo": "ER", "fecha": null, "inicio": null, "fin": null, "aula": "", "nota": "Ver Syllabus" }
+        ],
+        "523356": [
+          { "tipo": "E1", "fecha": "2026-10-15", "inicio": "15:15", "fin": "17:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-12-03", "inicio": "15:15", "fin": "17:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-16", "inicio": "15:15", "fin": "17:00", "aula": "LC-EST" }
+        ],
+        "523354": [
+          { "tipo": "E1", "fecha": null, "inicio": null, "fin": null, "aula": "", "nota": "Ver Syllabus" },
+          { "tipo": "ER", "fecha": "2026-12-18", "inicio": "10:15", "fin": "12:00", "aula": "FM-201" }
+        ],
+        "523469": [
+          { "tipo": "E1", "fecha": "2026-10-09", "inicio": "10:15", "fin": "12:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-12-04", "inicio": "10:15", "fin": "12:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-15", "inicio": "09:15", "fin": "11:00", "aula": "LC-EST" }
+        ],
+        "523452": [
+          { "tipo": "ER", "fecha": null, "inicio": null, "fin": null, "aula": "", "nota": "Ver Syllabus / a convenir" }
+        ],
+        "523459": [
+          { "tipo": "E1", "fecha": "2026-10-06", "inicio": "15:15", "fin": "17:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-11-17", "inicio": "15:15", "fin": "17:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": null, "inicio": null, "fin": null, "aula": "", "nota": "Ver Syllabus" }
+        ],
+        "523322": [
+          { "tipo": "E1", "fecha": "2026-10-07", "inicio": "10:15", "fin": "12:00", "aula": "Sala reuniones" },
+          { "tipo": "E2", "fecha": "2026-12-02", "inicio": "10:15", "fin": "12:00", "aula": "Sala reuniones" },
+          { "tipo": "ER", "fecha": "2026-12-16", "inicio": "10:15", "fin": "12:00", "aula": "Sala reuniones" }
+        ],
+        "523458": [
+          { "tipo": "E1", "fecha": "2026-09-28", "inicio": "11:15", "fin": "13:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-11-30", "inicio": "11:15", "fin": "13:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-14", "inicio": "11:15", "fin": "13:00", "aula": "LC-301" }
+        ],
+        "523451": [
+          { "tipo": "E1", "fecha": null, "inicio": "19:15", "fin": "21:00", "aula": "FM-201 / Sala Clases", "nota": "Ver Syllabus" },
+          { "tipo": "E2", "fecha": "2026-12-10", "inicio": "13:15", "fin": "15:00", "aula": "FM-201 / Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-18", "inicio": "11:15", "fin": "13:00", "aula": "FM-201" }
+        ],
+        "523406": [
+          { "tipo": "E1", "fecha": "2026-10-01", "inicio": "10:15", "fin": "12:00", "aula": "Sala Clases" },
+          { "tipo": "E2", "fecha": "2026-10-29", "inicio": "10:15", "fin": "12:00", "aula": "Sala Clases" },
+          { "tipo": "ER", "fecha": "2026-12-17", "inicio": "10:15", "fin": "12:00", "aula": "LC-EST" }
+        ],
+        "527110": [
+          { "tipo": "E1", "fecha": "2026-10-01", "inicio": "13:15", "fin": "15:00", "aula": "A-3, A-6, A-9, A-111, A-112" },
+          { "tipo": "E2", "fecha": "2026-11-07", "inicio": "10:15", "fin": "12:00", "aula": "A-3, A-6, A-9, A-1, A-2" },
+          { "tipo": "E3", "fecha": "2026-12-09", "inicio": "19:15", "fin": "21:00", "aula": "A-3, A-6, A-9, A-111, A-112" },
+          { "tipo": "ER", "fecha": "2026-12-17", "inicio": "10:15", "fin": "12:00", "aula": "A-412, A-413, A-414", "nota": "Reprogramada del 23-dic al 17-dic; ver Syllabus" }
+        ],
+        "527051": [
+          { "tipo": "E1", "fecha": "2026-09-25", "inicio": "19:15", "fin": "21:00", "aula": "A-102", "nota": "Ver Syllabus" },
+          { "tipo": "E2", "fecha": "2026-10-30", "inicio": "13:15", "fin": "15:00", "aula": "A-514" },
+          { "tipo": "E3", "fecha": "2026-12-02", "inicio": "19:15", "fin": "21:00", "aula": "A-108" },
+          { "tipo": "ER", "fecha": null, "inicio": null, "fin": null, "aula": "", "nota": "Ver Syllabus" }
+        ],
+        "527052": [
+          { "tipo": "E1", "fecha": "2026-09-23", "inicio": "19:15", "fin": "21:00", "aula": "FM-102" },
+          { "tipo": "E2", "fecha": "2026-10-26", "inicio": "13:15", "fin": "15:00", "aula": "A-102" },
+          { "tipo": "E3", "fecha": "2026-12-04", "inicio": "13:15", "fin": "15:00", "aula": "FM-101" },
+          { "tipo": "ER", "fecha": "2026-12-18", "inicio": "13:15", "fin": "15:00", "aula": "FM-102" }
+        ]
+      }
+    }
+  }
+}
