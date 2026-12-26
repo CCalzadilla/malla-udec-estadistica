@@ -2,33 +2,104 @@
   "actualizado": "2026-12-26",
   "fuente": "https://www.cfm.cl/pregrado/horarios/",
   "bloques": [
-    { "n": 1, "inicio": "08:15", "fin": "09:00" },
-    { "n": 2, "inicio": "09:15", "fin": "10:00" },
-    { "n": 3, "inicio": "10:15", "fin": "11:00" },
-    { "n": 4, "inicio": "11:15", "fin": "12:00" },
-    { "n": 5, "inicio": "12:15", "fin": "13:00" },
-    { "n": 6, "inicio": "13:15", "fin": "14:00" },
-    { "n": 7, "inicio": "14:15", "fin": "15:00" },
-    { "n": 8, "inicio": "15:15", "fin": "16:00" },
-    { "n": 9, "inicio": "16:15", "fin": "17:00" },
-    { "n": 10, "inicio": "17:15", "fin": "18:00" },
-    { "n": 11, "inicio": "18:15", "fin": "19:00" },
-    { "n": 12, "inicio": "19:15", "fin": "20:00" }
+    {
+      "n": 1,
+      "inicio": "08:15",
+      "fin": "09:00"
+    },
+    {
+      "n": 2,
+      "inicio": "09:15",
+      "fin": "10:00"
+    },
+    {
+      "n": 3,
+      "inicio": "10:15",
+      "fin": "11:00"
+    },
+    {
+      "n": 4,
+      "inicio": "11:15",
+      "fin": "12:00"
+    },
+    {
+      "n": 5,
+      "inicio": "12:15",
+      "fin": "13:00"
+    },
+    {
+      "n": 6,
+      "inicio": "13:15",
+      "fin": "14:00"
+    },
+    {
+      "n": 7,
+      "inicio": "14:15",
+      "fin": "15:00"
+    },
+    {
+      "n": 8,
+      "inicio": "15:15",
+      "fin": "16:00"
+    },
+    {
+      "n": 9,
+      "inicio": "16:15",
+      "fin": "17:00"
+    },
+    {
+      "n": 10,
+      "inicio": "17:15",
+      "fin": "18:00"
+    },
+    {
+      "n": 11,
+      "inicio": "18:15",
+      "fin": "19:00"
+    },
+    {
+      "n": 12,
+      "inicio": "19:15",
+      "fin": "20:00"
+    }
   ],
   "dias": [
-    { "id": "LU", "nombre": "Lunes" },
-    { "id": "MA", "nombre": "Martes" },
-    { "id": "MI", "nombre": "Miércoles" },
-    { "id": "JU", "nombre": "Jueves" },
-    { "id": "VI", "nombre": "Viernes" }
+    {
+      "id": "LU",
+      "nombre": "Lunes"
+    },
+    {
+      "id": "MA",
+      "nombre": "Martes"
+    },
+    {
+      "id": "MI",
+      "nombre": "Miércoles"
+    },
+    {
+      "id": "JU",
+      "nombre": "Jueves"
+    },
+    {
+      "id": "VI",
+      "nombre": "Viernes"
+    }
   ],
   "periodos": {
     "2027-1": {
       "label": "2027-1 (Impar)",
       "paridad": "I",
       "fuentes": [
-        { "dept": "EST", "archivo": "HORAEST271.pdf", "url": "https://cfm.udec.cl/pdf/horarios/HORAEST271.pdf" },
-        { "dept": "MAT", "archivo": "HORAMAT271.pdf", "url": "https://cfm.udec.cl/pdf/horarios/HORAMAT271.pdf" }
+        {
+          "dept": "EST",
+          "archivo": "HORAEST271.pdf",
+          "url": "https://cfm.udec.cl/pdf/horarios/HORAEST271.pdf"
+        },
+        {
+          "dept": "MAT",
+          "archivo": "HORAMAT271.pdf",
+          "url": "https://cfm.udec.cl/pdf/horarios/HORAMAT271.pdf"
+        }
       ],
       "ramos": {
         "527001": {
@@ -40,10 +111,41 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [3, 4], "sala": "A-1" },
-                { "tipo": "T", "dia": "MI", "bloques": [10, 11], "sala": "A-513" },
-                { "tipo": "P", "dia": "JU", "bloques": [8, 9], "sala": "A-103" },
-                { "tipo": "TEST", "dia": "VI", "bloques": [5], "sala": "A-411" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-1"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "A-513"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "JU",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "A-103"
+                },
+                {
+                  "tipo": "TEST",
+                  "dia": "VI",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "A-411"
+                }
               ]
             }
           ]
@@ -57,9 +159,33 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [1, 2], "sala": "FM-205" },
-                { "tipo": "T", "dia": "JU", "bloques": [1, 2], "sala": "A-102" },
-                { "tipo": "P", "dia": "MA", "bloques": [8, 9], "sala": "A-8" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "FM-205"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "JU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "A-102"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MA",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "A-8"
+                }
               ]
             }
           ]
@@ -73,9 +199,33 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [3, 4], "sala": "Por asignar" },
-                { "tipo": "T", "dia": "MI", "bloques": [3, 4], "sala": "Por asignar" },
-                { "tipo": "L", "dia": "MI", "bloques": [8, 9], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "Por asignar"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "Por asignar"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "MI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -97,9 +247,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [8, 9], "sala": "A-5" },
-                { "tipo": "T", "dia": "VI", "bloques": [5], "sala": "FM-205" },
-                { "tipo": "P", "dia": "MI", "bloques": [8, 9], "sala": "A-511" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "A-5"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "FM-205"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "A-511"
+                }
               ]
             }
           ]
@@ -113,9 +286,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [5], "sala": "FM-205" },
-                { "tipo": "T", "dia": "MI", "bloques": [8, 9], "sala": "FM-101" },
-                { "tipo": "P", "dia": "MA", "bloques": [10, 11], "sala": "A-109" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "FM-205"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "FM-101"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MA",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "A-109"
+                }
               ]
             }
           ]
@@ -127,21 +323,203 @@
           "status": "ok",
           "options": [
             {
-              "label": "Práctica VI 8-9",
+              "label": "Sección 1 (Práct. VI 8-9)",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [3, 4], "sala": "A-212 / A-2 a A-6" },
-                { "tipo": "T", "dia": "MI", "bloques": [3, 4], "sala": "A-514 / A-2 a A-4" },
-                { "tipo": "P", "dia": "VI", "bloques": [8, 9], "sala": "Por sección" },
-                { "tipo": "TEST", "dia": "JU", "bloques": [5], "sala": "Por sección" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-212"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-514"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "A-111 / A-112 / A-113"
+                },
+                {
+                  "tipo": "TEST",
+                  "dia": "JU",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "Por sala asignada"
+                }
               ]
             },
             {
-              "label": "Práctica VI 10-11",
+              "label": "Sección 2 (Práct. VI 8-9)",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [3, 4], "sala": "A-212 / A-2 a A-6" },
-                { "tipo": "T", "dia": "MI", "bloques": [3, 4], "sala": "A-514 / A-2 a A-4" },
-                { "tipo": "P", "dia": "VI", "bloques": [10, 11], "sala": "Por sección" },
-                { "tipo": "TEST", "dia": "JU", "bloques": [5], "sala": "Por sección" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-2"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-2"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "A-111 / A-112 / A-113"
+                },
+                {
+                  "tipo": "TEST",
+                  "dia": "JU",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "Por sala asignada"
+                }
+              ]
+            },
+            {
+              "label": "Sección 3 (Práct. VI 10-11)",
+              "sessions": [
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-3"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-4"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "A-411 / A-412"
+                },
+                {
+                  "tipo": "TEST",
+                  "dia": "JU",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "Por sala asignada"
+                }
+              ]
+            },
+            {
+              "label": "Sección 4 (Práct. VI 10-11)",
+              "sessions": [
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-6"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-3"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "A-411 / A-412"
+                },
+                {
+                  "tipo": "TEST",
+                  "dia": "JU",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "Por sala asignada"
+                }
+              ]
+            },
+            {
+              "label": "Sección 5 (Práct. VI 10-11)",
+              "sessions": [
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "Por asignar"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "Por asignar"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "Por asignar"
+                },
+                {
+                  "tipo": "TEST",
+                  "dia": "JU",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "Por sala asignada"
+                }
               ]
             }
           ]
@@ -153,17 +531,36 @@
           "status": "ok",
           "options": [
             {
-              "label": "Lab MI 1-2",
+              "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [7, 8, 9], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "MI", "bloques": [1, 2], "sala": "LC-EST" }
-              ]
-            },
-            {
-              "label": "Lab JU 10-11",
-              "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [7, 8, 9], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "JU", "bloques": [10, 11], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    7,
+                    8,
+                    9
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MI",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "JU",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -185,8 +582,24 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "VI", "bloques": [1, 2], "sala": "FM-203" },
-                { "tipo": "L", "dia": "JU", "bloques": [1, 2], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "FM-203"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "JU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -200,9 +613,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [10, 11], "sala": "LC-EST" },
-                { "tipo": "T", "dia": "VI", "bloques": [10], "sala": "FM-201" },
-                { "tipo": "P", "dia": "JU", "bloques": [1, 2], "sala": "FM-206" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    10
+                  ],
+                  "sala": "FM-201"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "JU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "FM-206"
+                }
               ]
             }
           ]
@@ -216,9 +652,33 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [8, 9], "sala": "of 611" },
-                { "tipo": "T", "dia": "JU", "bloques": [3, 4], "sala": "of 611" },
-                { "tipo": "P", "dia": "VI", "bloques": [1, 2], "sala": "of 611" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "of 611"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "JU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "of 611"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "of 611"
+                }
               ]
             }
           ]
@@ -232,8 +692,25 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MI", "bloques": [1, 2, 3], "sala": "LC-301" },
-                { "tipo": "P", "dia": "LU", "bloques": [3, 4], "sala": "of 611" }
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "sala": "LC-301"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "of 611"
+                }
               ]
             }
           ]
@@ -245,17 +722,35 @@
           "status": "ok",
           "options": [
             {
-              "label": "Lab JU 6-7",
+              "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [3, 4], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "JU", "bloques": [6, 7], "sala": "LC-EST" }
-              ]
-            },
-            {
-              "label": "Lab VI 5-6",
-              "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [3, 4], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "VI", "bloques": [5, 6], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "JU",
+                  "bloques": [
+                    6,
+                    7
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "VI",
+                  "bloques": [
+                    5,
+                    6
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -269,9 +764,33 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [1, 2], "sala": "FM-206" },
-                { "tipo": "T", "dia": "VI", "bloques": [4, 5], "sala": "FM-203" },
-                { "tipo": "L", "dia": "MI", "bloques": [10, 11], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "FM-206"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    4,
+                    5
+                  ],
+                  "sala": "FM-203"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "MI",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -285,9 +804,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [5], "sala": "LC-302" },
-                { "tipo": "T", "dia": "JU", "bloques": [3, 4], "sala": "FM-203" },
-                { "tipo": "L", "dia": "LU", "bloques": [8, 9], "sala": "LC-302" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "LC-302"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "JU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "FM-203"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "LU",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-302"
+                }
               ]
             }
           ]
@@ -299,19 +841,43 @@
           "status": "ok",
           "options": [
             {
-              "label": "Lab MA 3-4",
+              "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MI", "bloques": [4], "sala": "LC-301" },
-                { "tipo": "T", "dia": "JU", "bloques": [8, 9], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "MA", "bloques": [3, 4], "sala": "LC-301" }
-              ]
-            },
-            {
-              "label": "Lab MI 8-9",
-              "sessions": [
-                { "tipo": "T", "dia": "MI", "bloques": [4], "sala": "LC-301" },
-                { "tipo": "T", "dia": "JU", "bloques": [8, 9], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "MI", "bloques": [8, 9], "sala": "FM-202" }
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    4
+                  ],
+                  "sala": "LC-301"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "JU",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MA",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "LC-301"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "MI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "FM-202"
+                }
               ]
             }
           ]
@@ -331,15 +897,19 @@
           "status": "ok",
           "options": [
             {
-              "label": "Opción MA 2-3",
+              "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [2, 3], "sala": "of. 611" }
-              ]
-            },
-            {
-              "label": "Opción MA 4-5",
-              "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [4, 5], "sala": "of. 611" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "sala": "of. 611"
+                }
               ]
             }
           ]
@@ -367,9 +937,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [3, 4], "sala": "FM-203" },
-                { "tipo": "T", "dia": "MI", "bloques": [3], "sala": "FM-203" },
-                { "tipo": "P", "dia": "VI", "bloques": [8, 9], "sala": "LC-302" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "FM-203"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3
+                  ],
+                  "sala": "FM-203"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-302"
+                }
               ]
             }
           ]
@@ -387,9 +980,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [5], "sala": "LC-EST" },
-                { "tipo": "T", "dia": "MA", "bloques": [8, 9], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "VI", "bloques": [3, 4], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "VI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -407,8 +1023,25 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "VI", "bloques": [8, 9, 10], "sala": "LC-301" },
-                { "tipo": "L", "dia": "MI", "bloques": [3, 4], "sala": "LC-302" }
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    8,
+                    9,
+                    10
+                  ],
+                  "sala": "LC-301"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "LC-302"
+                }
               ]
             }
           ]
@@ -431,8 +1064,16 @@
       "label": "2026-2 (Par)",
       "paridad": "P",
       "fuentes": [
-        { "dept": "EST", "archivo": "HORAEST262.pdf", "url": "https://cfm.udec.cl/pdf/horarios/HORAEST262.pdf" },
-        { "dept": "MAT", "archivo": "HORAMAT262.pdf", "url": "https://cfm.udec.cl/pdf/horarios/HORAMAT262.pdf" }
+        {
+          "dept": "EST",
+          "archivo": "HORAEST262.pdf",
+          "url": "https://cfm.udec.cl/pdf/horarios/HORAEST262.pdf"
+        },
+        {
+          "dept": "MAT",
+          "archivo": "HORAMAT262.pdf",
+          "url": "https://cfm.udec.cl/pdf/horarios/HORAMAT262.pdf"
+        }
       ],
       "ramos": {
         "527052": {
@@ -442,21 +1083,53 @@
           "status": "ok",
           "options": [
             {
-              "label": "Práctica LU 10-11",
+              "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [1, 2], "sala": "A-103" },
-                { "tipo": "T", "dia": "MI", "bloques": [1, 2], "sala": "IS2-2" },
-                { "tipo": "T", "dia": "VI", "bloques": [1, 2], "sala": "FM-205" },
-                { "tipo": "P", "dia": "LU", "bloques": [10, 11], "sala": "FM-206" }
-              ]
-            },
-            {
-              "label": "Práctica MI 3-4",
-              "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [1, 2], "sala": "A-103" },
-                { "tipo": "T", "dia": "MI", "bloques": [1, 2], "sala": "IS2-2" },
-                { "tipo": "T", "dia": "VI", "bloques": [1, 2], "sala": "FM-205" },
-                { "tipo": "P", "dia": "MI", "bloques": [3, 4], "sala": "FM-201" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "A-103"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "IS2-2"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "FM-205"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "LU",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "FM-206"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "FM-201"
+                }
               ]
             }
           ]
@@ -470,9 +1143,33 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [8, 9], "sala": "A-102" },
-                { "tipo": "T", "dia": "VI", "bloques": [8, 9], "sala": "A-109" },
-                { "tipo": "P", "dia": "JU", "bloques": [10, 11], "sala": "FM-101" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "A-102"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "A-109"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "JU",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "FM-101"
+                }
               ]
             }
           ]
@@ -484,17 +1181,35 @@
           "status": "ok",
           "options": [
             {
-              "label": "Lab JU 1-2",
+              "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [3, 4], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "JU", "bloques": [1, 2], "sala": "LC-EST" }
-              ]
-            },
-            {
-              "label": "Lab MI 8-9",
-              "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [3, 4], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "MI", "bloques": [8, 9], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "JU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "MI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -508,9 +1223,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [4], "sala": "FM-206" },
-                { "tipo": "T", "dia": "JU", "bloques": [1, 2], "sala": "Sala Reunión" },
-                { "tipo": "P", "dia": "MA", "bloques": [10, 11], "sala": "Sala Reunión" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    4
+                  ],
+                  "sala": "FM-206"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "JU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "Sala Reunión"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MA",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "Sala Reunión"
+                }
               ]
             }
           ]
@@ -522,19 +1260,99 @@
           "status": "ok",
           "options": [
             {
-              "label": "Práctica VI 8-9",
+              "label": "Sección 1 (Práct. VI 8-9)",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [3, 4], "sala": "Por sección" },
-                { "tipo": "T", "dia": "MI", "bloques": [3, 4], "sala": "Por sección" },
-                { "tipo": "P", "dia": "VI", "bloques": [8, 9], "sala": "Por sección" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-214"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-214"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "A-213 / A-413"
+                }
               ]
             },
             {
-              "label": "Práctica VI 10-11",
+              "label": "Sección 2 (Práct. VI 10-11)",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [3, 4], "sala": "Por sección" },
-                { "tipo": "T", "dia": "MI", "bloques": [3, 4], "sala": "Por sección" },
-                { "tipo": "P", "dia": "VI", "bloques": [10, 11], "sala": "Por sección" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-414"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-416"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "A-4 / A-412 / A-414"
+                }
+              ]
+            },
+            {
+              "label": "Sección 3 (Práct. VI 10-11)",
+              "sessions": [
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-6"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "A-6"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "A-4 / A-412 / A-414"
+                }
               ]
             }
           ]
@@ -548,9 +1366,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [1, 2], "sala": "FM-203" },
-                { "tipo": "T", "dia": "LU", "bloques": [3], "sala": "Sala reuniones" },
-                { "tipo": "P", "dia": "MA", "bloques": [8, 9], "sala": "FM-206" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "FM-203"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    3
+                  ],
+                  "sala": "Sala reuniones"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MA",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "FM-206"
+                }
               ]
             }
           ]
@@ -564,9 +1405,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "VI", "bloques": [1, 2], "sala": "LC-302" },
-                { "tipo": "T", "dia": "MA", "bloques": [5], "sala": "LC-302" },
-                { "tipo": "P", "dia": "MI", "bloques": [8, 9], "sala": "LC-302" }
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "LC-302"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "LC-302"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MI",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-302"
+                }
               ]
             }
           ]
@@ -578,17 +1442,35 @@
           "status": "ok",
           "options": [
             {
-              "label": "Lab JU 10-11",
+              "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [10, 11], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "JU", "bloques": [10, 11], "sala": "LC-EST" }
-              ]
-            },
-            {
-              "label": "Lab MI 1-2",
-              "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [10, 11], "sala": "LC-EST" },
-                { "tipo": "L", "dia": "MI", "bloques": [1, 2], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "JU",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "MI",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -602,8 +1484,25 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "JU", "bloques": [3, 4, 5], "sala": "FM-206" },
-                { "tipo": "P", "dia": "LU", "bloques": [8, 9], "sala": "FM-206" }
+                {
+                  "tipo": "T",
+                  "dia": "JU",
+                  "bloques": [
+                    3,
+                    4,
+                    5
+                  ],
+                  "sala": "FM-206"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "LU",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "FM-206"
+                }
               ]
             }
           ]
@@ -617,9 +1516,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MI", "bloques": [3, 4], "sala": "Sala reuniones" },
-                { "tipo": "T", "dia": "VI", "bloques": [5], "sala": "Sala reuniones" },
-                { "tipo": "P", "dia": "MA", "bloques": [10, 11], "sala": "LC-302" }
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "Sala reuniones"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "Sala reuniones"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MA",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "LC-302"
+                }
               ]
             }
           ]
@@ -633,9 +1555,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "JU", "bloques": [5], "sala": "FM-204" },
-                { "tipo": "T", "dia": "VI", "bloques": [3, 4], "sala": "FM-202" },
-                { "tipo": "P", "dia": "JU", "bloques": [1, 2], "sala": "FM-202" }
+                {
+                  "tipo": "T",
+                  "dia": "JU",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "FM-204"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "FM-202"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "JU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "FM-202"
+                }
               ]
             }
           ]
@@ -649,9 +1594,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MI", "bloques": [10, 11], "sala": "LC-EST" },
-                { "tipo": "T", "dia": "VI", "bloques": [5], "sala": "LC-EST" },
-                { "tipo": "P", "dia": "JU", "bloques": [8, 9], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "MI",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "JU",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -665,9 +1633,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [2], "sala": "LC-EST" },
-                { "tipo": "T", "dia": "VI", "bloques": [7, 8], "sala": "LC-EST" },
-                { "tipo": "P", "dia": "LU", "bloques": [3, 4], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    2
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    7,
+                    8
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "LU",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -681,8 +1672,25 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "JU", "bloques": [3, 4, 5], "sala": "FM-201" },
-                { "tipo": "L", "dia": "VI", "bloques": [1, 2], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "JU",
+                  "bloques": [
+                    3,
+                    4,
+                    5
+                  ],
+                  "sala": "FM-201"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "VI",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -696,9 +1704,33 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [4, 5], "sala": "LC-301" },
-                { "tipo": "T", "dia": "MA", "bloques": [3, 4], "sala": "LC-301" },
-                { "tipo": "P", "dia": "JU", "bloques": [1, 2], "sala": "LC-301" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    4,
+                    5
+                  ],
+                  "sala": "LC-301"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "LC-301"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "JU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "LC-301"
+                }
               ]
             }
           ]
@@ -712,9 +1744,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [8, 9], "sala": "LC-EST" },
-                { "tipo": "T", "dia": "VI", "bloques": [3], "sala": "FM-202" },
-                { "tipo": "P", "dia": "LU", "bloques": [8, 9], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    3
+                  ],
+                  "sala": "FM-202"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "LU",
+                  "bloques": [
+                    8,
+                    9
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -728,9 +1783,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "LU", "bloques": [2, 3], "sala": "LC-302" },
-                { "tipo": "T", "dia": "MA", "bloques": [5], "sala": "LC-EST" },
-                { "tipo": "P", "dia": "VI", "bloques": [3, 4], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "LU",
+                  "bloques": [
+                    2,
+                    3
+                  ],
+                  "sala": "LC-302"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    5
+                  ],
+                  "sala": "LC-EST"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "VI",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -758,8 +1836,24 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [3, 4], "sala": "Sala reuniones" },
-                { "tipo": "L", "dia": "JU", "bloques": [1, 2], "sala": "LC-EST" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "Sala reuniones"
+                },
+                {
+                  "tipo": "L",
+                  "dia": "JU",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "LC-EST"
+                }
               ]
             }
           ]
@@ -777,9 +1871,32 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "JU", "bloques": [10, 11], "sala": "LC-302" },
-                { "tipo": "T", "dia": "VI", "bloques": [2], "sala": "LC-304" },
-                { "tipo": "P", "dia": "MA", "bloques": [3, 4], "sala": "LC-304" }
+                {
+                  "tipo": "T",
+                  "dia": "JU",
+                  "bloques": [
+                    10,
+                    11
+                  ],
+                  "sala": "LC-302"
+                },
+                {
+                  "tipo": "T",
+                  "dia": "VI",
+                  "bloques": [
+                    2
+                  ],
+                  "sala": "LC-304"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MA",
+                  "bloques": [
+                    3,
+                    4
+                  ],
+                  "sala": "LC-304"
+                }
               ]
             }
           ]
@@ -797,8 +1914,24 @@
             {
               "label": "Sección 1",
               "sessions": [
-                { "tipo": "T", "dia": "MA", "bloques": [1, 2], "sala": "FM-201" },
-                { "tipo": "P", "dia": "MI", "bloques": [1, 2], "sala": "Sala reuniones Estadística" }
+                {
+                  "tipo": "T",
+                  "dia": "MA",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "FM-201"
+                },
+                {
+                  "tipo": "P",
+                  "dia": "MI",
+                  "bloques": [
+                    1,
+                    2
+                  ],
+                  "sala": "Sala reuniones Estadística"
+                }
               ]
             }
           ]
