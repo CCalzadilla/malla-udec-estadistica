@@ -1141,16 +1141,16 @@
         const bloques = state.horariosData.bloques;
         const periodLabel = getCurrentPeriod() ? getCurrentPeriod().label : state.periodId;
 
-        // Paleta de 8 colores comunes distintos (con texto de alto contraste)
+        // Paleta Okabe-Ito de 8 colores aptos para daltonismo (contraste WCAG AA+)
         const COURSE_PALETTE = [
-            { bg: "2563EB", fg: "FFFFFF" }, // azul
-            { bg: "16A34A", fg: "FFFFFF" }, // verde
-            { bg: "EA580C", fg: "FFFFFF" }, // naranjo
-            { bg: "7C3AED", fg: "FFFFFF" }, // morado
-            { bg: "FACC15", fg: "000000" }, // amarillo
-            { bg: "DC2626", fg: "FFFFFF" }, // rojo
-            { bg: "0891B2", fg: "FFFFFF" }, // turquesa
-            { bg: "DB2777", fg: "FFFFFF" }  // magenta
+            { bg: "0072B2", fg: "FFFFFF" }, // azul
+            { bg: "E69F00", fg: "000000" }, // naranjo
+            { bg: "009E73", fg: "000000" }, // verde azulado
+            { bg: "D55E00", fg: "000000" }, // bermellón
+            { bg: "F0E442", fg: "000000" }, // amarillo
+            { bg: "56B4E9", fg: "000000" }, // celeste
+            { bg: "CC79A7", fg: "000000" }, // púrpura rojizo
+            { bg: "262626", fg: "FFFFFF" }  // carbón
         ];
 
         const courseColorMap = {};
@@ -1417,16 +1417,16 @@
         const bloques = state.horariosData.bloques;
         const periodLabel = getCurrentPeriod() ? getCurrentPeriod().label : state.periodId;
 
-        // Misma paleta de 8 colores comunes distintos que el XLSX
+        // Misma paleta Okabe-Ito de 8 colores aptos para daltonismo que el XLSX
         const COURSE_PALETTE = [
-            { bg: "2563EB", fg: "FFFFFF" }, // azul
-            { bg: "16A34A", fg: "FFFFFF" }, // verde
-            { bg: "EA580C", fg: "FFFFFF" }, // naranjo
-            { bg: "7C3AED", fg: "FFFFFF" }, // morado
-            { bg: "FACC15", fg: "000000" }, // amarillo
-            { bg: "DC2626", fg: "FFFFFF" }, // rojo
-            { bg: "0891B2", fg: "FFFFFF" }, // turquesa
-            { bg: "DB2777", fg: "FFFFFF" }  // magenta
+            { bg: "0072B2", fg: "FFFFFF" }, // azul
+            { bg: "E69F00", fg: "000000" }, // naranjo
+            { bg: "009E73", fg: "000000" }, // verde azulado
+            { bg: "D55E00", fg: "000000" }, // bermellón
+            { bg: "F0E442", fg: "000000" }, // amarillo
+            { bg: "56B4E9", fg: "000000" }, // celeste
+            { bg: "CC79A7", fg: "000000" }, // púrpura rojizo
+            { bg: "262626", fg: "FFFFFF" }  // carbón
         ];
 
         const courseColorMap = {};
